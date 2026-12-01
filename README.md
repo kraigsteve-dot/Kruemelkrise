@@ -18,6 +18,7 @@ Schauplatz ist ein riesiger Teppich, auf dem überall bunte Krümel liegen – u
 - **Deutsch und Englisch** (umschaltbar im Shop), Zahlen mit Mio./Mrd./Bio. bzw. M/B/T
 - **Automatisches Speichern** alle 30 Sekunden und beim Beenden
 - **40 Erfolge und 20 Bonusfunde** (Socke, Fernbedienung, Pfandflaschen, Ohrring …) mit Meldung oben im Bild
+- **Low-Poly-Modelle:** Werkzeug in der Hand (vom Handfeger bis zum Schwarzen Loch, wippt beim Laufen, vibriert beim Saugen), Fundsachen poppen beim Fund auf, gekaufte Saugroboter fahren sichtbar über den Teppich
 - **Eigene Sounds und Texturen:** Klicken, Fegen, Staubsauger (klingt mit jedem Sauger anders), Münzen, Kauf-Jingle, Türklingel; Teppich, Holzdielen, Tapete, Sofastoff – alles per Code erzeugt (`tools/assetgen/`)
 
 Alle Grafiken bestehen aus Godot-Grundformen und selbst definierten Materialien – **keine externen oder kostenpflichtigen Assets**.
@@ -67,8 +68,9 @@ Falls Godot meldet, das Projekt stamme aus einer anderen Version, einfach bestä
 6. Sprache im Shop umschalten: Wechseln alle Texte?
 7. Spiel beenden und neu starten: Ist der Spielstand noch da?
 8. Sounds: Hörst du Klicken, Fegen, Staubsauger und Münzen? Ist etwas zu laut oder nervig?
-9. Erfolge und Funde: Erscheint oben eine Meldung (z. B. „Erfolg: Der erste Krümel“)?
-10. Fühlen sich die ersten 5 Minuten gut an? Was nervt, was macht Spaß?
+9. Modelle: Siehst du das Werkzeug unten rechts? Poppt bei einem Fund das Fundstück auf? Fahren gekaufte Robbies herum?
+10. Erfolge und Funde: Erscheint oben eine Meldung (z. B. „Erfolg: Der erste Krümel“)?
+11. Fühlen sich die ersten 5 Minuten gut an? Was nervt, was macht Spaß?
 
 Spielstand zurücksetzen: im Shop unten „Spielstand zurücksetzen“ (zweimal klicken).
 
@@ -86,6 +88,7 @@ Kruemelkrise/
 ├── scenes/                Alle Spielszenen (.tscn)
 │   ├── main.tscn          Hauptszene (Wohnzimmer, Krümelfeld, Mülleimer, Spieler)
 │   ├── player/            Spielfigur (Ich-Perspektive)
+│   ├── items/             Low-Poly-Modelle (Fundsachen, Werkzeuge, Robbie)
 │   └── world/             Spielobjekte (z. B. Mülleimer)
 ├── scripts/               Alle GDScript-Dateien (.gd)
 │   ├── autoload/          Globaler Spielzustand „Game“ (Geld, Upgrades, Speichern)

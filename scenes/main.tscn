@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/world/trash_bin.tscn" id="2_bin"]
@@ -11,6 +11,7 @@
 [ext_resource type="Material" path="res://assets/materials/sofa_fabric.tres" id="9_sofa"]
 [ext_resource type="Material" path="res://assets/materials/radiator.tres" id="10_radiator"]
 [ext_resource type="Material" path="res://assets/materials/shelf_wood.tres" id="11_shelf"]
+[ext_resource type="Script" path="res://scripts/world/robbie_swarm.gd" id="12_robbies"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0"]
 size = Vector3(14, 0.2, 12)
@@ -77,7 +78,7 @@ tonemap_mode = 2
 environment = SubResource("Environment_room")
 
 [node name="WindowLight" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.8660, 0.0000, -0.5000, -0.4096, 0.5736, -0.7094, 0.2868, 0.8192, 0.4967, 0, 6, 0)
+transform = Transform3D(0.8660, -0.4096, 0.2868, 0.0000, 0.5736, 0.8192, -0.5000, -0.7094, 0.4967, 0, 6, 0)
 light_energy = 0.8
 shadow_enabled = true
 directional_shadow_max_distance = 30.0
@@ -208,6 +209,10 @@ surface_material_override/0 = ExtResource("6_carpet")
 [node name="CrumbField" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 script = ExtResource("5_field")
+
+[node name="Robbies" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+script = ExtResource("12_robbies")
 
 [node name="TrashBin" parent="." instance=ExtResource("2_bin")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 0, 5.3)

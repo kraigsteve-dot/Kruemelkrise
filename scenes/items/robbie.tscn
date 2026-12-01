@@ -1,0 +1,105 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_0"]
+albedo_color = Color(0.25, 0.26, 0.3, 1)
+metallic = 0
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_1"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+metallic = 0
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_2"]
+albedo_color = Color(0.35, 0.36, 0.4, 1)
+metallic = 0
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_3"]
+albedo_color = Color(0.3, 1, 0.5, 1)
+metallic = 0
+roughness = 0.8
+emission_enabled = true
+emission = Color(0.3, 1, 0.5, 1)
+emission_energy_multiplier = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_4"]
+albedo_color = Color(0.2, 0.16, 0.12, 1)
+metallic = 0
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="Mesh_0"]
+top_radius = 0.17
+bottom_radius = 0.17
+height = 0.07
+radial_segments = 20
+rings = 0
+
+[sub_resource type="TorusMesh" id="Mesh_1"]
+inner_radius = 0.165
+outer_radius = 0.18
+rings = 24
+ring_segments = 6
+
+[sub_resource type="CylinderMesh" id="Mesh_2"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.012
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_3"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.025
+radial_segments = 12
+rings = 0
+
+[sub_resource type="SphereMesh" id="Mesh_4"]
+radius = 0.012
+height = 0.024
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Mesh_5"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.01
+radial_segments = 8
+rings = 0
+
+[node name="robbie" type="Node3D"]
+
+[node name="SideBrush" type="Node3D" parent="." groups=["spin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+metadata/spin_axis = Vector3(0, 1, 0)
+
+[node name="Part0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+mesh = SubResource("Mesh_0")
+surface_material_override/0 = SubResource("Mat_0")
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("Mesh_1")
+surface_material_override/0 = SubResource("Mat_1")
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+mesh = SubResource("Mesh_2")
+surface_material_override/0 = SubResource("Mat_2")
+
+[node name="Part3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.05)
+mesh = SubResource("Mesh_3")
+surface_material_override/0 = SubResource("Mat_1")
+
+[node name="Part4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.095, -0.08)
+mesh = SubResource("Mesh_4")
+surface_material_override/0 = SubResource("Mat_3")
+
+[node name="Part5" type="MeshInstance3D" parent="SideBrush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.005, -0.1)
+mesh = SubResource("Mesh_5")
+surface_material_override/0 = SubResource("Mat_4")
