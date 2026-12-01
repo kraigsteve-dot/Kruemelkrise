@@ -1,0 +1,238 @@
+keys,de,en
+GAME_TITLE,KRÜMELKRISE,CRUMB CRISIS
+HUD_MONEY,%s Münzen,%s coins
+HUD_BAG,%s: %s / %s,%s: %s / %s
+HUD_BAG_INFINITE,%s: ∞,%s: ∞
+BAG_NAME_POCKET,Hosentasche,Pocket
+BAG_NAME_BUCKET,Eimer,Bucket
+BAG_NAME_BAG,Saugerbeutel,Vacuum bag
+HUD_BAG_FULL,Voll! Ab zum Mülleimer.,Full! Off to the bin.
+HUD_CRUMBS_LEFT,%s Krümel übrig,%s crumbs left
+HUD_CLICK_HINT,Klick!,Click!
+HUD_BIN_PROMPT,E: Ausleeren,E: Empty
+HUD_CHUTE_PROMPT,E: Müllrutsche,E: Trash chute
+HUD_PAYOUT,+%s Münzen,+%s coins
+HUD_CONTROLS,WASD: laufen · Maus: umsehen · Linksklick: sammeln · E: ausleeren · Tab: Shop · Esc: Maus frei,WASD: move · Mouse: look · Left click: collect · E: empty · Tab: shop · Esc: free mouse
+HUD_TURBO_READY,Turbo bereit (T),Turbo ready (T)
+HUD_TURBO_ACTIVE,TURBO!,TURBO!
+HUD_TURBO_COOLDOWN,Turbo: %d s,Turbo: %d s
+HUD_ESPRESSO_READY,Espresso bereit (Q),Espresso ready (Q)
+HUD_ESPRESSO_ACTIVE,Koffein! Tempo +50 %,Caffeine! Speed +50%
+HUD_ESPRESSO_COOLDOWN,Espresso: %d s,Espresso: %d s
+HUD_MOTHER_IN_LAW,Die Schwiegermutter ist da! Doppeltes Geld!,Mother-in-law is here! Double money!
+HUD_TOOL,Werkzeug: %s,Tool: %s
+HUD_SAVED,Gespeichert,Saved
+SHOP_TITLE,Krümel-Shop,Crumb Shop
+SHOP_BUY,Kaufen,Buy
+SHOP_SOON,Kommt bald,Coming soon
+SHOP_LEVEL,Stufe %d / %d,Level %d / %d
+SHOP_GOAL,Das große Ziel,The ultimate goal
+SHOP_CLOSE,Schließen (Tab),Close (Tab)
+SHOP_EMPTY,Gerade nichts im Angebot. Weitersammeln!,Nothing on offer right now. Keep collecting!
+SHOP_LANGUAGE,Sprache: Deutsch,Language: English
+SHOP_RESET,Spielstand zurücksetzen,Reset save game
+SHOP_RESET_CONFIRM,Wirklich? Nochmal klicken,Really? Click again
+PATH_Werkzeug,Werkzeug,Tool
+PATH_Saugkraft,Saugkraft,Suction
+PATH_Beutel,Beutel,Bag
+PATH_Helfer,Helfer,Helpers
+PATH_Krümelwert,Krümelwert,Crumb value
+PATH_Suche,Suche,Search
+PATH_Zone,Zone,Zone
+PATH_Bonus,Bonus,Bonus
+PATH_Boost,Boost,Boost
+NUM_THOUSAND,Tsd.,K
+NUM_MILLION,Mio.,M
+NUM_BILLION,Mrd.,B
+NUM_TRILLION,Bio.,T
+NUM_QUADRILLION,Brd.,Qa
+NUM_QUINTILLION,Trio.,Qi
+UPG_W0_NAME,Bloße Hände,Bare Hands
+UPG_W0_DESC,Start: 1 Krümel pro Klick,Start: 1 crumb per click
+UPG_W0_GAG,Jeder fängt mal klein an. Sehr klein.,Everyone starts small. Very small.
+UPG_W1_NAME,Handfeger,Hand Brush
+UPG_W1_DESC,Fegt Häufchen zusammen: 3 Krümel pro Zug,Sweeps little piles together: 3 crumbs per stroke
+UPG_W1_GAG,Endlich ein Werkzeug. Die Zivilisation beginnt.,"Finally, a tool. Civilization begins."
+UPG_W2_NAME,Kehrschaufel,Dustpan
+UPG_W2_DESC,10 Krümel pro Zug,10 crumbs per stroke
+UPG_W2_GAG,Die Schaufel zum Feger. Ein Dreamteam.,The pan to the brush. A dream team.
+UPG_W3_NAME,Akku-Handsauger,Cordless Handheld Vac
+UPG_W3_DESC,Automatisches Saugen: 10 Krümel/s,Automatic suction: 10 crumbs/s
+UPG_W3_GAG,Brummt. Saugt. Akku hält 4 Minuten.,Hums. Sucks. Battery lasts 4 minutes.
+UPG_W4_NAME,Omas Bodenstaubsauger,Grandma's Upright Vac
+UPG_W4_DESC,"Saugrate ×1,2",Suction rate ×1.2
+UPG_W4_GAG,"Baujahr 1987. Laut wie ein Düsenjet, unkaputtbar.","Built in 1987. Loud as a jet, indestructible."
+UPG_W4b_NAME,Nass-Trocken-Sauger,Wet & Dry Vac
+UPG_W4b_DESC,"Saugrate ×1,2, saugt auch verschütteten Saft","Suction rate ×1.2, also slurps spilled juice"
+UPG_W4b_GAG,Aus dem Keller vom Nachbarn. Er weiß es noch nicht.,From the neighbour's basement. He doesn't know yet.
+UPG_W5_NAME,Wirbelsturm 3000,Whirlwind 3000
+UPG_W5_DESC,"Saugrate ×1,2",Suction rate ×1.2
+UPG_W5_GAG,Wirbelt die Krümel im Kreis. Hypnotisch. Man vergisst kurz den Ring.,Spins the crumbs in circles. Hypnotic. You briefly forget the ring.
+UPG_W6_NAME,Baustellen-Bernd,Construction Site Bernd
+UPG_W6_DESC,"Saugrate ×1,2",Suction rate ×1.2
+UPG_W6_GAG,Vom Bau ausgeliehen. Riecht nach Zement und Leberkäse.,Borrowed from the building site. Smells of cement and sausage.
+UPG_W7_NAME,Laubsauger,Leaf Vacuum
+UPG_W7_DESC,"Saugrate ×1,2",Suction rate ×1.2
+UPG_W7_GAG,Nicht für den Innenbereich zugelassen. Egal.,Not approved for indoor use. Whatever.
+UPG_W8_NAME,Straßenkehrmaschine,Street Sweeper
+UPG_W8_DESC,"Saugrate ×1,2",Suction rate ×1.2
+UPG_W8_GAG,Passt kaum durch die Tür. Die Tür passt jetzt nicht mehr.,Barely fits through the door. The door no longer fits.
+UPG_W9_NAME,"Flugzeugtriebwerk, rückwärts montiert","Jet Engine, Installed Backwards"
+UPG_W9_DESC,"Saugrate ×1,2",Suction rate ×1.2
+UPG_W9_GAG,Die Nachbarn haben angerufen. Und die Flugsicherung.,The neighbours called. So did air traffic control.
+UPG_W10_NAME,Schwarzes Loch in einer Thermoskanne,Black Hole in a Thermos
+UPG_W10_DESC,"Saugrate ×1,8 und saugt alles im Sichtfeld",Suction rate ×1.8 and sucks up everything in sight
+UPG_W10_GAG,Bitte nicht schütteln.,Please do not shake.
+UPG_S1_NAME,Turbo-Lunge,Turbo Lungs
+UPG_S1_DESC,"Saugrate +2,5 %",Suction rate +2.5%
+UPG_S1_GAG,Ab Stufe 8 saugt er auch die Gardinen an.,From level 8 it sucks in the curtains too.
+UPG_S2_NAME,XXL-Düse,XXL Nozzle
+UPG_S2_DESC,"Saugradius +2,5 %",Suction radius +2.5%
+UPG_S2_GAG,Jetzt mit 20 % mehr Düse. Wissenschaftlich nicht belegt.,Now with 20% more nozzle. Not scientifically proven.
+UPG_S3_NAME,Hausschuhe mit Rennstreifen,Racing-Stripe Slippers
+UPG_S3_DESC,Laufgeschwindigkeit +5 %,Movement speed +5%
+UPG_S3_GAG,Drei Streifen = dreimal schneller. Fast.,Three stripes = three times faster. Almost.
+UPG_S4_NAME,Turbo-Knopf,Turbo Button
+UPG_S4_DESC,"Taste T: 5 s Saugrate ×5, Abklingzeit 60 s (−5 s pro Stufe)","Key T: 5 s suction ×5, cooldown 60 s (−5 s per level)"
+UPG_S4_GAG,Steht nicht in der Anleitung. Weil es keine gibt.,Not in the manual. Because there is none.
+UPG_B0_NAME,Hosentasche,Trouser Pocket
+UPG_B0_DESC,Start: Platz für 20 Krümel,Start: room for 20 crumbs
+UPG_B0_GAG,Krümel in der Hosentasche. Waschmaschine wird sich freuen.,Crumbs in your trouser pocket. The washing machine will be thrilled.
+UPG_B1_NAME,Eimer,Bucket
+UPG_B1_DESC,Platz ×5 (100 Krümel),Capacity ×5 (100 crumbs)
+UPG_B1_GAG,Ein Eimer! Die Krümel-Logistik nimmt Formen an.,A bucket! Crumb logistics is taking shape.
+UPG_B2_NAME,Größerer Beutel,Bigger Bag
+UPG_B2_DESC,Saugerbeutel +25 %,Vacuum bag +25%
+UPG_B2_GAG,"Weniger laufen, mehr krümeln.","Less walking, more crumbing."
+UPG_B3_NAME,Mülleimer rückt näher,Bin Moves Closer
+UPG_B3_DESC,Weg zum Mülleimer −30 %,Distance to the bin −30%
+UPG_B3_GAG,Ästhetik? Egal. Effizienz!,Aesthetics? Who cares. Efficiency!
+UPG_B4_NAME,Mülleimer-Filiale,Bin Franchise
+UPG_B4_DESC,Zweiter Ausleerpunkt im Raum,Second emptying point in the room
+UPG_B4_GAG,Expansion! Jetzt auch in der Sofaecke.,Expansion! Now also in the sofa corner.
+UPG_B5_NAME,Schnellverschluss,Quick Release
+UPG_B5_DESC,Ausleeren dauert nur noch halb so lang,Emptying takes half as long
+UPG_B5_GAG,"Klick, zack, leer.","Click, zap, empty."
+UPG_B6_NAME,Müllrutsche,Trash Chute
+UPG_B6_DESC,Ausleeren von überall per Knopfdruck,Empty from anywhere at the push of a button
+UPG_B6_GAG,Direkt durch die Wand. Der Vermieter weiß nichts.,Straight through the wall. The landlord doesn't know.
+UPG_B7_NAME,Pressbeutel,Compactor Bag
+UPG_B7_DESC,Beutel ×10,Bag ×10
+UPG_B7_GAG,Presst Krümel zu Krümelbriketts.,Presses crumbs into crumb briquettes.
+UPG_B8_NAME,Robbie leert automatisch,Robbie Empties For You
+UPG_B8_DESC,Beutel wird nebenbei geleert,Bag gets emptied automatically
+UPG_B8_GAG,Robbie hat einen neuen Lieblingsjob.,Robbie has a new favourite job.
+UPG_B9_NAME,Portal-Beutel,Portal Bag
+UPG_B9_DESC,Unendlicher Beutel: direkte Auszahlung,Infinite bag: instant payout
+UPG_B9_GAG,Wohin die Krümel gehen? Fragen Sie nicht.,Where do the crumbs go? Don't ask.
+UPG_H1_NAME,Mitbewohner mit Handfeger,Roommate with a Brush
+UPG_H1_DESC,"+1 Helfer: 0,5 Krümel/s",+1 helper: 0.5 crumbs/s
+UPG_H1_GAG,Arbeitet für Pizza. Isst dabei Pizza. Krümelt.,Works for pizza. Eats pizza while working. Crumbs.
+UPG_H2_NAME,Saugroboter Robbie,Robbie the Robo-Vac
+UPG_H2_DESC,"+1 Roboter: 0,5 Krümel/s",+1 robot: 0.5 crumbs/s
+UPG_H2_GAG,Bleibt manchmal unter dem Sofa stecken und piept traurig.,Sometimes gets stuck under the sofa and beeps sadly.
+UPG_H3_NAME,Kartiermodus,Mapping Mode
+UPG_H3_DESC,Roboter fahren in Bahnen: +50 %,Robots drive in lanes: +50%
+UPG_H3_GAG,Robbie hat jetzt einen Plan. Und WLAN.,Robbie has a plan now. And Wi-Fi.
+UPG_H4_NAME,Leihhund Bello,Bello the Borrowed Dog
+UPG_H4_DESC,"Frisst Krümel im Umkreis von 2 m (kein Geld!), legt Fläche frei: hilft bei der Ringsuche","Eats crumbs within 2 m (no money!), clears space: helps find the ring"
+UPG_H4_GAG,"Frisst nur die leckeren. Chips ja, Brokkoli nein.","Only eats the tasty ones. Crisps yes, broccoli no."
+UPG_H5_NAME,Hausmeister Horst,Horst the Caretaker
+UPG_H5_DESC,+1 Horst: 3 Krümel/s,+1 Horst: 3 crumbs/s
+UPG_H5_GAG,Hat schon alles gesehen. Sagt nur: Na servas.,"Has seen it all. Only says: 'Well, there you go.'"
+UPG_H6_NAME,Putzkolonne Glanz & Gloria,Shine & Glory Cleaning Crew
+UPG_H6_DESC,Alle Helfer ×2,All helpers ×2
+UPG_H6_GAG,"Kommen zu dritt, gehen zu fünft.","Arrive as three, leave as five."
+UPG_H7_NAME,Drohnenflotte,Drone Fleet
+UPG_H7_DESC,+1 Drohne: 5 Krümel/s,+1 drone: 5 crumbs/s
+UPG_H7_GAG,Surrt wie ein Wespennest mit Mission.,Buzzes like a wasp nest on a mission.
+UPG_H8_NAME,Robo-Mutterschiff,Robo Mothership
+UPG_H8_DESC,Alle Roboter und Drohnen ×2,All robots and drones ×2
+UPG_H8_GAG,Robbie ist jetzt Kapitän.,Robbie is captain now.
+UPG_K1_NAME,Krümel to go,Crumbs To Go
+UPG_K1_DESC,"Krümelwert ×1,6",Crumb value ×1.6
+UPG_K1_GAG,Tütchen am Flohmarktstand. 10 Cent das Stück.,Little bags at the flea market. 10 cents each.
+UPG_K2_NAME,Bäckerei Bröselmann,Crumbley's Bakery
+UPG_K2_DESC,"Krümelwert ×1,6",Crumb value ×1.6
+UPG_K2_GAG,Kauft dir die Krümel im Hinterhof ab. Keine Fragen.,Buys your crumbs in the back yard. No questions asked.
+UPG_K3_NAME,Fairbrösel,Fair Crumb
+UPG_K3_DESC,"Krümelwert ×2,4",Crumb value ×2.4
+UPG_K3_GAG,Bio-Siegel. Handverlesen seit gestern.,Organic label. Hand-picked since yesterday.
+UPG_K4_NAME,Streuselstudio,Streusel Studio
+UPG_K4_DESC,"Krümelwert ×2,4",Crumb value ×2.4
+UPG_K4_GAG,Konditoreien reißen sich um deine Krümel.,Patisseries are fighting over your crumbs.
+UPG_K5_NAME,Maison de Miette,Maison de Miette
+UPG_K5_DESC,"Krümelwert ×2,4",Crumb value ×2.4
+UPG_K5_GAG,Ein Krümel im Glasflakon. 49 Euro.,One crumb in a glass flacon. 49 euros.
+UPG_K6_NAME,Krümel-Börse,Crumb Exchange
+UPG_K6_DESC,"Krümelwert ×3,2",Crumb value ×3.2
+UPG_K6_GAG,Aktie KRÜM geht durch die Decke.,CRUMB stock goes through the roof.
+UPG_K7_NAME,Crumbcorp International,Crumbcorp International
+UPG_K7_DESC,Krümelwert ×4,Crumb value ×4
+UPG_K7_GAG,Weltkonzern. Das Logo ist ein Krümel. Natürlich.,Global corporation. The logo is a crumb. Of course.
+UPG_K8_NAME,Der Krümel-Standard,The Crumb Standard
+UPG_K8_DESC,Krümelwert ×4,Crumb value ×4
+UPG_K8_GAG,Krümel ersetzen das Gold als Weltwährung.,Crumbs replace gold as the world currency.
+UPG_K9_NAME,Hübsche Verpackung,Fancy Packaging
+UPG_K9_DESC,Krümelwert +10 %,Crumb value +10%
+UPG_K9_GAG,"Schleifchen drauf, Preis rauf.","Put a bow on it, put the price up."
+UPG_F1_NAME,Taschenlampe,Flashlight
+UPG_F1_DESC,"Ring und Bonusfunde blitzen im Umkreis +0,5 m auf",Ring and bonus finds sparkle within +0.5 m
+UPG_F1_GAG,"Leuchtet auch Dinge an, die man nie sehen wollte.",Also lights up things you never wanted to see.
+UPG_F2_NAME,Opas Lupe,Grandpa's Magnifier
+UPG_F2_DESC,Goldkrümel sind von Weitem sichtbar,Golden crumbs are visible from afar
+UPG_F2_GAG,Opa hat damit 1974 eine Briefmarke gefunden. Jetzt: Gold.,Grandpa found a stamp with it in 1974. Now: gold.
+UPG_F3_NAME,Metalldetektor vom Flohmarkt,Flea Market Metal Detector
+UPG_F3_DESC,Piept bei Metall in 3 m (auch Kronkorken!),Beeps at metal within 3 m (bottle caps too!)
+UPG_F3_GAG,Piept bei jedem Kronkorken. Und beim Gürtel.,Beeps at every bottle cap. And at your belt.
+UPG_F4_NAME,Ringfilter,Ring Filter
+UPG_F4_DESC,"Detektor ignoriert Müll, Reichweite +2 m","Detector ignores junk, range +2 m"
+UPG_F4_GAG,Endlich nur noch Gold. Theoretisch.,Finally only gold. In theory.
+UPG_F5_NAME,Hellseherin am Telefon,Psychic Hotline
+UPG_F5_DESC,Schließt eine der Ring-Zonen (Z3–Z5) aus,Rules out one of the ring zones (Z3–Z5)
+UPG_F5_GAG,"„Ich sehe … einen Teppich.“ 2,99 Euro pro Minute.",'I see … a carpet.' 2.99 euros per minute.
+UPG_F6_NAME,Spürhund Rex,Rex the Sniffer Dog
+UPG_F6_DESC,Pfeil zeigt grob Richtung Ring,Arrow roughly points towards the ring
+UPG_F6_GAG,Bellos großer Bruder. Hat bei der Polizei gekündigt.,Bello's big brother. Quit the police force.
+UPG_F7_NAME,Röntgenbrille aus dem Comicheft,Comic Book X-Ray Specs
+UPG_F7_DESC,Ring durch Krümel hindurch sichtbar in 5 m,Ring visible through crumbs within 5 m
+UPG_F7_GAG,Hat 1 Dollar gekostet. Funktioniert trotzdem.,Cost 1 dollar. Works anyway.
+UPG_Z1_NAME,Wagenheber,Car Jack
+UPG_Z1_DESC,Zone frei: unter dem Sofa (ab 400.000 gesaugten Krümeln),"Zone unlocked: under the sofa (from 400,000 crumbs collected)"
+UPG_Z1_GAG,"Was da unten liegt, bleibt unter uns.",What lies down there stays between us.
+UPG_Z2_NAME,Kissen-Ausklopfer,Cushion Beater
+UPG_Z2_DESC,Zone frei: zwischen den Sofakissen (ab 1 Mio. gesaugten Krümeln),Zone unlocked: between the sofa cushions (from 1M crumbs collected)
+UPG_Z2_GAG,Die Schatzkammer jeder Wohnung.,Every home's treasure chamber.
+UPG_Z3_NAME,Heizkörperbürste,Radiator Brush
+UPG_Z3_DESC,"Zone frei: hinter der Heizung (ab 1,8 Mio. gesaugten Krümeln)",Zone unlocked: behind the radiator (from 1.8M crumbs collected)
+UPG_Z3_GAG,Seit dem Einzug nicht mehr betreten.,Nobody has been back there since moving in.
+UPG_Z4_NAME,Opas Klappleiter,Grandpa's Stepladder
+UPG_Z4_DESC,"Zone frei: auf dem Bücherregal (ab 2,5 Mio. gesaugten Krümeln)",Zone unlocked: on top of the bookshelf (from 2.5M crumbs collected)
+UPG_Z4_GAG,Krümel auf dem Regal? Fragen Sie nicht.,Crumbs on the shelf? Don't ask.
+UPG_Z5_NAME,Fitnessstudio-Abo,Gym Membership
+UPG_Z5_DESC,"Zone frei: unter dem Teppichrand (ab 3,1 Mio. gesaugten Krümeln)",Zone unlocked: under the carpet edge (from 3.1M crumbs collected)
+UPG_Z5_GAG,Man muss den Teppich anheben können. Leg Day.,You have to be able to lift the carpet. Leg day.
+UPG_E1_NAME,Pfand-Profi,Deposit Pro
+UPG_E1_DESC,"Bonusfunde (Münzen, Pfand) +25 %","Bonus finds (coins, bottle deposits) +25%"
+UPG_E1_GAG,Hinter dem Sofa liegt ein Vermögen in Pfandflaschen.,There's a fortune in empty bottles behind the sofa.
+UPG_E2_NAME,Flohmarktstand,Flea Market Stall
+UPG_E2_DESC,"Gefundener Müll (Lego, Socken) bringt Geld","Found junk (Lego, socks) earns money"
+UPG_E2_GAG,"Einzelne Socke, gut erhalten: 50 Cent.","Single sock, good condition: 50 cents."
+UPG_E3_NAME,Glückssocke,Lucky Sock
+UPG_E3_DESC,1 % Chance pro Stufe auf Goldkrümel (×25),1% chance per level for golden crumbs (×25)
+UPG_E3_GAG,Ungewaschen. Wegen dem Glück.,Unwashed. For luck.
+UPG_E4_NAME,Bröselbank,Crumb Bank
+UPG_E4_DESC,Jede Auszahlung +5 % Bonus pro Stufe,Every payout +5% bonus per level
+UPG_E4_GAG,"Krümel-Sparbuch mit Top-Konditionen. Ohne Zinseszins, sorry.","Crumb savings account with top conditions. No compound interest, sorry."
+UPG_X1_NAME,Doppelter Espresso,Double Espresso
+UPG_X1_DESC,"Taste Q: 30 s Tempo +50 %, Abklingzeit 3 min; +10 s Dauer pro Stufe","Key Q: 30 s speed +50%, cooldown 3 min; +10 s duration per level"
+UPG_X1_GAG,"Hände zittern, Teppich glänzt.","Hands shaking, carpet shining."
+UPG_X2_NAME,Putz-Playlist,Cleaning Playlist
+UPG_X2_DESC,Dauerhaft +5 % Tempo,Permanently +5% speed
+UPG_X2_GAG,Mit dem richtigen Beat saugt es sich wie von selbst.,With the right beat it practically vacuums itself.
+UPG_X3_NAME,Schwiegermutter-Besuch,Mother-in-Law Visit
+UPG_X3_DESC,Event alle 10 min: 60 s doppeltes Geld,Event every 10 min: 60 s double money
+UPG_X3_GAG,Sie kommt. Sie sieht alles. Jetzt aber schnell.,She's coming. She sees everything. Quick now.
+UPG_X4_NAME,Krümfluencer,Crumbfluencer
+UPG_X4_DESC,Dein Teppich geht viral: alle Einnahmen +50 %,Your carpet goes viral: all income +50%
+UPG_X4_GAG,1 Mio. Follower. Alle wollen Krümel sehen.,1M followers. Everyone wants to see crumbs.

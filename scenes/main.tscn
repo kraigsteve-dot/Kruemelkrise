@@ -1,158 +1,226 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://scenes/objects/crumb.tscn" id="2_crumb"]
+[ext_resource type="PackedScene" path="res://scenes/world/trash_bin.tscn" id="2_bin"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="3_hud"]
-[ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="4_cam"]
-[ext_resource type="Material" path="res://assets/materials/carpet.tres" id="5_carpet"]
-[ext_resource type="Material" path="res://assets/materials/floor_wood.tres" id="6_floor"]
-[ext_resource type="Material" path="res://assets/materials/crumb_red.tres" id="7_red"]
-[ext_resource type="Material" path="res://assets/materials/crumb_yellow.tres" id="8_yellow"]
-[ext_resource type="Material" path="res://assets/materials/crumb_cyan.tres" id="9_cyan"]
-[ext_resource type="Material" path="res://assets/materials/crumb_pink.tres" id="10_pink"]
-[ext_resource type="Material" path="res://assets/materials/crumb_green.tres" id="11_green"]
-[ext_resource type="Material" path="res://assets/materials/crumb_purple.tres" id="12_purple"]
+[ext_resource type="PackedScene" path="res://ui/shop.tscn" id="4_shop"]
+[ext_resource type="Script" path="res://scripts/world/crumb_field.gd" id="5_field"]
+[ext_resource type="Material" path="res://assets/materials/carpet.tres" id="6_carpet"]
+[ext_resource type="Material" path="res://assets/materials/floor_wood.tres" id="7_floor"]
+[ext_resource type="Material" path="res://assets/materials/wall.tres" id="8_wall"]
+[ext_resource type="Material" path="res://assets/materials/sofa_fabric.tres" id="9_sofa"]
+[ext_resource type="Material" path="res://assets/materials/radiator.tres" id="10_radiator"]
+[ext_resource type="Material" path="res://assets/materials/shelf_wood.tres" id="11_shelf"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_main"]
-sky_top_color = Color(0.45, 0.62, 0.85, 1)
-sky_horizon_color = Color(0.85, 0.78, 0.7, 1)
-ground_bottom_color = Color(0.3, 0.22, 0.16, 1)
-ground_horizon_color = Color(0.85, 0.78, 0.7, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_0"]
+size = Vector3(14, 0.2, 12)
 
-[sub_resource type="Sky" id="Sky_main"]
-sky_material = SubResource("ProceduralSkyMaterial_main")
+[sub_resource type="BoxShape3D" id="BoxShape3D_0"]
+size = Vector3(14, 0.2, 12)
 
-[sub_resource type="Environment" id="Environment_main"]
-background_mode = 2
-sky = SubResource("Sky_main")
-ambient_light_source = 3
-ambient_light_energy = 0.8
-tonemap_mode = 2
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(14.4, 2.8, 0.2)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
-size = Vector2(80, 80)
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(14.4, 2.8, 0.2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
-size = Vector3(80, 1, 80)
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.2, 2.8, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(0.2, 2.8, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(2.6, 0.45, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(2.6, 0.45, 0.95)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(2.6, 0.9, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(2.6, 0.9, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.25, 0.65, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(0.25, 0.65, 0.95)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.12, 0.6, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(0.12, 0.6, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(1.2, 2.1, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(1.2, 2.1, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_carpet"]
-size = Vector3(40, 0.06, 30)
+size = Vector3(10, 0.02, 8)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_carpet"]
-size = Vector3(40, 0.06, 30)
+[sub_resource type="Environment" id="Environment_room"]
+background_mode = 1
+background_color = Color(0.82, 0.78, 0.72, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.95, 0.88, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
 
 [node name="Main" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_main")
+environment = SubResource("Environment_room")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.8192, 0.0000, -0.5736, -0.4394, 0.6428, -0.6275, 0.3687, 0.7660, 0.5265, 0, 12, 0)
-light_energy = 1.2
+[node name="WindowLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660, 0.0000, -0.5000, -0.4096, 0.5736, -0.7094, 0.2868, 0.8192, 0.4967, 0, 6, 0)
+light_energy = 0.8
 shadow_enabled = true
-directional_shadow_max_distance = 60.0
+directional_shadow_max_distance = 30.0
 
-[node name="Floor" type="StaticBody3D" parent="."]
+[node name="CeilingLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 1.4
+omni_range = 12.0
 
-[node name="FloorMesh" type="MeshInstance3D" parent="Floor"]
-mesh = SubResource("PlaneMesh_floor")
-surface_material_override/0 = ExtResource("6_floor")
+[node name="Room" type="Node3D" parent="."]
 
-[node name="FloorCollision" type="CollisionShape3D" parent="Floor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-shape = SubResource("BoxShape3D_floor")
+[node name="Floor" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
-[node name="Carpet" type="StaticBody3D" parent="."]
+[node name="Mesh" type="MeshInstance3D" parent="Room/Floor"]
+mesh = SubResource("BoxMesh_0")
+surface_material_override/0 = ExtResource("7_floor")
 
-[node name="CarpetMesh" type="MeshInstance3D" parent="Carpet"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+[node name="Collision" type="CollisionShape3D" parent="Room/Floor"]
+shape = SubResource("BoxShape3D_0")
+
+[node name="WallNorth" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -6.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/WallNorth"]
+mesh = SubResource("BoxMesh_1")
+surface_material_override/0 = ExtResource("8_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/WallNorth"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="WallSouth" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 6.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/WallSouth"]
+mesh = SubResource("BoxMesh_1")
+surface_material_override/0 = ExtResource("8_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/WallSouth"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="WallWest" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 1.4, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/WallWest"]
+mesh = SubResource("BoxMesh_2")
+surface_material_override/0 = ExtResource("8_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/WallWest"]
+shape = SubResource("BoxShape3D_2")
+
+[node name="WallEast" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 1.4, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/WallEast"]
+mesh = SubResource("BoxMesh_2")
+surface_material_override/0 = ExtResource("8_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/WallEast"]
+shape = SubResource("BoxShape3D_2")
+
+[node name="SofaSeat" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, -5.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/SofaSeat"]
+mesh = SubResource("BoxMesh_3")
+surface_material_override/0 = ExtResource("9_sofa")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/SofaSeat"]
+shape = SubResource("BoxShape3D_3")
+
+[node name="SofaBack" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -5.88)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/SofaBack"]
+mesh = SubResource("BoxMesh_4")
+surface_material_override/0 = ExtResource("9_sofa")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/SofaBack"]
+shape = SubResource("BoxShape3D_4")
+
+[node name="SofaArmLeft" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 0.325, -5.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/SofaArmLeft"]
+mesh = SubResource("BoxMesh_5")
+surface_material_override/0 = ExtResource("9_sofa")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/SofaArmLeft"]
+shape = SubResource("BoxShape3D_5")
+
+[node name="SofaArmRight" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 0.325, -5.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/SofaArmRight"]
+mesh = SubResource("BoxMesh_5")
+surface_material_override/0 = ExtResource("9_sofa")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/SofaArmRight"]
+shape = SubResource("BoxShape3D_5")
+
+[node name="Radiator" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0.45, 1.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/Radiator"]
+mesh = SubResource("BoxMesh_6")
+surface_material_override/0 = ExtResource("10_radiator")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/Radiator"]
+shape = SubResource("BoxShape3D_6")
+
+[node name="Bookshelf" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 1.05, -2.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/Bookshelf"]
+mesh = SubResource("BoxMesh_7")
+surface_material_override/0 = ExtResource("11_shelf")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/Bookshelf"]
+shape = SubResource("BoxShape3D_7")
+
+[node name="Carpet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 mesh = SubResource("BoxMesh_carpet")
-surface_material_override/0 = ExtResource("5_carpet")
+surface_material_override/0 = ExtResource("6_carpet")
 
-[node name="CarpetCollision" type="CollisionShape3D" parent="Carpet"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
-shape = SubResource("BoxShape3D_carpet")
+[node name="CrumbField" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+script = ExtResource("5_field")
+
+[node name="TrashBin" parent="." instance=ExtResource("2_bin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 0, 5.3)
+move_upgrade = "B3"
+closer_position = Vector3(3.2, 0, 3.6)
+
+[node name="TrashBinSofa" parent="." instance=ExtResource("2_bin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -5.4)
+required_upgrade = "B4"
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-
-[node name="Camera" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.8, -0.6, 0, 0.6, 0.8, 0, 6, 8)
-current = true
-fov = 60.0
-script = ExtResource("4_cam")
-target_path = NodePath("../Player")
-
-[node name="Crumbs" type="Node3D" parent="."]
-
-[node name="Crumb01" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(0.8982, 0, -0.4396, 0, 1, 0, 0.4396, 0, 0.8982, 3, 0.06, -2)
-mesh_scale = Vector3(0.93, 0.61, 0.98)
-crumb_material = ExtResource("7_red")
-
-[node name="Crumb02" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(-0.9989, 0, 0.0467, 0, 1, 0, -0.0467, 0, -0.9989, -4, 0.06, -3)
-mesh_scale = Vector3(1.08, 0.80, 0.89)
-crumb_material = ExtResource("8_yellow")
-
-[node name="Crumb03" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(0.8419, 0, -0.5396, 0, 1, 0, 0.5396, 0, 0.8419, 6, 0.06, 4)
-mesh_scale = Vector3(0.73, 0.56, 0.60)
-crumb_material = ExtResource("9_cyan")
-
-[node name="Crumb04" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(0.1674, 0, -0.9859, 0, 1, 0, 0.9859, 0, 0.1674, -2, 0.06, 5)
-mesh_scale = Vector3(1.00, 0.93, 0.85)
-crumb_material = ExtResource("10_pink")
-
-[node name="Crumb05" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(-0.7966, 0, -0.6045, 0, 1, 0, 0.6045, 0, -0.7966, 1, 0.06, -7)
-mesh_scale = Vector3(1.14, 1.12, 1.17)
-crumb_material = ExtResource("11_green")
-
-[node name="Crumb06" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(-0.2463, 0, -0.9692, 0, 1, 0, 0.9692, 0, -0.2463, -7, 0.06, 1)
-mesh_scale = Vector3(1.38, 0.86, 1.58)
-crumb_material = ExtResource("12_purple")
-
-[node name="Crumb07" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(0.4036, 0, 0.9149, 0, 1, 0, -0.9149, 0, 0.4036, 8, 0.06, -6)
-mesh_scale = Vector3(0.80, 0.52, 0.74)
-crumb_material = ExtResource("7_red")
-
-[node name="Crumb08" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(-0.6955, 0, -0.7186, 0, 1, 0, 0.7186, 0, -0.6955, -6, 0.06, -8)
-mesh_scale = Vector3(0.83, 0.69, 0.87)
-crumb_material = ExtResource("8_yellow")
-
-[node name="Crumb09" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(0.2732, 0, -0.9620, 0, 1, 0, 0.9620, 0, 0.2732, 4, 0.06, 9)
-mesh_scale = Vector3(1.08, 0.68, 0.89)
-crumb_material = ExtResource("9_cyan")
-
-[node name="Crumb10" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(-0.8589, 0, 0.5121, 0, 1, 0, -0.5121, 0, -0.8589, -9, 0.06, 6)
-mesh_scale = Vector3(1.18, 0.91, 1.09)
-crumb_material = ExtResource("10_pink")
-
-[node name="Crumb11" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(-0.3150, 0, 0.9491, 0, 1, 0, -0.9491, 0, -0.3150, 10, 0.06, 1)
-mesh_scale = Vector3(1.02, 0.73, 1.14)
-crumb_material = ExtResource("11_green")
-
-[node name="Crumb12" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(0.7077, 0, 0.7065, 0, 1, 0, -0.7065, 0, 0.7077, 0, 0.06, 4)
-mesh_scale = Vector3(0.87, 0.72, 0.88)
-crumb_material = ExtResource("12_purple")
-
-[node name="Crumb13" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(0.7372, 0, -0.6756, 0, 1, 0, 0.6756, 0, 0.7372, -3, 0.06, -12)
-mesh_scale = Vector3(1.21, 0.87, 1.44)
-crumb_material = ExtResource("7_red")
-
-[node name="Crumb14" parent="Crumbs" instance=ExtResource("2_crumb")]
-transform = Transform3D(-0.9976, 0, -0.0693, 0, 1, 0, 0.0693, 0, -0.9976, 12, 0.06, -11)
-mesh_scale = Vector3(0.99, 0.90, 0.85)
-crumb_material = ExtResource("8_yellow")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 3.5)
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="Shop" parent="." instance=ExtResource("4_shop")]

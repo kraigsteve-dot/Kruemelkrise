@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/trash_bin.gd" id="1_bin"]
+[ext_resource type="Material" path="res://assets/materials/bin_metal.tres" id="2_mat"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_range"]
+radius = 1.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bin"]
+top_radius = 0.25
+bottom_radius = 0.22
+height = 0.65
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bin"]
+radius = 0.25
+height = 0.65
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lid"]
+top_radius = 0.2
+bottom_radius = 0.27
+height = 0.06
+
+[node name="TrashBin" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_bin")
+
+[node name="Range" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_range")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, 0)
+mesh = SubResource("CylinderMesh_bin")
+surface_material_override/0 = ExtResource("2_mat")
+
+[node name="LidMesh" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+mesh = SubResource("CylinderMesh_lid")
+surface_material_override/0 = ExtResource("2_mat")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, 0)
+shape = SubResource("CylinderShape3D_bin")

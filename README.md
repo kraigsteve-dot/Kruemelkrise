@@ -3,18 +3,20 @@
 Ein kleines 3D-Spiel, entwickelt mit **Godot 4** und **GDScript**.
 Schauplatz ist ein riesiger Teppich, auf dem überall bunte Krümel liegen – und eine kleine Spielfigur, die mittendrin steht.
 
-> **Status:** Technische Grundstruktur (Version 0.1.0). Es gibt eine begehbare Testszene, aber noch keine Spielmechaniken.
+> **Status:** Version 0.2.0 – Fundament und Kern-Spielablauf (Phase 1 + Kern von Phase 2). Ein Wohnzimmer in Ich-Perspektive, Krümel sammeln, Mülleimer, Geld, Shop.
 
 ---
 
 ## Was ist bisher drin?
 
-- Eine 3D-Hauptszene mit großem Teppich auf Holzboden
-- Sonnenlicht mit Schatten und einfachem Himmel
-- Eine Spielfigur (Kapsel mit Augen), steuerbar mit **WASD** oder **Pfeiltasten**
-- Eine Kamera, die der Spielfigur von schräg oben folgt
-- 14 bunte Krümel, die sich langsam drehen und leicht wippen
-- Ein einfaches HUD mit Titel, Krümelanzahl und Steuerungshinweis
+- **Wohnzimmer in Ich-Perspektive** mit riesigem Teppich, Sofa, Heizung, Bücherregal und Mülleimer
+- **Krümel-Felder-System:** 3 Mio. Krümel auf dem Teppich, aufgeteilt in Felder (sichtbar ist eine repräsentative Menge)
+- **Kern-Spielablauf:** per Hand sammeln → Hosentasche voll → zum Mülleimer → Geld
+- **Shop (Tab)** mit allen 63 Upgrades aus `data/upgrades.json`, sortiert nach Preis
+  - Umgesetzt: Werkzeuge (Hände bis Schwarzes Loch), Saugkraft, Beutel-Pfad, Helfer, Krümel-Karriere, Turbo, Espresso, Putz-Playlist, Schwiegermutter, Krümfluencer, Bröselbank
+  - Noch „Kommt bald“: Zonen, Ringsuche, Bonusfunde, Leihhund Bello, Schnellverschluss
+- **Deutsch und Englisch** (umschaltbar im Shop), Zahlen mit Mio./Mrd./Bio. bzw. M/B/T
+- **Automatisches Speichern** alle 30 Sekunden und beim Beenden
 
 Alle Grafiken bestehen aus Godot-Grundformen und selbst definierten Materialien – **keine externen oder kostenpflichtigen Assets**.
 
@@ -43,10 +45,28 @@ Falls Godot meldet, das Projekt stamme aus einer anderen Version, einfach bestä
 
 | Taste | Aktion |
 |---|---|
-| W / ↑ | vorwärts |
-| S / ↓ | rückwärts |
-| A / ← | links |
-| D / → | rechts |
+| W A S D / Pfeiltasten | laufen |
+| Maus | umsehen |
+| Linksklick | Krümel sammeln (mit Sauger: gedrückt halten) |
+| E | Beutel am Mülleimer ausleeren |
+| Tab | Shop öffnen/schließen |
+| T | Turbo (ab Upgrade „Turbo-Knopf“) |
+| Q | Espresso (ab Upgrade „Doppelter Espresso“) |
+| Esc | Maus freigeben (Klick ins Spiel holt sie zurück) |
+| F8 | **Nur zum Testen:** Geld ×10 (nur im Editor/Debug-Build) |
+
+## Testen (Checkliste)
+
+1. Start: Siehst du das Wohnzimmer und ein pulsierendes „Klick!“?
+2. Klick auf den Teppich: Zählt die Hosentasche hoch (max. 20)?
+3. Zum Mülleimer (hinten rechts) laufen, **E** drücken: Gibt es Münzen?
+4. **Tab:** Öffnet sich der Shop? Kannst du den Handfeger kaufen?
+5. Mit **F8** Geld holen und Handsauger kaufen: Saugt er bei gedrückter Maustaste?
+6. Sprache im Shop umschalten: Wechseln alle Texte?
+7. Spiel beenden und neu starten: Ist der Spielstand noch da?
+8. Fühlen sich die ersten 5 Minuten gut an? Was nervt, was macht Spaß?
+
+Spielstand zurücksetzen: im Shop unten „Spielstand zurücksetzen“ (zweimal klicken).
 
 ## Ordnerstruktur
 
@@ -56,22 +76,27 @@ Kruemelkrise/
 ├── icon.svg               Projekt-Icon
 ├── README.md              Diese Datei
 ├── CLAUDE.md              Technische Regeln für die Zusammenarbeit
+├── GAME_DESIGN.md         Konzept, Spielregeln, Entscheidungen, Fahrplan
+├── data/upgrades.json     Alle Upgrades (Kosten, Effekte) – datengetrieben
+├── localization/texts.csv Alle Texte auf Deutsch und Englisch
 ├── scenes/                Alle Spielszenen (.tscn)
-│   ├── main.tscn          Hauptszene (Teppich, Licht, Kamera, Spieler, Krümel)
-│   ├── player/            Spielfigur
-│   └── objects/           Spielobjekte (z. B. Krümel)
+│   ├── main.tscn          Hauptszene (Wohnzimmer, Krümelfeld, Mülleimer, Spieler)
+│   ├── player/            Spielfigur (Ich-Perspektive)
+│   └── world/             Spielobjekte (z. B. Mülleimer)
 ├── scripts/               Alle GDScript-Dateien (.gd)
+│   ├── autoload/          Globaler Spielzustand „Game“ (Geld, Upgrades, Speichern)
+│   ├── core/              Hilfsklassen (Zahlenformat)
 │   ├── player/
-│   ├── camera/
-│   ├── objects/
-│   └── ui/
+│   ├── world/             Krümelfeld, Mülleimer
+│   └── ui/                HUD, Shop
 ├── assets/                Materialien und Grafiken
 │   ├── materials/         Materialien (.tres)
 │   ├── textures/          Texturen / Bilder
 │   ├── models/            3D-Modelle
 │   └── audio/             Sounds und Musik
-└── ui/                    Benutzeroberfläche (HUD, Menüs)
-    └── hud.tscn
+└── ui/                    Benutzeroberfläche
+    ├── hud.tscn
+    └── shop.tscn
 ```
 
 ## Lizenz der Inhalte

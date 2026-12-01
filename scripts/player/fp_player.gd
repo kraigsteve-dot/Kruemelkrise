@@ -1,0 +1,95 @@
+extends CharacterBody3D
+## Spielfigur in Ich-Perspektive.
+## WASD/Pfeiltasten laufen, Maus umsehen, Linksklick sammeln,
+## E ausleeren, T Turbo, Q Espresso, Esc gibt die Maus frei.
+
+@export var base_speed: float = 3.0
+@export var acceleration: float = 14.0
+@export var mouse_sensitivity: float = 0.0025
+@export var click_cooldown: float = 0.1
+
+var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var _click_timer: float = 0.0
+var _vacuum_accum: float = 0.0
+
+@onready var _head: Node3D = $Head
+@onready var _ray: RayCast3D = $Head/Camera3D/RayCast3D
+
+
+func _ready() -> void:
+	add_to_group("player")
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Game.ui_open:
+		return
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var motion: InputEventMouseMotion = event
+		rotate_y(-motion.relative.x * mouse_sensitivity)
+		_head.rotate_x(-motion.relative.y * mouse_sensitivity)
+		_head.rotation.x = clampf(_head.rotation.x, deg_to_rad(-85.0), deg_to_rad(85.0))
+	elif event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseButton and event.is_pressed() and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		# Erster Klick nach Esc holt nur die Maus zurück, sammelt aber nicht.
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("interact"):
+		if Game.can_empty_here():
+			Game.empty_bag()
+	elif event.is_action_pressed("turbo"):
+		Game.activate_turbo()
+	elif event.is_action_pressed("espresso"):
+		Game.activate_espresso()
+
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
+
+	var input_dir: Vector2 = Vector2.ZERO
+	if not Game.ui_open:
+		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
+	var speed: float = base_speed * Game.current_move_mult()
+	velocity.x = move_toward(velocity.x, direction.x * speed, acceleration * delta)
+	velocity.z = move_toward(velocity.z, direction.z * speed, acceleration * delta)
+	move_and_slide()
+
+	_click_timer = maxf(0.0, _click_timer - delta)
+	if Game.ui_open or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		_vacuum_accum = 0.0
+		return
+	_handle_collecting(delta)
+
+
+func _handle_collecting(delta: float) -> void:
+	if Game.tool_mode == "vacuum":
+		if not Input.is_action_pressed("collect"):
+			_vacuum_accum = 0.0
+			return
+		_vacuum_accum += Game.current_vacuum_rate() * delta
+		var whole: int = int(_vacuum_accum)
+		if whole <= 0:
+			return
+		_vacuum_accum -= whole
+		_collect(whole)
+	else:
+		if Input.is_action_just_pressed("collect") and _click_timer <= 0.0:
+			_click_timer = click_cooldown
+			_collect(Game.per_action)
+
+
+func _collect(amount: int) -> void:
+	var space: int = Game.bag_space()
+	if space <= 0 or Game.crumb_field == null:
+		return
+	_ray.force_raycast_update()
+	if not _ray.is_colliding():
+		return
+	var point: Vector3 = _ray.get_collision_point()
+	var taken: int = Game.crumb_field.take_at(point, Game.tool_radius, mini(amount, space))
+	if taken > 0:
+		Game.add_crumbs(taken)
+		Game.player_collected.emit(taken)

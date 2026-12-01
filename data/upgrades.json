@@ -1,0 +1,927 @@
+{
+ "version": 1,
+ "upgrades": [
+  {
+   "id": "W0",
+   "path": "Werkzeug",
+   "max_level": 1,
+   "base_cost": 0,
+   "cost_factor": 1,
+   "phase": "Start",
+   "requires": null,
+   "implemented": true,
+   "effect": {
+    "type": "tool",
+    "tier": 0,
+    "mode": "click",
+    "per_action": 1,
+    "radius": 0.25
+   }
+  },
+  {
+   "id": "W1",
+   "path": "Werkzeug",
+   "max_level": 1,
+   "base_cost": 11,
+   "cost_factor": 1,
+   "phase": "Start",
+   "requires": null,
+   "implemented": true,
+   "effect": {
+    "type": "tool",
+    "tier": 1,
+    "mode": "click",
+    "per_action": 3,
+    "radius": 0.4
+   }
+  },
+  {
+   "id": "W2",
+   "path": "Werkzeug",
+   "max_level": 1,
+   "base_cost": 30,
+   "cost_factor": 1,
+   "phase": "Start",
+   "requires": "W1",
+   "implemented": true,
+   "effect": {
+    "type": "tool",
+    "tier": 2,
+    "mode": "click",
+    "per_action": 10,
+    "radius": 0.5
+   }
+  },
+  {
+   "id": "W3",
+   "path": "Werkzeug",
+   "max_level": 1,
+   "base_cost": 150,
+   "cost_factor": 1,
+   "phase": "Start",
+   "requires": "W2",
+   "implemented": true,
+   "effect": {
+    "type": "tool",
+    "tier": 3,
+    "mode": "vacuum",
+    "rate": 10,
+    "radius": 0.5
+   }
+  },
+  {
+   "id": "W4",
+   "path": "Werkzeug",
+   "max_level": 1,
+   "base_cost": 3700,
+   "cost_factor": 1,
+   "phase": "Früh",
+   "requires": "W3",
+   "implemented": true,
+   "effect": {
+    "type": "tool",
+    "tier": 4,
+    "mode": "vacuum",
+    "rate_mult": 1.2
+   }
+  },
+  {
+   "id": "W4b",
+   "path": "Werkzeug",
+   "max_level": 1,
+   "base_cost": 15000,
+   "cost_factor": 1,
+   "phase": "Früh",
+   "requires": "W4",
+   "implemented": true,
+   "effect": {
+    "type": "tool",
+    "tier": 5,
+    "mode": "vacuum",
+    "rate_mult": 1.2
+   }
+  },
+  {
+   "id": "W5",
+   "path": "Werkzeug",
+   "max_level": 1,
+   "base_cost": 86000,
+   "cost_factor": 1,
+   "phase": "Früh",
+   "requires": "W4b",
+   "implemented": true,
+   "effect": {
+    "type": "tool",
+    "tier": 6,
+    "mode": "vacuum",
+    "rate_mult": 1.2
+   }
+  },
+  {
+   "id": "W6",
+   "path": "Werkzeug",
+   "max_level": 1,
+   "base_cost": 2000000,
+   "cost_factor": 1,
+   "phase": "Mitte",
+   "requires": "W5",
+   "implemented": true,
+   "effect": {
+    "type": "tool",
+    "tier": 7,
+    "mode": "vacuum",
+    "rate_mult": 1.2
+   }
+  },
+  {
+   "id": "W7",
+   "path": "Werkzeug",
+   "max_level": 1,
+   "base_cost": 59000000,
+   "cost_factor": 1,
+   "phase": "Mitte",
+   "requires": "W6",
+   "implemented": true,
+   "effect": {
+    "type": "tool",
+    "tier": 8,
+    "mode": "vacuum",
+    "rate_mult": 1.2
+   }
+  },
+  {
+   "id": "W8",
+   "path": "Werkzeug",
+   "max_level": 1,
+   "base_cost": 2200000000,
+   "cost_factor": 1,
+   "phase": "Spät",
+   "requires": "W7",
+   "implemented": true,
+   "effect": {
+    "type": "tool",
+    "tier": 9,
+    "mode": "vacuum",
+    "rate_mult": 1.2
+   }
+  },
+  {
+   "id": "W9",
+   "path": "Werkzeug",
+   "max_level": 1,
+   "base_cost": 140000000000,
+   "cost_factor": 1,
+   "phase": "Endgame",
+   "requires": "W8",
+   "implemented": true,
+   "effect": {
+    "type": "tool",
+    "tier": 10,
+    "mode": "vacuum",
+    "rate_mult": 1.2
+   }
+  },
+  {
+   "id": "W10",
+   "path": "Werkzeug",
+   "max_level": 1,
+   "base_cost": 1000000000000,
+   "cost_factor": 1,
+   "phase": "Endgame",
+   "requires": "W9",
+   "implemented": true,
+   "effect": {
+    "type": "tool",
+    "tier": 11,
+    "mode": "vacuum",
+    "rate_mult": 1.8
+   }
+  },
+  {
+   "id": "S1",
+   "path": "Saugkraft",
+   "max_level": 10,
+   "base_cost": 23,
+   "cost_factor": 1.35,
+   "phase": "Früh",
+   "requires": "W3",
+   "implemented": true,
+   "effect": {
+    "type": "suction_rate_pct",
+    "value": 0.025
+   }
+  },
+  {
+   "id": "S2",
+   "path": "Saugkraft",
+   "max_level": 10,
+   "base_cost": 36,
+   "cost_factor": 1.45,
+   "phase": "Früh",
+   "requires": "W3",
+   "implemented": true,
+   "effect": {
+    "type": "suction_radius_pct",
+    "value": 0.025
+   }
+  },
+  {
+   "id": "S3",
+   "path": "Saugkraft",
+   "max_level": 15,
+   "base_cost": 29,
+   "cost_factor": 1.5,
+   "phase": "Start",
+   "requires": null,
+   "implemented": true,
+   "effect": {
+    "type": "move_speed_pct",
+    "value": 0.05
+   }
+  },
+  {
+   "id": "S4",
+   "path": "Saugkraft",
+   "max_level": 10,
+   "base_cost": 7700,
+   "cost_factor": 1.6,
+   "phase": "Mitte",
+   "requires": "W4",
+   "implemented": true,
+   "effect": {
+    "type": "turbo",
+    "mult": 5,
+    "duration": 5,
+    "cooldown": 60,
+    "cooldown_per_level": -5
+   }
+  },
+  {
+   "id": "B0",
+   "path": "Beutel",
+   "max_level": 1,
+   "base_cost": 0,
+   "cost_factor": 1,
+   "phase": "Start",
+   "requires": null,
+   "implemented": true,
+   "effect": {
+    "type": "bag_base",
+    "value": 20
+   }
+  },
+  {
+   "id": "B1",
+   "path": "Beutel",
+   "max_level": 1,
+   "base_cost": 48,
+   "cost_factor": 1,
+   "phase": "Start",
+   "requires": "W2",
+   "implemented": true,
+   "effect": {
+    "type": "bag_base",
+    "value": 100
+   }
+  },
+  {
+   "id": "B2",
+   "path": "Beutel",
+   "max_level": 30,
+   "base_cost": 17,
+   "cost_factor": 1.4,
+   "phase": "Früh",
+   "requires": "W3",
+   "implemented": true,
+   "effect": {
+    "type": "bag_pct",
+    "value": 0.25
+   }
+  },
+  {
+   "id": "B3",
+   "path": "Beutel",
+   "max_level": 1,
+   "base_cost": 400,
+   "cost_factor": 1,
+   "phase": "Start",
+   "requires": null,
+   "implemented": true,
+   "effect": {
+    "type": "bin_closer"
+   }
+  },
+  {
+   "id": "B4",
+   "path": "Beutel",
+   "max_level": 1,
+   "base_cost": 7700,
+   "cost_factor": 1,
+   "phase": "Früh",
+   "requires": "B3",
+   "implemented": true,
+   "effect": {
+    "type": "second_bin"
+   }
+  },
+  {
+   "id": "B5",
+   "path": "Beutel",
+   "max_level": 5,
+   "base_cost": 2900,
+   "cost_factor": 1.8,
+   "phase": "Früh",
+   "requires": "B3",
+   "implemented": false,
+   "effect": {
+    "type": "empty_speed",
+    "value": 0.5
+   }
+  },
+  {
+   "id": "B6",
+   "path": "Beutel",
+   "max_level": 1,
+   "base_cost": 140000,
+   "cost_factor": 1,
+   "phase": "Mitte",
+   "requires": "B4",
+   "implemented": true,
+   "effect": {
+    "type": "chute"
+   }
+  },
+  {
+   "id": "B7",
+   "path": "Beutel",
+   "max_level": 1,
+   "base_cost": 120000000,
+   "cost_factor": 1,
+   "phase": "Spät",
+   "requires": "B6",
+   "implemented": true,
+   "effect": {
+    "type": "bag_mult",
+    "value": 10
+   }
+  },
+  {
+   "id": "B8",
+   "path": "Beutel",
+   "max_level": 1,
+   "base_cost": 4100000,
+   "cost_factor": 1,
+   "phase": "Mitte",
+   "requires": "H2",
+   "implemented": true,
+   "effect": {
+    "type": "auto_empty"
+   }
+  },
+  {
+   "id": "B9",
+   "path": "Beutel",
+   "max_level": 1,
+   "base_cost": 15000000000,
+   "cost_factor": 1,
+   "phase": "Endgame",
+   "requires": "B7",
+   "implemented": true,
+   "effect": {
+    "type": "portal_bag"
+   }
+  },
+  {
+   "id": "H1",
+   "path": "Helfer",
+   "max_level": 10,
+   "base_cost": 130,
+   "cost_factor": 1.6,
+   "phase": "Start",
+   "requires": null,
+   "implemented": true,
+   "effect": {
+    "type": "helper",
+    "group": "people",
+    "rate": 0.5
+   }
+  },
+  {
+   "id": "H2",
+   "path": "Helfer",
+   "max_level": 25,
+   "base_cost": 1400,
+   "cost_factor": 1.4,
+   "phase": "Früh",
+   "requires": "W3",
+   "implemented": true,
+   "effect": {
+    "type": "helper",
+    "group": "robots",
+    "rate": 0.5
+   }
+  },
+  {
+   "id": "H3",
+   "path": "Helfer",
+   "max_level": 1,
+   "base_cost": 50000,
+   "cost_factor": 1,
+   "phase": "Früh",
+   "requires": "H2",
+   "implemented": true,
+   "effect": {
+    "type": "helper_mult",
+    "group": "robots",
+    "value": 1.5
+   }
+  },
+  {
+   "id": "H4",
+   "path": "Helfer",
+   "max_level": 1,
+   "base_cost": 33000,
+   "cost_factor": 1,
+   "phase": "Früh",
+   "requires": null,
+   "implemented": false,
+   "effect": {
+    "type": "dog",
+    "radius": 2.0
+   }
+  },
+  {
+   "id": "H5",
+   "path": "Helfer",
+   "max_level": 10,
+   "base_cost": 470000,
+   "cost_factor": 1.7,
+   "phase": "Mitte",
+   "requires": "H1",
+   "implemented": true,
+   "effect": {
+    "type": "helper",
+    "group": "people",
+    "rate": 3
+   }
+  },
+  {
+   "id": "H6",
+   "path": "Helfer",
+   "max_level": 1,
+   "base_cost": 11000000,
+   "cost_factor": 1,
+   "phase": "Mitte",
+   "requires": "H5",
+   "implemented": true,
+   "effect": {
+    "type": "helper_mult",
+    "group": "all",
+    "value": 2
+   }
+  },
+  {
+   "id": "H7",
+   "path": "Helfer",
+   "max_level": 10,
+   "base_cost": 5800000000,
+   "cost_factor": 1.8,
+   "phase": "Spät",
+   "requires": "H6",
+   "implemented": true,
+   "effect": {
+    "type": "helper",
+    "group": "drones",
+    "rate": 5
+   }
+  },
+  {
+   "id": "H8",
+   "path": "Helfer",
+   "max_level": 1,
+   "base_cost": 730000000000,
+   "cost_factor": 1,
+   "phase": "Endgame",
+   "requires": "H7",
+   "implemented": true,
+   "effect": {
+    "type": "helper_mult",
+    "group": "machines",
+    "value": 2
+   }
+  },
+  {
+   "id": "K1",
+   "path": "Krümelwert",
+   "max_level": 1,
+   "base_cost": 260,
+   "cost_factor": 1,
+   "phase": "Start",
+   "requires": null,
+   "implemented": true,
+   "effect": {
+    "type": "value_mult",
+    "value": 1.6
+   }
+  },
+  {
+   "id": "K2",
+   "path": "Krümelwert",
+   "max_level": 1,
+   "base_cost": 4500,
+   "cost_factor": 1,
+   "phase": "Früh",
+   "requires": "K1",
+   "implemented": true,
+   "effect": {
+    "type": "value_mult",
+    "value": 1.6
+   }
+  },
+  {
+   "id": "K3",
+   "path": "Krümelwert",
+   "max_level": 1,
+   "base_cost": 68000,
+   "cost_factor": 1,
+   "phase": "Früh",
+   "requires": "K2",
+   "implemented": true,
+   "effect": {
+    "type": "value_mult",
+    "value": 2.4
+   }
+  },
+  {
+   "id": "K4",
+   "path": "Krümelwert",
+   "max_level": 1,
+   "base_cost": 1200000,
+   "cost_factor": 1,
+   "phase": "Mitte",
+   "requires": "K3",
+   "implemented": true,
+   "effect": {
+    "type": "value_mult",
+    "value": 2.4
+   }
+  },
+  {
+   "id": "K5",
+   "path": "Krümelwert",
+   "max_level": 1,
+   "base_cost": 34000000,
+   "cost_factor": 1,
+   "phase": "Mitte",
+   "requires": "K4",
+   "implemented": true,
+   "effect": {
+    "type": "value_mult",
+    "value": 2.4
+   }
+  },
+  {
+   "id": "K6",
+   "path": "Krümelwert",
+   "max_level": 1,
+   "base_cost": 1400000000,
+   "cost_factor": 1,
+   "phase": "Spät",
+   "requires": "K5",
+   "implemented": true,
+   "effect": {
+    "type": "value_mult",
+    "value": 3.2
+   }
+  },
+  {
+   "id": "K7",
+   "path": "Krümelwert",
+   "max_level": 1,
+   "base_cost": 83000000000,
+   "cost_factor": 1,
+   "phase": "Endgame",
+   "requires": "K6",
+   "implemented": true,
+   "effect": {
+    "type": "value_mult",
+    "value": 4
+   }
+  },
+  {
+   "id": "K8",
+   "path": "Krümelwert",
+   "max_level": 1,
+   "base_cost": 350000000000,
+   "cost_factor": 1,
+   "phase": "Endgame",
+   "requires": "K7",
+   "implemented": true,
+   "effect": {
+    "type": "value_mult",
+    "value": 4
+   }
+  },
+  {
+   "id": "K9",
+   "path": "Krümelwert",
+   "max_level": 20,
+   "base_cost": 61,
+   "cost_factor": 1.5,
+   "phase": "Start",
+   "requires": "K1",
+   "implemented": true,
+   "effect": {
+    "type": "value_pct",
+    "value": 0.1
+   }
+  },
+  {
+   "id": "F1",
+   "path": "Suche",
+   "max_level": 5,
+   "base_cost": 680,
+   "cost_factor": 2.2,
+   "phase": "Früh",
+   "requires": null,
+   "implemented": false,
+   "effect": {
+    "type": "flashlight",
+    "value": 0.5
+   }
+  },
+  {
+   "id": "F2",
+   "path": "Suche",
+   "max_level": 1,
+   "base_cost": 140000,
+   "cost_factor": 1,
+   "phase": "Mitte",
+   "requires": "E3",
+   "implemented": false,
+   "effect": {
+    "type": "magnifier"
+   }
+  },
+  {
+   "id": "F3",
+   "path": "Suche",
+   "max_level": 1,
+   "base_cost": 180000,
+   "cost_factor": 1,
+   "phase": "Mitte",
+   "requires": null,
+   "implemented": false,
+   "effect": {
+    "type": "detector",
+    "range": 3
+   }
+  },
+  {
+   "id": "F4",
+   "path": "Suche",
+   "max_level": 3,
+   "base_cost": 4100000,
+   "cost_factor": 3,
+   "phase": "Mitte",
+   "requires": "F3",
+   "implemented": false,
+   "effect": {
+    "type": "ring_filter",
+    "range": 2
+   }
+  },
+  {
+   "id": "F5",
+   "path": "Suche",
+   "max_level": 2,
+   "base_cost": 22000000,
+   "cost_factor": 5,
+   "phase": "Spät",
+   "requires": null,
+   "implemented": false,
+   "effect": {
+    "type": "psychic"
+   }
+  },
+  {
+   "id": "F6",
+   "path": "Suche",
+   "max_level": 1,
+   "base_cost": 2800000000,
+   "cost_factor": 1,
+   "phase": "Spät",
+   "requires": "H4",
+   "implemented": false,
+   "effect": {
+    "type": "sniffer"
+   }
+  },
+  {
+   "id": "F7",
+   "path": "Suche",
+   "max_level": 1,
+   "base_cost": 350000000000,
+   "cost_factor": 1,
+   "phase": "Endgame",
+   "requires": "F6",
+   "implemented": false,
+   "effect": {
+    "type": "xray",
+    "range": 5
+   }
+  },
+  {
+   "id": "Z1",
+   "path": "Zone",
+   "max_level": 1,
+   "base_cost": 2000,
+   "cost_factor": 1,
+   "phase": "Früh",
+   "requires": null,
+   "implemented": false,
+   "effect": {
+    "type": "zone",
+    "zone": 1,
+    "gate": 400000
+   }
+  },
+  {
+   "id": "Z2",
+   "path": "Zone",
+   "max_level": 1,
+   "base_cost": 50000,
+   "cost_factor": 1,
+   "phase": "Mitte",
+   "requires": "Z1",
+   "implemented": false,
+   "effect": {
+    "type": "zone",
+    "zone": 2,
+    "gate": 1000000
+   }
+  },
+  {
+   "id": "Z3",
+   "path": "Zone",
+   "max_level": 1,
+   "base_cost": 2000000,
+   "cost_factor": 1,
+   "phase": "Mitte",
+   "requires": "Z2",
+   "implemented": false,
+   "effect": {
+    "type": "zone",
+    "zone": 3,
+    "gate": 1800000
+   }
+  },
+  {
+   "id": "Z4",
+   "path": "Zone",
+   "max_level": 1,
+   "base_cost": 100000000,
+   "cost_factor": 1,
+   "phase": "Spät",
+   "requires": "Z3",
+   "implemented": false,
+   "effect": {
+    "type": "zone",
+    "zone": 4,
+    "gate": 2500000
+   }
+  },
+  {
+   "id": "Z5",
+   "path": "Zone",
+   "max_level": 1,
+   "base_cost": 2000000000,
+   "cost_factor": 1,
+   "phase": "Endgame",
+   "requires": "Z4",
+   "implemented": false,
+   "effect": {
+    "type": "zone",
+    "zone": 5,
+    "gate": 3100000
+   }
+  },
+  {
+   "id": "E1",
+   "path": "Bonus",
+   "max_level": 10,
+   "base_cost": 2200,
+   "cost_factor": 1.7,
+   "phase": "Früh",
+   "requires": null,
+   "implemented": false,
+   "effect": {
+    "type": "bonus_pct",
+    "value": 0.25
+   }
+  },
+  {
+   "id": "E2",
+   "path": "Bonus",
+   "max_level": 1,
+   "base_cost": 19000,
+   "cost_factor": 1,
+   "phase": "Früh",
+   "requires": null,
+   "implemented": false,
+   "effect": {
+    "type": "flea_market"
+   }
+  },
+  {
+   "id": "E3",
+   "path": "Bonus",
+   "max_level": 5,
+   "base_cost": 86000,
+   "cost_factor": 2.5,
+   "phase": "Mitte",
+   "requires": "E2",
+   "implemented": false,
+   "effect": {
+    "type": "gold_chance",
+    "value": 0.01,
+    "mult": 25
+   }
+  },
+  {
+   "id": "E4",
+   "path": "Bonus",
+   "max_level": 5,
+   "base_cost": 22000000,
+   "cost_factor": 4,
+   "phase": "Spät",
+   "requires": "K5",
+   "implemented": true,
+   "effect": {
+    "type": "payout_pct",
+    "value": 0.05
+   }
+  },
+  {
+   "id": "X1",
+   "path": "Boost",
+   "max_level": 5,
+   "base_cost": 540,
+   "cost_factor": 1.8,
+   "phase": "Früh",
+   "requires": null,
+   "implemented": true,
+   "effect": {
+    "type": "espresso",
+    "speed": 0.5,
+    "duration": 30,
+    "duration_per_level": 10,
+    "cooldown": 180
+   }
+  },
+  {
+   "id": "X2",
+   "path": "Boost",
+   "max_level": 5,
+   "base_cost": 2900,
+   "cost_factor": 2.5,
+   "phase": "Früh",
+   "requires": null,
+   "implemented": true,
+   "effect": {
+    "type": "speed_pct",
+    "value": 0.05
+   }
+  },
+  {
+   "id": "X3",
+   "path": "Boost",
+   "max_level": 1,
+   "base_cost": 41000,
+   "cost_factor": 1,
+   "phase": "Mitte",
+   "requires": null,
+   "implemented": true,
+   "effect": {
+    "type": "mother_in_law",
+    "interval": 600,
+    "duration": 60,
+    "mult": 2
+   }
+  },
+  {
+   "id": "X4",
+   "path": "Boost",
+   "max_level": 3,
+   "base_cost": 250000000,
+   "cost_factor": 10,
+   "phase": "Spät",
+   "requires": "K4",
+   "implemented": true,
+   "effect": {
+    "type": "income_pct",
+    "value": 0.5
+   }
+  }
+ ]
+}
