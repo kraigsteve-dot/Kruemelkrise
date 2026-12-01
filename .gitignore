@@ -1,0 +1,26 @@
+# Godot 4 – vom Editor erzeugte Daten (werden lokal neu generiert)
+.godot/
+.import/
+
+# Exporte und Builds
+/build/
+/export/
+*.exe
+*.pck
+*.zip
+
+# Export-Presets können Pfade/Passwörter enthalten
+export_credentials.cfg
+
+# Mono / C# (nicht verwendet, zur Sicherheit)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Betriebssystem / Editoren
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.tmp
