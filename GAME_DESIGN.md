@@ -30,7 +30,8 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
   Krümel in Zone n sind 2ⁿ-mal so viel wert.
 - **Spieltempo-Regel:** Geld darf absurd eskalieren, der Krümel-Durchsatz (Krümel pro Sekunde) bleibt begrenzt.
   Sonst ist der Raum in Minuten leer (Ergebnis der Balancing-Simulation vom 01.12.2026).
-- **Balancing-Stand:** Simulation ergibt Ring nach ca. 3,1 h (Zone 3), 3,6 h (Zone 4), 4,5 h (Zone 5).
+- **Balancing-Stand:** Simulation ergibt Handsauger nach ca. 4,5 min, Nass-Trocken-Sauger nach ca. 1 h,
+  Ring nach ca. 2,9 h (Zone 3), 3,4 h (Zone 4), 4,3 h (Zone 5).
 - **Zielspielzeit:** 3–5 Stunden bis zum Ring.
 
 ## Grundsatzentscheidungen (01.12.2026)
