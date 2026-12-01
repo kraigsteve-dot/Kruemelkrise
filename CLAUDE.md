@@ -1,0 +1,63 @@
+# CLAUDE.md – Technische Regeln für KRÜMELKRISE
+
+Diese Datei legt fest, wie Claude in diesem Repository arbeitet. Sie gilt für jede Änderung.
+
+## 1. Technische Basis (nicht ändern ohne Rücksprache)
+
+- **Engine:** Godot 4 (Projekt-Feature-Tag `4.6`, kompatibel mit neueren 4.x-Versionen)
+- **Sprache:** ausschließlich GDScript – kein C#, keine GDExtensions
+- **Renderer:** `gl_compatibility` (Compatibility). Keine Features, die nur in Forward+ oder Mobile funktionieren (z. B. SDFGI, VoxelGI, volumetrischer Nebel, SSR, SSAO).
+- **Zielplattform:** Windows-PC
+- **Hauptszene:** `res://scenes/main.tscn`
+
+## 2. Ordnerstruktur
+
+| Ordner | Inhalt |
+|---|---|
+| `scenes/` | Alle Spielszenen (`.tscn`), nach Thema in Unterordnern (`player/`, `objects/`, später z. B. `levels/`) |
+| `scripts/` | Alle Skripte (`.gd`), Unterordner spiegeln `scenes/` bzw. `ui/` |
+| `assets/materials/` | Materialien (`.tres`) |
+| `assets/textures/` | Bilder und Texturen |
+| `assets/models/` | 3D-Modelle (bevorzugt `.glb`) |
+| `assets/audio/` | Sounds und Musik (bevorzugt `.ogg`) |
+| `ui/` | UI-Szenen (HUD, Menüs) |
+
+Neue Dateien kommen immer in den passenden Ordner. Keine Dateien im Projekt-Root außer Projekt- und Doku-Dateien.
+
+## 3. Benennung
+
+- Dateien und Ordner: `snake_case` (z. B. `follow_camera.gd`, `crumb_red.tres`)
+- Knoten in Szenen: `PascalCase` (z. B. `Player`, `CarpetMesh`)
+- Variablen und Funktionen: `snake_case`; private mit Unterstrich (`_gravity`)
+- Konstanten: `UPPER_SNAKE_CASE`
+- Signale: Vergangenheitsform (`crumb_collected`)
+- Keine Umlaute in Datei- und Ordnernamen (Umlaute in angezeigtem Text sind okay)
+
+## 4. GDScript-Stil
+
+- Statische Typisierung verwenden (`var speed: float = 5.0`, `func foo() -> void:`)
+- Einrückung mit Tabs (Godot-Standard)
+- Einstellbare Werte als `@export`, Knotenreferenzen über `@onready`
+- Kurze deutsche Kommentare (`##`) am Anfang jedes Skripts: Wozu ist es da?
+- Eingaben nur über Input-Actions aus `project.godot` (`move_forward`, `move_back`, `move_left`, `move_right`), keine fest kodierten Tasten
+- Eine Szene = eine Verantwortung; Wiederverwendbares als eigene Szene instanziieren
+
+## 5. Assets
+
+- **Keine kostenpflichtigen Assets.** Nur selbst erstellte Inhalte oder freie Lizenzen (bevorzugt CC0).
+- Jede fremde Quelle wird in `assets/CREDITS.md` mit Link und Lizenz eingetragen.
+- Bis es eigene Modelle gibt: Godot-Grundformen (Box, Kugel, Kapsel, Ebene) + Materialien.
+
+## 6. Repository und Git
+
+- Der Ordner `.godot/` und Exporte werden nie eingecheckt (siehe `.gitignore`).
+- Zeilenenden LF (siehe `.gitattributes`).
+- Arbeit immer auf einem eigenen Branch (`feature/...`, `fix/...`), Übernahme per Pull Request in `main`.
+- Kleine, thematisch saubere Commits mit klarer Nachricht.
+
+## 7. Arbeitsweise
+
+- Nur das umsetzen, was im aktuellen Schritt verlangt ist. Keine Spielmechaniken vorwegnehmen.
+- Szenen- und Ressourcendateien (`.tscn`, `.tres`) müssen gültig und von Godot ladbar sein; alle `res://`-Pfade müssen existieren.
+- Nach jeder Änderung prüfen: Projektstruktur vollständig, Pfade korrekt, README aktuell.
+- Erklärungen an Lars auf Deutsch, verständlich und ohne unnötigen Fachjargon.
