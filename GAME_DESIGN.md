@@ -8,7 +8,7 @@ Man beginnt mit bloßen Händen und arbeitet sich über absurde Upgrades bis zum
 „Schwarzen Loch in einer Thermoskanne“ hoch.
 
 - **V1:** ein großer Raum, ein Ziel (Ring), ein Ende
-- **V2 (später):** Kampagne mit mehreren Leveln/Orten und Gegenspielern (Kind, Hund)
+- **V2 (später):** weitere Locations, frei wählbar – keine Kampagne (siehe unten)
 - Englischer Titel: **CRUMB CRISIS**
 
 ## Upgrade-Liste
@@ -61,6 +61,32 @@ Ablauf, wenn der Ring gefunden wird (Texte `PROPOSAL_*` in `texts.csv`):
    - **Krise bewältigt.**
 4. **Statistik-Bildschirm:** Spielzeit, gesammelte Krümel, verdiente Münzen, Ausleerungen, Bonusfunde, gekaufte Upgrades, Erfolge x/40.
 5. Button **„Weiterspielen“**: zurück ins Wohnzimmer, alle restlichen Krümel und Upgrades bleiben (für das Schwarze Loch).
+
+## V2: Weitere Locations
+
+Das Wohnzimmer bleibt die Basis. Weitere Locations sind frei wählbar und **zu 99 % gleich**:
+gleiche Upgrades, gleicher Ablauf, ähnliche Spieldauer. Jede Location ändert nur:
+
+- **Optik und Zonen-Geografie** (das eigentliche Besondere jedes Ortes)
+- **Krümelsorte**, **Zielobjekt** und **Fundliste**
+- höchstens **ein kleines Extra**, nur wo es sich wirklich anbietet
+
+Entschieden (01.12.2026): **keine Kampagne, keine Spezialisierungen.** Wiederspielwert über Locations,
+Zufallsposition des Ziels, Funde/Erfolge sammeln und Bestzeiten.
+
+| Location | Statt Krümel | Ziel | Zonen (Beispiele) | Funde (Beispiele) | Extra |
+|---|---|---|---|---|---|
+| 🍿 **Kinosaal** | Popcorn, Nachos, Gummibärchen | Autoschlüssel | unter den Sitzen, zwischen den Polstern, hintere Reihen/Loge, vor/hinter der Leinwand, Projektorraum | 3D-Brille, Kinoticket, Handy, Strohhalm | keins |
+| ⭐ **Roter Teppich** (Premiere) | Glitzer, Konfetti, Häppchen | Diamant-Ohrring eines Stars | Absperrungen, Fotowand, Treppe, Pressebereich | Autogrammkarte, Presseausweis, falsche Wimper, Champagnerkorken | Paparazzi-Blitzlicht |
+| 🏨 **Grand Hotel** (Lobby) | Croissant-Krümel, Zuckertütchen | Schlüsselkarte der Präsidentensuite | unter dem Empfang, Sessel, Gepäckecke, Aufzug | Hotelseife, Trinkgeld, Minibar-Fläschchen, „Bitte nicht stören“-Schild | Kofferwagen verteilt neue Krümel |
+| 🧸 **Kinderzimmer** | Kekskrümel, Glitzer, Knete | Milchzahn (Zahnfee kommt heute Nacht) | unter dem Bett, Spielzeugkiste, Bällebad, Kuscheltier-Berg | Murmel, Sammelkarte, Dinofigur, Pflaster | Lego verstopft den Sauger |
+| ✈️ **Flugzeugkabine** | Erdnüsse, Brezeln, Salzstangen | Bordkarte für den Anschlussflug | unter den Sitzen, Gepäckfächer, Bordküche, Cockpit-Tür | Kopfhörer, Spucktüte (unbenutzt), Flugmeilen-Karte | Turbulenzen verschieben Krümel |
+| 🧞 **Fliegender Teppich** (Märchen aus 1001 Nacht) | Datteln, Pistazienschalen, Sesam, Goldstaub | Wunderlampe | Fransen, Eck-Quasten, Muster in der Mitte | Basar-Münzen, Flöte, Gewürzsäckchen, Wunschzettel | keins – Ausblick über die Märchenstadt; Abschluss-Ort |
+
+**Wichtig beim fliegenden Teppich:** nur das frei nutzbare Märchen, **nichts aus der Disney-Version**
+(keine Figuren, Namen, Designs oder Farben, die daran erinnern).
+
+Reserve: Schloss-Ballsaal nach dem Ball (Ziel: gläserner Schuh), Disco (Ziel: Garderobenmarke).
 
 ## Grundsatzentscheidungen (01.12.2026)
 
