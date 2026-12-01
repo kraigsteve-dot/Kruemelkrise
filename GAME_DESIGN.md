@@ -26,6 +26,11 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
   Erstes Upgrade nach 30–60 s, Handsauger nach ca. 5 min.
 - **Beutel:** Geld gibt es erst beim Ausleeren am Mülleimer.
 - **Teuerster Sauger** ist von Anfang an ausgegraut mit Preis sichtbar.
+- **Zonen öffnen sich durch Sauberkeit UND Geld:** ab 0,4 / 1 / 1,8 / 2,5 / 3,1 Mio. gesaugten Krümeln.
+  Krümel in Zone n sind 2ⁿ-mal so viel wert.
+- **Spieltempo-Regel:** Geld darf absurd eskalieren, der Krümel-Durchsatz (Krümel pro Sekunde) bleibt begrenzt.
+  Sonst ist der Raum in Minuten leer (Ergebnis der Balancing-Simulation vom 01.12.2026).
+- **Balancing-Stand:** Simulation ergibt Ring nach ca. 3,1 h (Zone 3), 3,6 h (Zone 4), 4,5 h (Zone 5).
 - **Zielspielzeit:** 3–5 Stunden bis zum Ring.
 
 ## Grundsatzentscheidungen (01.12.2026)
