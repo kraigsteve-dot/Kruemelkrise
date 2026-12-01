@@ -42,6 +42,19 @@ Neue Dateien kommen immer in den passenden Ordner. Keine Dateien im Projekt-Root
 - Eingaben nur über Input-Actions aus `project.godot` (`move_forward`, `move_back`, `move_left`, `move_right`), keine fest kodierten Tasten
 - Eine Szene = eine Verantwortung; Wiederverwendbares als eigene Szene instanziieren
 
+## 4a. Texte, Sprachen und Zahlen
+
+- Das Spiel erscheint auf **Deutsch und Englisch**. Kein sichtbarer Text steht fest im Code oder in Szenen:
+  Alle Texte laufen über Übersetzungsschlüssel (`tr("KEY")`) und eine Übersetzungstabelle (Spalten `de`, `en`).
+- Große Zahlen werden nur über eine zentrale Formatierungsfunktion angezeigt, mit Kürzeln je Sprache:
+  DE: Tsd., Mio., Mrd., Bio. – EN: K, M, B, T. Achtung: deutsche „Billion“ = englische „trillion“.
+- Geldbeträge intern als `float` (große Werte bis weit über 10¹²).
+
+## 4b. Game Design
+
+- Spielregeln und Grundsatzentscheidungen stehen in `GAME_DESIGN.md` und sind verbindlich.
+- Upgrades sind **datengetrieben**: eine Datendatei, kein eigener Code pro Upgrade.
+
 ## 5. Assets
 
 - **Keine kostenpflichtigen Assets.** Nur selbst erstellte Inhalte oder freie Lizenzen (bevorzugt CC0).
