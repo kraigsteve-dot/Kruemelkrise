@@ -11,6 +11,9 @@ signal stats_changed
 signal paid_out(amount: float)
 signal crumbs_collected_changed(collected: float)
 signal player_collected(amount: int)
+signal bag_filled
+signal bag_emptied(earned: float)
+signal boost_activated(boost: String)
 signal locale_changed
 signal game_saved
 
@@ -351,8 +354,11 @@ func add_crumbs(amount: int) -> void:
 		return
 	bag += amount
 	bag_changed.emit(bag, bag_capacity)
-	if auto_empty and is_bag_full():
-		empty_bag()
+	if is_bag_full():
+		if auto_empty:
+			empty_bag()
+		else:
+			bag_filled.emit()
 
 
 func can_empty_here() -> bool:
@@ -364,15 +370,17 @@ func empty_bag() -> void:
 		return
 	var amount: int = bag
 	bag = 0
-	_pay(amount)
+	var earned: float = _pay(amount)
 	bag_changed.emit(bag, bag_capacity)
+	bag_emptied.emit(earned)
 
 
-func _pay(crumbs: int) -> void:
+func _pay(crumbs: int) -> float:
 	var earned: float = crumbs * current_crumb_value() * payout_bonus
 	money += earned
 	money_changed.emit(money)
 	paid_out.emit(earned)
+	return earned
 
 
 # ---------------------------------------------------------------------------
@@ -388,6 +396,7 @@ func activate_turbo() -> bool:
 		return false
 	turbo_time_left = 5.0
 	turbo_cooldown_left = turbo_cooldown_total()
+	boost_activated.emit("turbo")
 	return true
 
 
@@ -396,6 +405,7 @@ func activate_espresso() -> bool:
 		return false
 	espresso_time_left = 30.0 + 10.0 * (get_level("X1") - 1)
 	espresso_cooldown_left = 180.0
+	boost_activated.emit("espresso")
 	return true
 
 
@@ -421,6 +431,7 @@ func _process(delta: float) -> void:
 			if mother_timer >= 600.0:
 				mother_timer = 0.0
 				mother_time_left = 60.0
+				boost_activated.emit("mother_in_law")
 
 	# Helfer sammeln direkt vom Teppich und liefern sofort ab (kein Beutel).
 	if helper_rate > 0.0 and crumb_field != null:

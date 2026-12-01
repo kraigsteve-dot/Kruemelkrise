@@ -48,6 +48,7 @@ func toggle() -> void:
 func open() -> void:
 	Game.ui_open = true
 	_root.visible = true
+	Sfx.click()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_reset_armed = false
 	_rebuild()
@@ -56,6 +57,7 @@ func open() -> void:
 func close() -> void:
 	Game.ui_open = false
 	_root.visible = false
+	Sfx.click()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -166,6 +168,7 @@ func _on_buy_pressed(id: String) -> void:
 
 
 func _on_language_pressed() -> void:
+	Sfx.click()
 	Game.toggle_locale()
 
 

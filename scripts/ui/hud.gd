@@ -21,7 +21,7 @@ func _ready() -> void:
 	Game.bag_changed.connect(_on_bag_changed)
 	Game.stats_changed.connect(_refresh_all)
 	Game.locale_changed.connect(_refresh_all)
-	Game.paid_out.connect(_on_paid_out)
+	Game.bag_emptied.connect(_on_paid_out)
 	Game.player_collected.connect(_on_player_collected)
 	_popup.modulate.a = 0.0
 	_refresh_all()

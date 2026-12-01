@@ -17,6 +17,7 @@ Schauplatz ist ein riesiger Teppich, auf dem überall bunte Krümel liegen – u
   - Noch „Kommt bald“: Zonen, Ringsuche, Bonusfunde, Leihhund Bello, Schnellverschluss
 - **Deutsch und Englisch** (umschaltbar im Shop), Zahlen mit Mio./Mrd./Bio. bzw. M/B/T
 - **Automatisches Speichern** alle 30 Sekunden und beim Beenden
+- **Eigene Sounds und Texturen:** Klicken, Fegen, Staubsauger (klingt mit jedem Sauger anders), Münzen, Kauf-Jingle, Türklingel; Teppich, Holzdielen, Tapete, Sofastoff – alles per Code erzeugt (`tools/assetgen/`)
 
 Alle Grafiken bestehen aus Godot-Grundformen und selbst definierten Materialien – **keine externen oder kostenpflichtigen Assets**.
 
@@ -64,7 +65,8 @@ Falls Godot meldet, das Projekt stamme aus einer anderen Version, einfach bestä
 5. Mit **F8** Geld holen und Handsauger kaufen: Saugt er bei gedrückter Maustaste?
 6. Sprache im Shop umschalten: Wechseln alle Texte?
 7. Spiel beenden und neu starten: Ist der Spielstand noch da?
-8. Fühlen sich die ersten 5 Minuten gut an? Was nervt, was macht Spaß?
+8. Sounds: Hörst du Klicken, Fegen, Staubsauger und Münzen? Ist etwas zu laut oder nervig?
+9. Fühlen sich die ersten 5 Minuten gut an? Was nervt, was macht Spaß?
 
 Spielstand zurücksetzen: im Shop unten „Spielstand zurücksetzen“ (zweimal klicken).
 
