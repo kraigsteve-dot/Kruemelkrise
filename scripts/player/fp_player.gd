@@ -78,6 +78,7 @@ func _handle_collecting(delta: float) -> void:
 	else:
 		if Input.is_action_just_pressed("collect") and _click_timer <= 0.0:
 			_click_timer = click_cooldown
+			Game.register_click()
 			_collect(Game.per_action)
 
 

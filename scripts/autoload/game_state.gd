@@ -14,10 +14,13 @@ signal player_collected(amount: int)
 signal bag_filled
 signal bag_emptied(earned: float)
 signal boost_activated(boost: String)
+signal item_found(id: String, value: float)
+signal gold_found(count: int, value: float)
 signal locale_changed
 signal game_saved
 
 const UPGRADES_PATH: String = "res://data/upgrades.json"
+const FINDS_PATH: String = "res://data/finds.json"
 const SAVE_PATH: String = "user://kruemelkrise_save.json"
 const SAVE_VERSION: int = 1
 const AUTOSAVE_INTERVAL: float = 30.0
@@ -26,6 +29,9 @@ const SUPPORTED_LOCALES: Array[String] = ["de", "en"]
 # --- Daten ---
 var upgrades: Array = []          # Array von Dictionaries aus der JSON-Datei
 var upgrade_by_id: Dictionary = {}
+var finds: Array = []              # Bonusfunde aus finds.json
+var find_chance_per_crumb: float = 0.0
+var _find_weight_total: float = 0.0
 
 # --- Spielstand ---
 var levels: Dictionary = {}       # id -> Stufe (int)
@@ -34,6 +40,10 @@ var bag: int = 0
 var crumbs_collected: float = 0.0
 var play_time: float = 0.0
 var locale: String = "de"
+## Zähler für Statistik und Erfolge (siehe get_stat()).
+var stats: Dictionary = {}
+var found_items: Dictionary = {}   # Fund-ID -> Anzahl
+var unlocked_achievements: Dictionary = {}   # Erfolg-ID -> true
 
 # --- Abgeleitete Werte (werden in _recompute() gesetzt) ---
 var tool_id: String = "W0"
@@ -55,6 +65,9 @@ var helper_rate: float = 0.0
 var has_turbo: bool = false
 var has_espresso: bool = false
 var has_mother_in_law: bool = false
+var bonus_find_mult: float = 1.0
+var has_flea_market: bool = false
+var gold_chance: float = 0.0
 
 # --- Boosts ---
 var turbo_time_left: float = 0.0
@@ -77,6 +90,7 @@ var _autosave_timer: float = 0.0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_load_upgrades()
+	_load_finds()
 	_reset_state()
 	if not load_game():
 		_apply_default_locale()
@@ -101,6 +115,23 @@ func _load_upgrades() -> void:
 	upgrade_by_id.clear()
 	for u in upgrades:
 		upgrade_by_id[String(u["id"])] = u
+
+
+func _load_finds() -> void:
+	var file: FileAccess = FileAccess.open(FINDS_PATH, FileAccess.READ)
+	if file == null:
+		push_error("Bonusfunde konnten nicht geladen werden: %s" % FINDS_PATH)
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_error("finds.json ist kein gültiges JSON-Objekt.")
+		return
+	var data: Dictionary = parsed
+	finds = data.get("finds", [])
+	find_chance_per_crumb = float(data.get("find_chance_per_crumb", 0.0))
+	_find_weight_total = 0.0
+	for f in finds:
+		_find_weight_total += float(f["weight"])
 
 
 func get_level(id: String) -> int:
@@ -145,6 +176,7 @@ func buy(id: String) -> bool:
 		return false
 	money -= get_cost(id)
 	levels[id] = get_level(id) + 1
+	_add_stat("upgrades_bought", 1)
 	_recompute()
 	money_changed.emit(money)
 	upgrade_bought.emit(id, get_level(id))
@@ -199,6 +231,9 @@ func _recompute() -> void:
 	has_turbo = false
 	has_espresso = false
 	has_mother_in_law = false
+	bonus_find_mult = 1.0
+	has_flea_market = false
+	gold_chance = 0.0
 
 	for u in upgrades:
 		var id: String = String(u["id"])
@@ -273,6 +308,12 @@ func _recompute() -> void:
 				has_espresso = true
 			"mother_in_law":
 				has_mother_in_law = true
+			"bonus_pct":
+				bonus_find_mult += float(e["value"]) * lvl
+			"flea_market":
+				has_flea_market = true
+			"gold_chance":
+				gold_chance += float(e["value"]) * lvl
 
 	# Werkzeug
 	if vacuum_rate > 0.0:
@@ -349,6 +390,8 @@ func add_crumbs(amount: int) -> void:
 		return
 	crumbs_collected += amount
 	crumbs_collected_changed.emit(crumbs_collected)
+	_roll_gold(amount)
+	_roll_finds(amount)
 	if portal_bag:
 		_pay(amount)
 		return
@@ -358,6 +401,7 @@ func add_crumbs(amount: int) -> void:
 		if auto_empty:
 			empty_bag()
 		else:
+			_add_stat("bag_filled", 1)
 			bag_filled.emit()
 
 
@@ -372,15 +416,93 @@ func empty_bag() -> void:
 	bag = 0
 	var earned: float = _pay(amount)
 	bag_changed.emit(bag, bag_capacity)
+	_add_stat("bag_emptied", 1)
 	bag_emptied.emit(earned)
 
 
 func _pay(crumbs: int) -> float:
 	var earned: float = crumbs * current_crumb_value() * payout_bonus
 	money += earned
+	_add_stat("total_earned", earned)
 	money_changed.emit(money)
 	paid_out.emit(earned)
 	return earned
+
+
+## Zufällige Anzahl Treffer bei `n` Versuchen mit Wahrscheinlichkeit `p` (Erwartungswert n*p).
+func _random_hits(n: int, p: float) -> int:
+	var expected: float = n * p
+	var hits: int = int(floor(expected))
+	if randf() < expected - hits:
+		hits += 1
+	return hits
+
+
+## Glückssocke: Goldkrümel bringen das 25-Fache (24 extra, einer steckt schon im Beutel).
+func _roll_gold(amount: int) -> void:
+	if gold_chance <= 0.0:
+		return
+	var count: int = _random_hits(amount, gold_chance)
+	if count <= 0:
+		return
+	var bonus: float = count * 24.0 * current_crumb_value() * payout_bonus
+	money += bonus
+	_add_stat("gold_crumbs", count)
+	_add_stat("total_earned", bonus)
+	money_changed.emit(money)
+	gold_found.emit(count, bonus)
+
+
+## Bonusfunde beim Sammeln. Münzen und Pfand zahlen immer, Müll nur mit Flohmarktstand.
+func _roll_finds(amount: int) -> void:
+	if finds.is_empty() or find_chance_per_crumb <= 0.0:
+		return
+	var count: int = mini(_random_hits(amount, find_chance_per_crumb), 3)
+	for i in count:
+		var pick: float = randf() * _find_weight_total
+		var chosen: Dictionary = finds[0]
+		for f in finds:
+			pick -= float(f["weight"])
+			if pick <= 0.0:
+				chosen = f
+				break
+		var id: String = String(chosen["id"])
+		var kind: String = String(chosen["kind"])
+		var value: float = 0.0
+		if kind != "junk" or has_flea_market:
+			value = float(chosen["crumb_value"]) * current_crumb_value() * payout_bonus
+			if kind == "coin" or kind == "deposit":
+				value *= bonus_find_mult
+		found_items[id] = int(found_items.get(id, 0)) + 1
+		_add_stat("finds", 1)
+		if value > 0.0:
+			money += value
+			_add_stat("total_earned", value)
+			money_changed.emit(money)
+		item_found.emit(id, value)
+
+
+func _add_stat(stat: String, amount: float) -> void:
+	stats[stat] = float(stats.get(stat, 0.0)) + amount
+
+
+## Einheitlicher Zugriff auf alle Zähler (für Erfolge und Statistik).
+func get_stat(stat: String, key: Variant = null) -> float:
+	match stat:
+		"crumbs":
+			return crumbs_collected
+		"play_time":
+			return play_time
+		"upgrade":
+			return float(get_level(String(key)))
+		"find":
+			return float(found_items.get(String(key), 0))
+	return float(stats.get(stat, 0.0))
+
+
+## Wird vom Spieler bei jedem Handklick aufgerufen.
+func register_click() -> void:
+	_add_stat("clicks", 1)
 
 
 # ---------------------------------------------------------------------------
@@ -396,6 +518,7 @@ func activate_turbo() -> bool:
 		return false
 	turbo_time_left = 5.0
 	turbo_cooldown_left = turbo_cooldown_total()
+	_add_stat("turbo_used", 1)
 	boost_activated.emit("turbo")
 	return true
 
@@ -405,6 +528,7 @@ func activate_espresso() -> bool:
 		return false
 	espresso_time_left = 30.0 + 10.0 * (get_level("X1") - 1)
 	espresso_cooldown_left = 180.0
+	_add_stat("espresso_used", 1)
 	boost_activated.emit("espresso")
 	return true
 
@@ -431,6 +555,7 @@ func _process(delta: float) -> void:
 			if mother_timer >= 600.0:
 				mother_timer = 0.0
 				mother_time_left = 60.0
+				_add_stat("mother_events", 1)
 				boost_activated.emit("mother_in_law")
 
 	# Helfer sammeln direkt vom Teppich und liefern sofort ab (kein Beutel).
@@ -503,6 +628,9 @@ func _reset_state() -> void:
 	mother_timer = 0.0
 	mother_time_left = 0.0
 	pending_field_state = []
+	stats = {}
+	found_items = {}
+	unlocked_achievements = {}
 
 
 func save_game() -> void:
@@ -514,6 +642,9 @@ func save_game() -> void:
 		"crumbs_collected": crumbs_collected,
 		"play_time": play_time,
 		"locale": locale,
+		"stats": stats,
+		"found_items": found_items,
+		"achievements": unlocked_achievements,
 	}
 	if crumb_field != null:
 		data["field"] = Array(crumb_field.get_state())
@@ -547,6 +678,9 @@ func load_game() -> bool:
 		if upgrade_by_id.has(id):
 			levels[id] = int(saved_levels[key])
 	pending_field_state = data.get("field", [])
+	stats = data.get("stats", {})
+	found_items = data.get("found_items", {})
+	unlocked_achievements = data.get("achievements", {})
 	set_locale(String(data.get("locale", "de")))
 	return true
 

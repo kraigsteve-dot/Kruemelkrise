@@ -11,6 +11,12 @@ extends CanvasLayer
 @onready var _prompt: Label = %PromptLabel
 @onready var _popup: Label = %PopupLabel
 @onready var _boost: Label = %BoostLabel
+@onready var _toast: Label = %ToastLabel
+@onready var _toast_gag: Label = %ToastGag
+
+const TOAST_DURATION: float = 3.0
+var _toast_queue: Array = []      # Einträge: [Titel, Gag, Farbe]
+var _toast_time_left: float = 0.0
 
 var _popup_tween: Tween
 var _hint_pulse: float = 0.0
@@ -23,7 +29,12 @@ func _ready() -> void:
 	Game.locale_changed.connect(_refresh_all)
 	Game.bag_emptied.connect(_on_paid_out)
 	Game.player_collected.connect(_on_player_collected)
+	Game.item_found.connect(_on_item_found)
+	Game.gold_found.connect(_on_gold_found)
+	Achievements.unlocked.connect(_on_achievement_unlocked)
 	_popup.modulate.a = 0.0
+	_toast.text = ""
+	_toast_gag.text = ""
 	_refresh_all()
 
 
@@ -58,6 +69,50 @@ func _on_player_collected(amount: int) -> void:
 		_show_popup("+%d" % amount, Color(1.0, 1.0, 1.0))
 
 
+func _on_item_found(id: String, value: float) -> void:
+	var item_name: String = tr("FIND_%s_NAME" % id)
+	var title: String
+	if value > 0.0:
+		title = tr("HUD_FIND") % [item_name, NumberFormat.format(value)]
+	else:
+		title = tr("HUD_FIND_NO_VALUE") % item_name
+	_queue_toast(title, tr("FIND_%s_GAG" % id), Color(1.0, 0.9, 0.6))
+
+
+func _on_gold_found(_count: int, value: float) -> void:
+	_show_popup(tr("HUD_GOLD") % NumberFormat.format(value), Color(1.0, 0.82, 0.2))
+
+
+func _on_achievement_unlocked(id: String) -> void:
+	_queue_toast(tr("HUD_ACHIEVEMENT") % Achievements.display_name(id), Achievements.description(id), Color(0.75, 1.0, 0.7))
+
+
+func _queue_toast(title: String, gag: String, color: Color) -> void:
+	# Bei viel Betrieb nicht endlos stapeln.
+	if _toast_queue.size() >= 5:
+		_toast_queue.pop_front()
+	_toast_queue.append([title, gag, color])
+
+
+func _update_toasts(delta: float) -> void:
+	if _toast_time_left > 0.0:
+		_toast_time_left -= delta
+		var alpha: float = clampf(_toast_time_left / 0.5, 0.0, 1.0)
+		_toast.modulate.a = alpha
+		_toast_gag.modulate.a = alpha
+		return
+	if _toast_queue.is_empty():
+		_toast.text = ""
+		_toast_gag.text = ""
+		return
+	var entry: Array = _toast_queue.pop_front()
+	_toast.text = String(entry[0])
+	_toast_gag.text = String(entry[1])
+	var color: Color = entry[2]
+	_toast.add_theme_color_override("font_color", color)
+	_toast_time_left = TOAST_DURATION
+
+
 func _show_popup(text: String, color: Color) -> void:
 	_popup.text = text
 	_popup.modulate = Color(color.r, color.g, color.b, 1.0)
@@ -69,6 +124,8 @@ func _show_popup(text: String, color: Color) -> void:
 
 
 func _process(delta: float) -> void:
+	_update_toasts(delta)
+
 	# Verbleibende Krümel
 	if Game.crumb_field != null:
 		_crumbs.text = tr("HUD_CRUMBS_LEFT") % NumberFormat.format(Game.crumb_field.remaining)

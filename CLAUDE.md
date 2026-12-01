@@ -23,7 +23,7 @@ Diese Datei legt fest, wie Claude in diesem Repository arbeitet. Sie gilt für j
 | `ui/` | UI-Szenen (HUD, Menüs) |
 | `data/` | Spieldaten (z. B. `upgrades.json`) |
 | `localization/` | Übersetzungstabelle `texts.csv` (Spalten `keys`, `de`, `en`) |
-| `scripts/autoload/` | Globale Singletons (aktuell nur `Game`) |
+| `scripts/autoload/` | Globale Singletons: `Game` (Spielzustand), `Sfx` (Sounds), `Achievements` (Erfolge) |
 
 Neue Dateien kommen immer in den passenden Ordner. Keine Dateien im Projekt-Root außer Projekt- und Doku-Dateien.
 
@@ -57,6 +57,7 @@ Neue Dateien kommen immer in den passenden Ordner. Keine Dateien im Projekt-Root
 
 - **`Game` (Autoload, `scripts/autoload/game_state.gd`)** hält Geld, Beutel, Upgrade-Stufen und alle daraus berechneten Werte.
   Andere Skripte lesen Werte von `Game` und reagieren auf seine Signale – sie berechnen keine Upgrade-Effekte selbst.
+- **Erfolge und Bonusfunde** sind ebenfalls datengetrieben (`data/achievements.json`, `data/finds.json`). Erfolge prüfen Zähler über `Game.get_stat()`.
 - **Neue Upgrade-Effekte:** Effekt-Typ in `data/upgrades.json` eintragen, in `Game._recompute()` auswerten, `"implemented": true` setzen.
 - **Krümel** existieren nur als Zahlen im `CrumbField` (Felder-System). Sichtbar ist eine repräsentative Menge per MultiMesh.
 - **Spielstand:** `user://kruemelkrise_save.json`, Autosave alle 30 s und beim Beenden.

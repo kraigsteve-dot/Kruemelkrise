@@ -14,9 +14,10 @@ Schauplatz ist ein riesiger Teppich, auf dem überall bunte Krümel liegen – u
 - **Kern-Spielablauf:** per Hand sammeln → Hosentasche voll → zum Mülleimer → Geld
 - **Shop (Tab)** mit allen 63 Upgrades aus `data/upgrades.json`, sortiert nach Preis
   - Umgesetzt: Werkzeuge (Hände bis Schwarzes Loch), Saugkraft, Beutel-Pfad, Helfer, Krümel-Karriere, Turbo, Espresso, Putz-Playlist, Schwiegermutter, Krümfluencer, Bröselbank
-  - Noch „Kommt bald“: Zonen, Ringsuche, Bonusfunde, Leihhund Bello, Schnellverschluss
+  - Noch „Kommt bald“: Zonen, Ringsuche, Opas Lupe, Leihhund Bello, Schnellverschluss
 - **Deutsch und Englisch** (umschaltbar im Shop), Zahlen mit Mio./Mrd./Bio. bzw. M/B/T
 - **Automatisches Speichern** alle 30 Sekunden und beim Beenden
+- **40 Erfolge und 20 Bonusfunde** (Socke, Fernbedienung, Pfandflaschen, Ohrring …) mit Meldung oben im Bild
 - **Eigene Sounds und Texturen:** Klicken, Fegen, Staubsauger (klingt mit jedem Sauger anders), Münzen, Kauf-Jingle, Türklingel; Teppich, Holzdielen, Tapete, Sofastoff – alles per Code erzeugt (`tools/assetgen/`)
 
 Alle Grafiken bestehen aus Godot-Grundformen und selbst definierten Materialien – **keine externen oder kostenpflichtigen Assets**.
@@ -66,7 +67,8 @@ Falls Godot meldet, das Projekt stamme aus einer anderen Version, einfach bestä
 6. Sprache im Shop umschalten: Wechseln alle Texte?
 7. Spiel beenden und neu starten: Ist der Spielstand noch da?
 8. Sounds: Hörst du Klicken, Fegen, Staubsauger und Münzen? Ist etwas zu laut oder nervig?
-9. Fühlen sich die ersten 5 Minuten gut an? Was nervt, was macht Spaß?
+9. Erfolge und Funde: Erscheint oben eine Meldung (z. B. „Erfolg: Der erste Krümel“)?
+10. Fühlen sich die ersten 5 Minuten gut an? Was nervt, was macht Spaß?
 
 Spielstand zurücksetzen: im Shop unten „Spielstand zurücksetzen“ (zweimal klicken).
 

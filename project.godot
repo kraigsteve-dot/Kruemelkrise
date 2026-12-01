@@ -21,6 +21,7 @@ config/icon="res://icon.svg"
 
 Game="*res://scripts/autoload/game_state.gd"
 Sfx="*res://scripts/autoload/sfx.gd"
+Achievements="*res://scripts/autoload/achievements.gd"
 
 [display]
 

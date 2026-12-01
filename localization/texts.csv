@@ -236,3 +236,145 @@ UPG_X3_GAG,Sie kommt. Sie sieht alles. Jetzt aber schnell.,She's coming. She see
 UPG_X4_NAME,Krümfluencer,Crumbfluencer
 UPG_X4_DESC,Dein Teppich geht viral: alle Einnahmen +50 %,Your carpet goes viral: all income +50%
 UPG_X4_GAG,1 Mio. Follower. Alle wollen Krümel sehen.,1M followers. Everyone wants to see crumbs.
+ACH_first_crumb_NAME,Der erste Krümel,The First Crumb
+ACH_first_crumb_DESC,Einen Krümel aufgehoben. Ein kleiner Schritt …,Picked up one crumb. One small step …
+ACH_crumbs_100_NAME,Krümelkenner,Crumb Connoisseur
+ACH_crumbs_100_DESC,100 Krümel gesammelt.,Collected 100 crumbs.
+ACH_crumbs_10k_NAME,Hausputz,Spring Cleaning
+ACH_crumbs_10k_DESC,10.000 Krümel gesammelt.,"Collected 10,000 crumbs."
+ACH_crumbs_100k_NAME,Ernsthaft jetzt,Seriously Now
+ACH_crumbs_100k_DESC,100.000 Krümel gesammelt.,"Collected 100,000 crumbs."
+ACH_crumbs_1m_NAME,Krümelmillionär,Crumb Millionaire
+ACH_crumbs_1m_DESC,1 Million Krümel gesammelt.,Collected 1 million crumbs.
+ACH_crumbs_3m_NAME,"Teppich, wie neu","Carpet, Good as New"
+ACH_crumbs_3m_DESC,3 Millionen Krümel gesammelt.,Collected 3 million crumbs.
+ACH_clicks_500_NAME,Tennisarm,Tennis Elbow
+ACH_clicks_500_DESC,500-mal per Hand geklickt. Der Arm meldet sich.,Clicked 500 times by hand. Your arm has opinions.
+ACH_first_payout_NAME,Erste Auszahlung,First Payout
+ACH_first_payout_DESC,Zum ersten Mal den Beutel ausgeleert.,Emptied your bag for the first time.
+ACH_payouts_100_NAME,Stammkunde am Mülleimer,Bin Regular
+ACH_payouts_100_DESC,100-mal ausgeleert.,Emptied your bag 100 times.
+ACH_payouts_1000_NAME,Der Mülleimer kennt dich,The Bin Knows Your Name
+ACH_payouts_1000_DESC,1.000-mal ausgeleert.,"Emptied your bag 1,000 times."
+ACH_bag_full_NAME,Randvoll,Full to the Brim
+ACH_bag_full_DESC,Zum ersten Mal einen vollen Beutel gehabt.,Filled your bag for the first time.
+ACH_earned_1k_NAME,Taschengeld,Pocket Money
+ACH_earned_1k_DESC,1.000 Münzen verdient.,"Earned 1,000 coins."
+ACH_earned_1m_NAME,Krümel-Kapital,Crumb Capital
+ACH_earned_1m_DESC,1 Million Münzen verdient.,Earned 1 million coins.
+ACH_earned_1b_NAME,Milliardenschwer,Billionaire
+ACH_earned_1b_DESC,1 Milliarde Münzen verdient.,Earned 1 billion coins.
+ACH_earned_1t_NAME,Mehr Geld als Teppich,More Money Than Carpet
+ACH_earned_1t_DESC,1 Billion Münzen verdient.,Earned 1 trillion coins.
+ACH_tool_brush_NAME,Die Zivilisation beginnt,Civilization Begins
+ACH_tool_brush_DESC,Den Handfeger gekauft.,Bought the hand brush.
+ACH_tool_vacuum_NAME,Es brummt,It Hums
+ACH_tool_vacuum_DESC,Den ersten Staubsauger gekauft.,Bought your first vacuum.
+ACH_tool_wetdry_NAME,Leihgabe,On Loan
+ACH_tool_wetdry_DESC,Den Nass-Trocken-Sauger vom Nachbarn ausgeliehen.,Borrowed the neighbour's wet & dry vac.
+ACH_tool_leaf_NAME,Grenzwertig,Questionable
+ACH_tool_leaf_DESC,Einen Laubsauger im Wohnzimmer benutzt.,Used a leaf vacuum in the living room.
+ACH_tool_blackhole_NAME,Bitte nicht schütteln,Please Do Not Shake
+ACH_tool_blackhole_DESC,Das Schwarze Loch in der Thermoskanne gekauft.,Bought the black hole in a thermos.
+ACH_robbie_NAME,Hallo Robbie,Hello Robbie
+ACH_robbie_DESC,Den ersten Saugroboter angeschafft.,Got your first robot vacuum.
+ACH_mothership_NAME,Kapitän Robbie,Captain Robbie
+ACH_mothership_DESC,Das Robo-Mutterschiff gestartet.,Launched the robo mothership.
+ACH_portal_NAME,Wohin damit?,Where Does It Go?
+ACH_portal_DESC,Den Portal-Beutel gekauft.,Bought the portal bag.
+ACH_crumb_standard_NAME,Neue Weltordnung,New World Order
+ACH_crumb_standard_DESC,Den Krümel-Standard eingeführt.,Introduced the crumb standard.
+ACH_viral_NAME,Viral,Viral
+ACH_viral_DESC,Der Teppich geht viral.,Your carpet went viral.
+ACH_upgrades_10_NAME,Shopping-Tour,Shopping Spree
+ACH_upgrades_10_DESC,10 Upgrades gekauft.,Bought 10 upgrades.
+ACH_upgrades_100_NAME,Kaufrausch,Buying Frenzy
+ACH_upgrades_100_DESC,100 Upgrades gekauft.,Bought 100 upgrades.
+ACH_first_find_NAME,Was ist das denn?,What's This?
+ACH_first_find_DESC,Den ersten Bonusfund gemacht.,Made your first bonus find.
+ACH_finds_100_NAME,Schatzsucher,Treasure Hunter
+ACH_finds_100_DESC,100 Bonusfunde gemacht.,Made 100 bonus finds.
+ACH_find_sock_NAME,Das ewige Rätsel,The Eternal Mystery
+ACH_find_sock_DESC,Eine einzelne Socke gefunden. Wo ist die zweite?,Found a single sock. Where's the other one?
+ACH_find_remote_NAME,Endlich!,Finally!
+ACH_find_remote_DESC,Die Fernbedienung gefunden.,Found the remote.
+ACH_find_earring_NAME,Fast,Almost
+ACH_find_earring_DESC,Einen Ohrring gefunden. Fast der Ring. Fast.,Found an earring. Almost the ring. Almost.
+ACH_find_ex_NAME,Schnell weg damit,Get Rid of It
+ACH_find_ex_DESC,Die Nummer der Ex gefunden.,Found your ex's number.
+ACH_gold_crumb_NAME,Glänzt!,Shiny!
+ACH_gold_crumb_DESC,Den ersten Goldkrümel gefunden.,Found your first golden crumb.
+ACH_turbo_NAME,Volle Kraft,Full Power
+ACH_turbo_DESC,Den Turbo-Knopf gedrückt.,Pressed the turbo button.
+ACH_espresso_10_NAME,Koffeinschock,Caffeine Shock
+ACH_espresso_10_DESC,10 Espressi getrunken.,Drank 10 espressos.
+ACH_mother_1_NAME,Besuch überlebt,Visit Survived
+ACH_mother_1_DESC,Den ersten Besuch der Schwiegermutter überstanden.,Survived the first visit from your mother-in-law.
+ACH_mother_5_NAME,Sie kommt wieder,She's Back Again
+ACH_mother_5_DESC,Fünfmal Besuch von der Schwiegermutter.,Five visits from your mother-in-law.
+ACH_playtime_1h_NAME,Eine Stunde Teppich,An Hour of Carpet
+ACH_playtime_1h_DESC,Eine Stunde gespielt.,Played for one hour.
+ACH_ring_NAME,Ja!,Yes!
+ACH_ring_DESC,Den Ring gefunden. Der Antrag kann kommen.,Found the ring. Time to propose.
+FIND_coin_small_NAME,10-Cent-Münze,10-Cent Coin
+FIND_coin_small_GAG,Kleinvieh macht auch Mist.,Every little helps.
+FIND_coin_big_NAME,2-Euro-Münze,2-Euro Coin
+FIND_coin_big_GAG,"Jackpot! Na ja, fast.","Jackpot! Well, almost."
+FIND_schilling_NAME,Alter Schilling,Old Schilling
+FIND_schilling_GAG,Aus einer anderen Zeit. Sammlerwert: fraglich.,From another era. Collector's value: questionable.
+FIND_bottle_NAME,Pfandflasche,Deposit Bottle
+FIND_bottle_GAG,Hinter dem Sofa. Natürlich.,Behind the sofa. Of course.
+FIND_can_NAME,Pfanddose,Deposit Can
+FIND_can_GAG,"Leicht zerdrückt, voll pfandfähig.","Slightly crushed, fully refundable."
+FIND_sock_NAME,Einzelne Socke,Single Sock
+FIND_sock_GAG,Wo ist die zweite? Niemand weiß es.,Where's the other one? Nobody knows.
+FIND_lego_NAME,Lego-Stein,Lego Brick
+FIND_lego_GAG,Wurde schon mal barfuß gefunden. Schmerzhaft.,Has been found barefoot before. Painfully.
+FIND_hair_tie_NAME,Haargummi,Hair Tie
+FIND_hair_tie_GAG,Es gibt immer noch einen.,There's always one more.
+FIND_popcorn_NAME,Popcorn,Popcorn
+FIND_popcorn_GAG,Vom letzten Filmabend. Oder vorletzten.,From the last movie night. Or the one before.
+FIND_button_NAME,Knopf,Button
+FIND_button_GAG,Fehlt an irgendeinem Hemd.,Missing from some shirt somewhere.
+FIND_battery_NAME,AA-Batterie,AA Battery
+FIND_battery_GAG,Halb leer. Oder halb voll.,Half empty. Or half full.
+FIND_guitar_pick_NAME,Gitarren-Plektrum,Guitar Pick
+FIND_guitar_pick_GAG,Das Lieblingsplektrum. Seit Monaten gesucht.,The favourite pick. Missing for months.
+FIND_toy_car_NAME,Spielzeugauto,Toy Car
+FIND_toy_car_GAG,Ein Sportwagen im Maßstab 1:64.,A sports car at 1:64 scale.
+FIND_key_NAME,Rätselhafter Schlüssel,Mysterious Key
+FIND_key_GAG,Wofür? Niemand weiß es.,For what? Nobody knows.
+FIND_concert_ticket_NAME,Altes Konzertticket,Old Concert Ticket
+FIND_concert_ticket_GAG,Was für ein Abend das war.,What a night that was.
+FIND_pizza_crust_NAME,Pizzarand,Pizza Crust
+FIND_pizza_crust_GAG,Vom Mitbewohner. Wer sonst.,From the roommate. Who else.
+FIND_remote_NAME,Fernbedienung,TV Remote
+FIND_remote_GAG,Seit 2019 vermisst. Endlich!,Missing since 2019. Finally!
+FIND_ex_number_NAME,Zettel mit Nummer der Ex,Note with Ex's Number
+FIND_ex_number_GAG,Schnell weg damit.,Get rid of it. Quickly.
+FIND_voucher_NAME,Gutschein,Voucher
+FIND_voucher_GAG,50 % auf alles. Abgelaufen 2021.,50% off everything. Expired in 2021.
+FIND_earring_NAME,Ohrring,Earring
+FIND_earring_GAG,Fast der Ring. Fast.,Almost the ring. Almost.
+HUD_ACHIEVEMENT,Erfolg: %s,Achievement: %s
+HUD_FIND,Fund: %s (+%s),Found: %s (+%s)
+HUD_FIND_NO_VALUE,Fund: %s,Found: %s
+HUD_GOLD,Goldkrümel! +%s,Golden crumb! +%s
+PROPOSAL_FOUND,Da! Zwischen den Krümeln glitzert etwas …,There! Something is sparkling between the crumbs …
+PROPOSAL_RING,DER RING!,THE RING!
+PROPOSAL_1,Du pustest die letzten Krümel weg. Er ist unversehrt.,You blow away the last crumbs. It's unharmed.
+PROPOSAL_2,Draußen klingelt es. Sie ist zu früh.,The doorbell rings. She's early.
+PROPOSAL_3,Du gehst auf ein Knie. Mitten auf dem saubersten Teppich der Stadt.,You go down on one knee. In the middle of the cleanest carpet in town.
+PROPOSAL_4,„Willst du …“,"""Will you …"""
+PROPOSAL_5,„… ist das da ein Schwarzes Loch in einer Thermoskanne?“,"""… is that a black hole in a thermos?"""
+PROPOSAL_6,Sie sagt Ja.,She says yes.
+PROPOSAL_7,Krise bewältigt.,Crisis averted.
+STATS_TITLE,Statistik,Statistics
+STATS_TIME,Spielzeit: %s,Play time: %s
+STATS_CRUMBS,Gesammelte Krümel: %s,Crumbs collected: %s
+STATS_EARNED,Verdiente Münzen: %s,Coins earned: %s
+STATS_PAYOUTS,Ausleerungen: %s,Bag empties: %s
+STATS_FINDS,Bonusfunde: %s,Bonus finds: %s
+STATS_UPGRADES,Gekaufte Upgrades: %s,Upgrades bought: %s
+STATS_ACHIEVEMENTS,Erfolge: %s / %s,Achievements: %s / %s
+STATS_CONTINUE,Weiterspielen,Keep playing

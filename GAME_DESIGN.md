@@ -35,6 +35,33 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
   Ring nach ca. 2,9 h (Zone 3), 3,4 h (Zone 4), 4,3 h (Zone 5).
 - **Zielspielzeit:** 3–5 Stunden bis zum Ring.
 
+## Erfolge und Bonusfunde
+
+- **40 Erfolge** in `data/achievements.json` (Krümel-Meilensteine, Werkzeuge, Funde, Boosts, Spielzeit, Ring).
+  Freischalten über Zähler in `Game.get_stat()`, Meldung oben im HUD, gespeichert im Spielstand.
+- **20 Bonusfunde** in `data/finds.json`: Münzen, Pfand, Müll (Socke, Lego, Plektrum, Fernbedienung …) und Raritäten.
+  - Chance: 1 Fund pro ca. 4.000 von Hand/Sauger gesammelten Krümeln (Helfer finden nichts).
+  - Wert = Krümel-Gegenwert × aktueller Krümelwert, wächst also mit dem Spiel mit.
+  - Münzen/Pfand zahlen immer (+25 % je Stufe Pfand-Profi), Müll nur mit Flohmarktstand.
+- **Goldkrümel (Glückssocke):** 1 % pro Stufe, bringen das 25-Fache.
+
+## Antrags-Szene (Phase 4)
+
+Ablauf, wenn der Ring gefunden wird (Texte `PROPOSAL_*` in `texts.csv`):
+
+1. Spiel stoppt, Kamera zoomt langsam auf eine glitzernde Stelle im Teppich: *„Da! Zwischen den Krümeln glitzert etwas …“*
+2. Großer Schriftzug **„DER RING!“**, Musik-Stinger.
+3. Kurze Textfolge auf schwarzem Hintergrund, je 2–3 Sekunden, per Klick weiter:
+   - *Du pustest die letzten Krümel weg. Er ist unversehrt.*
+   - *Draußen klingelt es. Sie ist zu früh.* (Türklingel-Sound)
+   - *Du gehst auf ein Knie. Mitten auf dem saubersten Teppich der Stadt.*
+   - *„Willst du …“*
+   - *„… ist das da ein Schwarzes Loch in einer Thermoskanne?“* (nur wenn gekauft, sonst überspringen)
+   - *Sie sagt Ja.*
+   - **Krise bewältigt.**
+4. **Statistik-Bildschirm:** Spielzeit, gesammelte Krümel, verdiente Münzen, Ausleerungen, Bonusfunde, gekaufte Upgrades, Erfolge x/40.
+5. Button **„Weiterspielen“**: zurück ins Wohnzimmer, alle restlichen Krümel und Upgrades bleiben (für das Schwarze Loch).
+
 ## Grundsatzentscheidungen (01.12.2026)
 
 | # | Thema | Entscheidung |
@@ -53,6 +80,6 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
 - **Phase 2 – Kern:** Hände → Hosentasche → Mülleimer → Geld, erste Werkzeuge ✅ gebaut (Version 0.2.0) – Meilenstein offen: Machen die ersten 5 Minuten Spaß?
 - **Phase 3 – Alle Upgrades:** Shop ✅, Helfer ✅, Boosts ✅ – offen: Bello, Schnellverschluss, Bonusfunde, sichtbare Helfer
 - **Phase 4 – Ringsuche & Ende:** Zonen, Suchwerkzeuge, Ring, Antrags-Szene, Statistik
-- **Phase 5 – Feinschliff:** Sounds, Effekte, Erfolge
+- **Phase 5 – Feinschliff:** Sounds ✅, Effekte, Erfolge ✅ (System + 40 Erfolge), Bonusfunde ✅
 - **Phase 6 – Testen & Balancing**
 - **Danach:** englische Version, ggf. Steam-Seite, V2

@@ -48,6 +48,9 @@ func _ready() -> void:
 	Game.bag_filled.connect(func() -> void: play(BAG_FULL, -4.0))
 	Game.upgrade_bought.connect(func(_id: String, _lvl: int) -> void: play(BUY, -3.0))
 	Game.boost_activated.connect(_on_boost_activated)
+	Game.item_found.connect(func(_id: String, _value: float) -> void: play(COINS, -8.0, 1.4))
+	Game.gold_found.connect(func(_count: int, _value: float) -> void: play(COINS, -6.0, 1.8))
+	Achievements.unlocked.connect(func(_id: String) -> void: play(BUY, -2.0, 1.25))
 	Game.stats_changed.connect(_update_vacuum_stream)
 	_update_vacuum_stream()
 

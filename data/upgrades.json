@@ -814,7 +814,7 @@
    "cost_factor": 1.7,
    "phase": "Früh",
    "requires": null,
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "bonus_pct",
     "value": 0.25
@@ -828,7 +828,7 @@
    "cost_factor": 1,
    "phase": "Früh",
    "requires": null,
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "flea_market"
    }
@@ -841,7 +841,7 @@
    "cost_factor": 2.5,
    "phase": "Mitte",
    "requires": "E2",
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "gold_chance",
     "value": 0.01,
