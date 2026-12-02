@@ -26,7 +26,11 @@ jobs:
           chmod +x godot
 
       - name: Ressourcen importieren
-        run: ./godot --headless --path . --import 2>&1 | tee import.log
+        # Der erste Import meldet fehlende Sounds/Übersetzungen, solange sie noch importiert werden.
+        # Geprüft wird deshalb erst der zweite Durchlauf.
+        run: |
+          ./godot --headless --path . --import > import_first.log 2>&1 || true
+          ./godot --headless --path . --import 2>&1 | tee import.log
 
       - name: Rauchtest (alle Szenen, Upgrades, Funde, Shop, Speichern)
         run: timeout 300 ./godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke.log
@@ -34,7 +38,8 @@ jobs:
       - name: Auf Fehler prüfen
         run: |
           status=0
-          if grep -nE "SCRIPT ERROR|Parse Error|ERROR:|Failed to load" import.log smoke.log; then
+          # Harmlose Meldungen beim Beenden ignorieren (Speicher-Aufräumen im Headless-Modus).
+          if grep -nE "SCRIPT ERROR|Parse Error|ERROR:|Failed to load" import.log smoke.log | grep -vE "resources still in use at exit|ObjectDB instances were leaked"; then
             echo "::error::Godot hat Fehler gemeldet (siehe oben)"
             status=1
           fi
@@ -50,6 +55,7 @@ jobs:
         with:
           name: godot-logs
           path: |
+            import_first.log
             import.log
             smoke.log
 
@@ -72,7 +78,9 @@ jobs:
           mv tpl/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
 
       - name: Importieren
-        run: ./godot --headless --path . --import
+        run: |
+          ./godot --headless --path . --import > /dev/null 2>&1 || true
+          ./godot --headless --path . --import
 
       - name: Exportieren
         run: |
