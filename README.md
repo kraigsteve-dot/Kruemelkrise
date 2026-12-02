@@ -44,6 +44,11 @@ Alle Grafiken bestehen aus Godot-Grundformen und selbst definierten Materialien 
 Beim ersten Öffnen legt Godot den Ordner `.godot/` an (Import-Cache). Der Ordner ist absichtlich nicht im Repository.
 Falls Godot meldet, das Projekt stamme aus einer anderen Version, einfach bestätigen.
 
+## Fertige Builds herunterladen
+
+Bei jedem Push baut GitHub automatisch eine Windows- und eine Web-Version:
+GitHub → Reiter **Actions** → letzten grünen Lauf öffnen → unten unter **Artifacts** „Kruemelkrise-Windows“ herunterladen.
+
 ## Steuerung
 
 | Taste | Aktion |

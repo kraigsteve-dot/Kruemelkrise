@@ -82,6 +82,13 @@ Neue Dateien kommen immer in den passenden Ordner. Keine Dateien im Projekt-Root
 - Arbeit immer auf einem eigenen Branch (`feature/...`, `fix/...`), Übernahme per Pull Request in `main`.
 - Kleine, thematisch saubere Commits mit klarer Nachricht.
 
+## 6a. Automatische Prüfung (GitHub Actions)
+
+- `.github/workflows/godot.yml` läuft bei jedem Push: Import, Rauchtest `tests/smoke_test.tscn`, danach Export Windows + Web.
+- Ein Push gilt erst als fertig, wenn der Check grün ist. Fehler aus dem Log beheben, bevor Lars testet.
+- Neue Systeme bekommen einen Eintrag im Rauchtest.
+- Godot-Version für CI steht in `GODOT_VERSION` im Workflow.
+
 ## 7. Arbeitsweise
 
 - Nur das umsetzen, was im aktuellen Schritt verlangt ist. Keine Spielmechaniken vorwegnehmen.
