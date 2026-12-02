@@ -143,9 +143,14 @@ func _run() -> void:
 
 	# Sichtbare Krümel verschwinden dort, wo man saugt
 	var mainfield: CrumbField = Game.crumb_field
-	var vis_before: int = mainfield.get("_visible_per_cell")[0]
-	mainfield.take_at(mainfield.cell_world_position(0), 0.01, 1)
-	_check(mainfield.get("_visible_per_cell")[0] == vis_before - 1, "Sichtbare Krümel reagieren nicht")
+	var full_cell: int = 0
+	for i in mainfield.counts.size():
+		if mainfield.counts[i] == mainfield.initial_per_cell:
+			full_cell = i
+			break
+	var vis_before: int = mainfield.get("_visible_per_cell")[full_cell]
+	mainfield.take_at(mainfield.cell_world_position(full_cell), 0.01, 1)
+	_check(mainfield.get("_visible_per_cell")[full_cell] == vis_before - 1, "Sichtbare Krümel reagieren nicht")
 
 	# Pausenmenü
 	var pause: Node = main.get_node("PauseMenu")
@@ -236,6 +241,16 @@ func _run() -> void:
 	var menu: Node = load("res://ui/main_menu.tscn").instantiate()
 	add_child(menu)
 	await _frames(10)
+	# Echter Mausklick auf "Optionen" (fängt Ebenen ab, die Klicks schlucken)
+	var opt_button: Button = null
+	for node in menu.find_children("*", "Button", true, false):
+		var btn: Button = node
+		if btn.text == "MENU_OPTIONS" and btn.is_visible_in_tree():
+			opt_button = btn
+	_check(opt_button != null, "Optionen-Knopf fehlt")
+	if opt_button != null:
+		var blocker: Control = _click_blocker(menu, opt_button)
+		_check(blocker == null, "Mausklick im Hauptmenü wird geschluckt von: %s" % (blocker.get_path() if blocker else ""))
 	menu.call("_show_options")
 	await _frames(5)
 	menu.call("_show_collection")
@@ -252,3 +267,18 @@ func _run() -> void:
 	else:
 		print("SMOKE TEST: %d Fehler" % _failures)
 	get_tree().quit(0 if _failures == 0 else 1)
+
+
+
+## Liegt über dem Knopf ein Control, das Klicks abfängt? (Headless kann man nicht echt klicken.)
+func _click_blocker(root: Node, button: Control) -> Control:
+	var pos: Vector2 = button.get_global_rect().get_center()
+	for node in root.find_children("*", "Control", true, false):
+		var c: Control = node
+		if c == button or c.is_ancestor_of(button) or button.is_ancestor_of(c):
+			continue
+		if not c.is_visible_in_tree() or c.mouse_filter == Control.MOUSE_FILTER_IGNORE:
+			continue
+		if c.get_global_rect().has_point(pos) and c.is_greater_than(button):
+			return c
+	return null

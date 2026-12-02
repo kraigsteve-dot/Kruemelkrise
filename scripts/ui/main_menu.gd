@@ -19,6 +19,7 @@ var _new_armed: bool = false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	Game.playing = false
 	Game.ui_open = false
 	get_tree().paused = false
@@ -27,18 +28,22 @@ func _ready() -> void:
 
 	var bg: ColorRect = ColorRect.new()
 	bg.color = Color(0.93, 0.85, 0.72)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var carpet: ColorRect = ColorRect.new()
 	carpet.color = Color(0.72, 0.3, 0.27)
+	carpet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	carpet.anchor_top = 0.72
 	carpet.anchor_right = 1.0
 	carpet.anchor_bottom = 1.0
 	add_child(carpet)
 	_add_crumb_rain()
 
+	# Vollflächige Container dürfen keine Klicks schlucken (sonst kommen sie nicht bei den Knöpfen an).
 	var center: CenterContainer = CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(center)
 	var outer: VBoxContainer = VBoxContainer.new()
 	outer.add_theme_constant_override("separation", 26)
@@ -72,6 +77,7 @@ func _ready() -> void:
 
 	var coll_center: CenterContainer = CenterContainer.new()
 	coll_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	coll_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(coll_center)
 	_collection = CollectionPanel.new()
 	_collection.hide()
@@ -80,6 +86,7 @@ func _ready() -> void:
 
 	var version: Label = UiStyle.label("v" + str(ProjectSettings.get_setting("application/config/version", "")), 16, UiStyle.BROWN)
 	version.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	version.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	version.position -= Vector2(16, 12)
 	add_child(version)
 
