@@ -111,6 +111,11 @@ func _run() -> void:
 			ring_field = f
 	_check(ring_field != null and Game.ring_cell >= 0, "Ring wurde nicht ausgelost")
 	if ring_field != null:
+		Game.check_ring(ring_field, Game.ring_cell, 0)
+		_check(Game.ring_state == "hidden", "Ring erscheint ohne Saugen")
+		Game.check_ring(ring_field, Game.ring_cell, Game.RING_PLAYER_REVEAL)
+		_check(Game.ring_state == "visible", "Gezieltes Saugen legt den Ring nicht frei")
+		Game.ring_state = "hidden"
 		var pos: Vector3 = ring_field.cell_world_position(Game.ring_cell)
 		for i in 20:
 			ring_field.take_at(pos, 0.05, 100000)

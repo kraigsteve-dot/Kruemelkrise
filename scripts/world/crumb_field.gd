@@ -274,7 +274,7 @@ func take_at(world_pos: Vector3, radius: float, amount: int) -> int:
 		counts[cell] -= take
 		taken += take
 		_update_cell_visual(cell, local)
-		Game.check_ring(self, cell)
+		Game.check_ring(self, cell, take)
 
 	if taken > 0:
 		remaining -= taken

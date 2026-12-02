@@ -31,6 +31,7 @@ func _ready() -> void:
 	_build_ui()
 	Game.upgrade_bought.connect(func(_id: String, _lvl: int) -> void: _update_static())
 	Game.locale_changed.connect(_update_static)
+	Game.ring_revealed.connect(func(_pos: Vector3) -> void: _update_static())
 	_update_static.call_deferred()
 
 

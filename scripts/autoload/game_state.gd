@@ -30,6 +30,11 @@ const MENU_SCENE: String = "res://ui/main_menu.tscn"
 const PROPOSAL_SCENE: String = "res://scenes/proposal.tscn"
 ## Ring gilt als freigelegt, wenn sein Feld auf diesen Anteil leer gesaugt ist.
 const RING_REVEAL_FILL: float = 0.35
+## ... oder wenn die Spielfigur gezielt so viele Krümel genau aus diesem Feld saugt.
+## So lohnt sich die Suche: Wer die richtige Stelle findet, hat den Ring in ca. 1 Minute.
+const RING_PLAYER_REVEAL: int = 1500
+## Der erste Fund kommt garantiert früh (zeigt ohne Text, dass es Funde gibt).
+const FIRST_FIND_AT: float = 120.0
 const AUTOSAVE_INTERVAL: float = 30.0
 const SUPPORTED_LOCALES: Array[String] = ["de", "en"]
 
@@ -56,6 +61,7 @@ var ring_zone: int = 3             # Zone, in der der Ring liegt (3–5)
 var ring_cell: int = -1            # Feld-Index im Zonenfeld, -1 = noch nicht ausgelost
 var ring_state: String = "hidden"  # hidden / visible / found
 var ring_position: Vector3 = Vector3.ZERO
+var ring_player_taken: int = 0     # von der Spielfigur gezielt aus dem Ring-Feld gesaugt
 
 # --- Abgeleitete Werte (werden in _recompute() gesetzt) ---
 var tool_id: String = "W0"
@@ -80,7 +86,7 @@ var has_mother_in_law: bool = false
 var bonus_find_mult: float = 1.0
 var has_flea_market: bool = false
 var gold_chance: float = 0.0
-var gold_mult: float = 1.0          # Opas Lupe verdoppelt die Goldkrümel-Chance
+var gold_mult: float = 1.0          # Opas Lupe: Goldkrümel-Chance ×1,5
 # Suchwerkzeuge (Ringsuche)
 var flashlight_range: float = 0.0   # Ring blitzt auf, wenn man so nah an ihn heranzielt (m)
 var detector_range: float = 0.0     # Metalldetektor piept, wenn der Ring so nah ist (m)
@@ -357,7 +363,7 @@ func _recompute() -> void:
 			"gold_chance":
 				gold_chance += float(e["value"]) * lvl
 			"magnifier":
-				gold_mult = 2.0
+				gold_mult = 1.5
 			"flashlight":
 				flashlight_range += float(e["value"]) * lvl
 			"detector":
@@ -526,6 +532,9 @@ func _roll_gold(amount: int) -> void:
 func _roll_finds(amount: int) -> void:
 	if finds.is_empty() or find_chance_per_crumb <= 0.0:
 		return
+	if get_stat("finds") <= 0.0 and crumbs_collected >= FIRST_FIND_AT:
+		_give_find(finds[0])   # 10-Cent-Münze
+		return
 	var chance: float = find_chance_per_crumb * (2.0 if has_flea_market else 1.0)
 	var count: int = mini(_random_hits(amount, chance), 3)
 	for i in count:
@@ -536,17 +545,20 @@ func _roll_finds(amount: int) -> void:
 			if pick <= 0.0:
 				chosen = f
 				break
-		var id: String = String(chosen["id"])
-		var kind: String = String(chosen["kind"])
-		# Jeder Fund bringt Geld (Münzen direkt, Pfand und Trödel werden verkauft).
-		var value: float = float(chosen["crumb_value"]) * current_crumb_value() * payout_bonus * bonus_find_mult
-		found_items[id] = int(found_items.get(id, 0)) + 1
-		_add_stat("finds", 1)
-		if value > 0.0:
-			money += value
-			_add_stat("total_earned", value)
-			money_changed.emit(money)
-		item_found.emit(id, value)
+		_give_find(chosen)
+
+
+func _give_find(chosen: Dictionary) -> void:
+	var id: String = String(chosen["id"])
+	# Jeder Fund bringt Geld (Münzen direkt, Pfand und Trödel werden verkauft).
+	var value: float = float(chosen["crumb_value"]) * current_crumb_value() * payout_bonus * bonus_find_mult
+	found_items[id] = int(found_items.get(id, 0)) + 1
+	_add_stat("finds", 1)
+	if value > 0.0:
+		money += value
+		_add_stat("total_earned", value)
+		money_changed.emit(money)
+	item_found.emit(id, value)
 
 
 func _add_stat(stat: String, amount: float) -> void:
@@ -693,6 +705,7 @@ func _reset_state() -> void:
 	play_time = 0.0
 	ring_zone = randi_range(3, 5)
 	ring_cell = -1
+	ring_player_taken = 0
 	ring_state = "hidden"
 	ring_position = Vector3.ZERO
 	turbo_time_left = 0.0
@@ -724,6 +737,7 @@ func save_game() -> void:
 			"zone": ring_zone,
 			"cell": ring_cell,
 			"state": ring_state,
+			"player_taken": ring_player_taken,
 			"pos": [ring_position.x, ring_position.y, ring_position.z],
 		},
 	}
@@ -771,6 +785,7 @@ func load_game() -> bool:
 		ring_zone = clampi(int(ring.get("zone", 3)), 3, 5)
 		ring_cell = int(ring.get("cell", -1))
 		ring_state = String(ring.get("state", "hidden"))
+		ring_player_taken = int(ring.get("player_taken", 0))
 		var p: Array = ring.get("pos", [0, 0, 0])
 		if p.size() == 3:
 			ring_position = Vector3(float(p[0]), float(p[1]), float(p[2]))
@@ -894,10 +909,13 @@ func locked_zone_at(world_pos: Vector3) -> String:
 # Der Ring
 # ---------------------------------------------------------------------------
 
-func check_ring(field: CrumbField, cell: int) -> void:
+## `by_player`: so viele Krümel hat die Spielfigur gerade gezielt aus dem Feld genommen
+## (Helfer übergeben 0 – sie legen den Ring nur frei, wenn das Feld fast leer ist).
+func check_ring(field: CrumbField, cell: int, by_player: int = 0) -> void:
 	if ring_state != "hidden" or field.zone != ring_zone or cell != ring_cell:
 		return
-	if field.cell_fill(cell) > RING_REVEAL_FILL:
+	ring_player_taken += by_player
+	if field.cell_fill(cell) > RING_REVEAL_FILL and ring_player_taken < RING_PLAYER_REVEAL:
 		return
 	ring_state = "visible"
 	ring_position = field.cell_world_position(cell)

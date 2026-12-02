@@ -180,7 +180,7 @@ UPG_F1_NAME,Taschenlampe,Flashlight
 UPG_F1_DESC,"Zielst du nah an den versteckten Ring, blitzt es an der Stelle kurz auf (+0,2 m pro Stufe)",Aim close to the hidden ring and that spot glints (+0.2 m per level)
 UPG_F1_GAG,"Leuchtet auch Dinge an, die man nie sehen wollte.",Also lights up things you never wanted to see.
 UPG_F2_NAME,Opas Lupe,Grandpa's Magnifier
-UPG_F2_DESC,Goldkrümel doppelt so häufig,Golden crumbs twice as often
+UPG_F2_DESC,Goldkrümel 50 % häufiger,Golden crumbs 50% more often
 UPG_F2_GAG,Opa hat damit 1974 eine Briefmarke gefunden. Jetzt: Gold.,Grandpa found a stamp with it in 1974. Now: gold.
 UPG_F3_NAME,Metalldetektor vom Flohmarkt,Flea Market Metal Detector
 UPG_F3_DESC,"Piept, wenn der Ring im Umkreis von 3 m liegt (manchmal auch bei Kronkorken)",Beeps when the ring is within 3 m (sometimes at bottle caps too)

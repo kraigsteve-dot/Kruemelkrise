@@ -11,6 +11,8 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _click_timer: float = 0.0
 var _vacuum_accum: float = 0.0
 var _last_collect_point: Vector3 = Vector3.ZERO
+var _crumb_fx: CPUParticles3D
+var _fx_time: float = 0.0
 
 @onready var _head: Node3D = $Head
 @onready var _ray: RayCast3D = $Head/Camera3D/RayCast3D
@@ -21,6 +23,7 @@ func _ready() -> void:
 	mouse_sensitivity *= Settings.mouse_sensitivity
 	Settings.changed.connect(func() -> void: mouse_sensitivity = 0.0025 * Settings.mouse_sensitivity)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_build_crumb_fx()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -60,6 +63,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	_click_timer = maxf(0.0, _click_timer - delta)
+	_fx_time = maxf(0.0, _fx_time - delta)
+	_crumb_fx.emitting = _fx_time > 0.0
 	_update_aim_hint()
 	if Game.ui_open or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		_vacuum_accum = 0.0
@@ -97,6 +102,7 @@ func _collect(amount: int) -> void:
 	var taken: int = Game.collect_at(point, Game.tool_radius, mini(amount, space))
 	if taken > 0:
 		Game.player_collected.emit(taken)
+		_show_crumb_fx(point)
 
 
 ## Zeigt im HUD, welches Upgrade eine gesperrte Zone öffnet.
@@ -107,3 +113,46 @@ func _update_aim_hint() -> void:
 	var upgrade: String = Game.locked_zone_at(_ray.get_collision_point())
 	if upgrade != "":
 		Game.aim_hint = tr("HUD_ZONE_LOCKED") % Game.upgrade_name(upgrade)
+
+
+# ---------------------------------------------------------------------------
+# Rückmeldung: Krümel fliegen von der Sammelstelle Richtung Werkzeug
+# ---------------------------------------------------------------------------
+
+func _build_crumb_fx() -> void:
+	_crumb_fx = CPUParticles3D.new()
+	_crumb_fx.top_level = true   # Richtung in Weltkoordinaten, unabhängig von der Drehung der Figur
+	var mesh: SphereMesh = SphereMesh.new()
+	mesh.radius = 0.014
+	mesh.height = 0.02
+	mesh.radial_segments = 5
+	mesh.rings = 2
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mesh.material = mat
+	_crumb_fx.mesh = mesh
+	_crumb_fx.amount = 24
+	_crumb_fx.lifetime = 0.35
+	_crumb_fx.local_coords = false
+	_crumb_fx.emitting = false
+	_crumb_fx.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	_crumb_fx.emission_sphere_radius = 0.12
+	_crumb_fx.spread = 25.0
+	_crumb_fx.gravity = Vector3.ZERO
+	_crumb_fx.scale_amount_min = 0.7
+	_crumb_fx.scale_amount_max = 1.3
+	var ramp: Gradient = Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0, 0.33, 0.66, 1.0])
+	ramp.colors = PackedColorArray([Color(0.8, 0.62, 0.38), Color(0.93, 0.27, 0.27), Color(0.97, 0.78, 0.25), Color(0.25, 0.82, 0.8)])
+	_crumb_fx.color_initial_ramp = ramp
+	add_child(_crumb_fx)
+
+
+func _show_crumb_fx(point: Vector3) -> void:
+	_crumb_fx.global_position = point + Vector3(0, 0.03, 0)
+	var to_cam: Vector3 = (_head.global_position - Vector3(0, 0.35, 0)) - point
+	_crumb_fx.direction = to_cam.normalized()
+	_crumb_fx.initial_velocity_min = to_cam.length() * 2.2
+	_crumb_fx.initial_velocity_max = to_cam.length() * 3.0
+	_fx_time = 0.15
+	_crumb_fx.emitting = true

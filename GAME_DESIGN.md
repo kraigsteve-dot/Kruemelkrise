@@ -23,6 +23,9 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
 - **Ring:** liegt zufällig in Zone 3, 4 oder 5 – nie in den ersten Minuten findbar.
 - **Nichts ist vorher sichtbar:** Ring und Fundstücke sieht man nicht beim Herumlaufen. Suchwerkzeuge (F1–F7)
   geben nur Hinweise (Blitzen an der Zielstelle, Piepen, Pfeil, Leuchtkreis), sichtbar wird der Ring erst, wenn er freigesaugt ist.
+- **Ring freilegen:** entweder gezielt ca. 1.500 Krümel genau an seiner Stelle saugen (ca. 1 Minute, belohnt die Suche)
+  oder warten, bis Helfer sein Feld fast leer geräumt haben (Sicherheitsnetz, damit niemand festhängt).
+- **Erster Fund garantiert** nach 120 Krümeln (10-Cent-Münze) – zeigt ohne Text, dass es Funde gibt.
 - **Fundstücke bringen immer Geld** und erscheinen groß in der Bildmitte mit Modell, Name und Spruch.
 - **Nach dem Fund:** Antrags-Szene + Statistik-Bildschirm, danach optional weiterspielen.
 - **Start (0–5 min):** mühsam per Hand sammeln, Hosentasche mit 20 Krümeln Platz.
