@@ -407,3 +407,8 @@ OPT_CRUMBS,Krümel-Details,Crumb detail
 OPT_CRUMBS_HINT,(gilt ab dem nächsten Laden),(applies on next load)
 FIND_CARD_VALUE,+%s Münzen,+%s coins
 FIND_CARD_NEW,Neuer Fund!,New find!
+MENU_COLLECTION,Erfolge & Funde,Achievements & finds
+COLL_FINDS,Fundvitrine (%d/%d),Display case (%d/%d)
+COLL_ACHIEVEMENTS,Erfolge (%d/%d),Achievements (%d/%d)
+COLL_PICK,Wähle einen Fund,Pick a find
+COLL_COUNT,Schon %d× gefunden,Found %d× so far

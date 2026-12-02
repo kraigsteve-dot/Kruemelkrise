@@ -30,6 +30,13 @@ func _run() -> void:
 	add_child(menu)
 	await _frames(30)
 	await _shot("01_menu")
+	for id in ["remote", "sock", "coin_big", "lego", "key"]:
+		Game.found_items[id] = 2
+	menu.call("_show_collection")
+	await _frames(5)
+	menu.get("_collection").call("_show_find", "remote", 2)
+	await _frames(20)
+	await _shot("01c_collection")
 	menu.queue_free()
 	await _frames(2)
 
@@ -44,7 +51,15 @@ func _run() -> void:
 	main.get_node("HUD").hide()
 	await _frames(10)
 	await _shot("01b_carpet_detail")
-	cam.position = Vector3(0, 3.2, 1.0)
+	cam.position = Vector3(-3.5, 1.6, 3.5)
+	cam.look_at(Vector3(2.0, 1.0, -4.0))
+	await _frames(10)
+	await _shot("01d_room_a")
+	cam.position = Vector3(2.0, 1.6, -3.0)
+	cam.look_at(Vector3(-1.0, 1.0, 5.5))
+	await _frames(10)
+	await _shot("01e_room_b")
+	cam.position = Vector3(0, 2.5, 1.0)
 	cam.look_at(Vector3(0, 0.3, -5.2))
 	cam.current = true
 	main.get_node("HUD").hide()

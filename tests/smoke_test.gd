@@ -238,6 +238,12 @@ func _run() -> void:
 	await _frames(10)
 	menu.call("_show_options")
 	await _frames(5)
+	menu.call("_show_collection")
+	await _frames(5)
+	var coll: CollectionPanel = menu.get("_collection")
+	coll.call("_show_find", "remote", 1)
+	await _frames(5)
+	_check(coll.visible, "Erfolge & Funde öffnet nicht")
 	menu.queue_free()
 
 	await _frames(30)

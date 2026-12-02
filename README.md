@@ -9,6 +9,8 @@ Schauplatz ist ein riesiger Teppich, auf dem überall bunte Krümel liegen – u
 
 ## Was ist bisher drin?
 
+- **Gemütliches Wohnzimmer:** Decke mit Hängelampe, Fenster mit Vorhängen, Fernseher auf Lowboard, Beistelltisch mit Lampe, Pflanzen, Bilder, Wanduhr, Bücher im Regal
+- **Erfolge & Funde** im Hauptmenü: Fundvitrine (Modell ansehen, Anzahl) und Liste aller 40 Erfolge
 - **Hauptmenü** mit Weiterspielen, Neues Spiel, Optionen (Musik, Effekte, Maus, Vollbild, Sprache) und **Pausenmenü (Esc)**
 - **5 Zonen** mit zusammen 2 Mio. Extra-Krümeln: unter dem Sofa (Wagenheber hebt es an), zwischen den Kissen, hinter der Heizung, oben auf dem Regal, unter dem Teppichrand. Öffnen sich erst ab einer Menge gesaugter Krümel; Krümel in Zone n zählen 2ⁿ-fach
 - **Der Ring** liegt zufällig in Zone 3, 4 oder 5. Freigesaugt glitzert er mit Lichtstrahl, **E** hebt ihn auf

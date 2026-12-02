@@ -9,6 +9,8 @@ const CRUMB_COLORS: Array[Color] = [
 
 var _main_box: Control
 var _options: OptionsPanel
+var _outer: Control
+var _collection: CollectionPanel
 var _continue: Button
 var _new_game: Button
 var _info: Label
@@ -41,6 +43,7 @@ func _ready() -> void:
 	var outer: VBoxContainer = VBoxContainer.new()
 	outer.add_theme_constant_override("separation", 26)
 	center.add_child(outer)
+	_outer = outer
 	outer.add_child(UiStyle.title(84))
 	var tagline: Label = UiStyle.label("MENU_TAGLINE", 24, UiStyle.BROWN)
 	outer.add_child(tagline)
@@ -58,6 +61,7 @@ func _ready() -> void:
 	_new_game = UiStyle.button("MENU_NEW_GAME", _on_new_game)
 	box.add_child(_new_game)
 	box.add_child(UiStyle.button("MENU_OPTIONS", _show_options))
+	box.add_child(UiStyle.button("MENU_COLLECTION", _show_collection))
 	if OS.get_name() != "Web":
 		box.add_child(UiStyle.button("MENU_QUIT", func() -> void: get_tree().quit()))
 
@@ -65,6 +69,14 @@ func _ready() -> void:
 	_options.hide()
 	_options.closed.connect(func() -> void: _main_box.show())
 	outer.add_child(_options)
+
+	var coll_center: CenterContainer = CenterContainer.new()
+	coll_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(coll_center)
+	_collection = CollectionPanel.new()
+	_collection.hide()
+	_collection.closed.connect(func() -> void: _outer.show())
+	coll_center.add_child(_collection)
 
 	var version: Label = UiStyle.label("v" + str(ProjectSettings.get_setting("application/config/version", "")), 16, UiStyle.BROWN)
 	version.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -101,6 +113,13 @@ func _on_new_game() -> void:
 		return
 	Game.new_game()
 	get_tree().change_scene_to_file(Game.MAIN_SCENE)
+
+
+func _show_collection() -> void:
+	_new_armed = false
+	_refresh()
+	_outer.hide()
+	_collection.show()
 
 
 func _show_options() -> void:

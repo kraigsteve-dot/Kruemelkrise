@@ -4,7 +4,7 @@
 
 [resource]
 resource_name = "wall"
-albedo_color = Color(1, 1, 1, 1)
+albedo_color = Color(0.78, 0.76, 0.73, 1)
 albedo_texture = ExtResource("1_albedo")
 roughness = 0.95
 uv1_scale = Vector3(0.66, 0.66, 0.66)
