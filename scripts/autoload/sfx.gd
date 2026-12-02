@@ -17,6 +17,7 @@ const ESPRESSO: AudioStream = preload("res://assets/audio/espresso.ogg")
 const DOORBELL: AudioStream = preload("res://assets/audio/doorbell.ogg")
 const UI_CLICK: AudioStream = preload("res://assets/audio/ui_click.ogg")
 const SPARKLE: AudioStream = preload("res://assets/audio/sparkle.ogg")
+const BEEP: AudioStream = preload("res://assets/audio/beep.ogg")
 
 const MUSIC_FADE: float = 1.2
 const MUSIC_DB: float = -6.0

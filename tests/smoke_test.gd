@@ -107,6 +107,27 @@ func _run() -> void:
 		_check(Game.ring_state == "found", "Ring nicht aufgehoben")
 		_check(Game.get_stat("ring_found") >= 1.0, "Ring-Zähler fehlt")
 
+	# Suchwerkzeuge (Ring wieder verstecken, alle Werkzeuge sind gekauft)
+	Game.ring_state = "hidden"
+	_check(Game.flashlight_range > 0.0 and Game.detector_range >= 3.0, "Taschenlampe/Detektor ohne Wirkung")
+	_check(Game.detector_filter and Game.has_sniffer and Game.xray_range > 0.0, "Ringfilter/Spürhund/Röntgen fehlen")
+	_check(Game.psychic_excluded_zones().size() == 2, "Hellseherin schließt nicht 2 Zonen aus")
+	_check(not Game.psychic_excluded_zones().has(Game.ring_zone), "Hellseherin schließt die Ring-Zone aus")
+	_check(Game.ring_world_position() != Vector3.INF, "Ringposition unbekannt")
+	var player: Node3D = get_tree().get_first_node_in_group("player")
+	player.global_position = Game.ring_world_position() + Vector3(1.0, 0.0, 0.0)
+	await _frames(30)
+	var search: Node = main.get_node("RingSearch")
+	_check(search.get("_ghost").visible, "Röntgenbrille zeigt den Ring nicht")
+	_check(search.get("_arrow").visible, "Spürhund-Pfeil fehlt")
+	Game.ring_state = "found"
+
+	# Sichtbare Krümel verschwinden dort, wo man saugt
+	var mainfield: CrumbField = Game.crumb_field
+	var vis_before: int = mainfield.get("_visible_per_cell")[0]
+	mainfield.take_at(mainfield.cell_world_position(0), 0.01, 1)
+	_check(mainfield.get("_visible_per_cell")[0] == vis_before - 1, "Sichtbare Krümel reagieren nicht")
+
 	# Pausenmenü
 	var pause: Node = main.get_node("PauseMenu")
 	pause.open()

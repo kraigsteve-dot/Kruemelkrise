@@ -644,7 +644,7 @@
    "cost_factor": 2.2,
    "phase": "Früh",
    "requires": null,
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "flashlight",
     "value": 0.5
@@ -658,7 +658,7 @@
    "cost_factor": 1,
    "phase": "Mitte",
    "requires": "E3",
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "magnifier"
    }
@@ -671,7 +671,7 @@
    "cost_factor": 1,
    "phase": "Mitte",
    "requires": null,
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "detector",
     "range": 3
@@ -685,7 +685,7 @@
    "cost_factor": 3,
    "phase": "Mitte",
    "requires": "F3",
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "ring_filter",
     "range": 2
@@ -699,7 +699,7 @@
    "cost_factor": 5,
    "phase": "Spät",
    "requires": null,
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "psychic"
    }
@@ -711,8 +711,8 @@
    "base_cost": 2800000000,
    "cost_factor": 1,
    "phase": "Spät",
-   "requires": "H4",
-   "implemented": false,
+   "requires": "F3",
+   "implemented": true,
    "effect": {
     "type": "sniffer"
    }
@@ -725,7 +725,7 @@
    "cost_factor": 1,
    "phase": "Endgame",
    "requires": "F6",
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "xray",
     "range": 5

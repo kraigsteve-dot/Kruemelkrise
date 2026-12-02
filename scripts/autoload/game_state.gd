@@ -80,6 +80,14 @@ var has_mother_in_law: bool = false
 var bonus_find_mult: float = 1.0
 var has_flea_market: bool = false
 var gold_chance: float = 0.0
+var gold_mult: float = 1.0          # Opas Lupe verdoppelt die Goldkrümel-Chance
+# Suchwerkzeuge (Ringsuche)
+var flashlight_range: float = 0.0   # Ring blitzt auf, wenn man so nah an ihn heranzielt (m)
+var detector_range: float = 0.0     # Metalldetektor piept, wenn der Ring so nah ist (m)
+var detector_filter: bool = false   # Ringfilter: keine Fehlalarme mehr
+var psychic_level: int = 0          # Hellseherin: schließt so viele Ring-Zonen aus
+var has_sniffer: bool = false       # Spürhund Rex: Pfeil Richtung Ring
+var xray_range: float = 0.0         # Röntgenbrille: Ring durch Krümel sichtbar (m)
 
 # --- Boosts ---
 var turbo_time_left: float = 0.0
@@ -261,6 +269,13 @@ func _recompute() -> void:
 	bonus_find_mult = 1.0
 	has_flea_market = false
 	gold_chance = 0.0
+	gold_mult = 1.0
+	flashlight_range = 0.0
+	detector_range = 0.0
+	detector_filter = false
+	psychic_level = 0
+	has_sniffer = false
+	xray_range = 0.0
 
 	for u in upgrades:
 		var id: String = String(u["id"])
@@ -341,6 +356,21 @@ func _recompute() -> void:
 				has_flea_market = true
 			"gold_chance":
 				gold_chance += float(e["value"]) * lvl
+			"magnifier":
+				gold_mult = 2.0
+			"flashlight":
+				flashlight_range += float(e["value"]) * lvl
+			"detector":
+				detector_range += float(e["range"])
+			"ring_filter":
+				detector_filter = true
+				detector_range += float(e["range"]) * lvl
+			"psychic":
+				psychic_level = lvl
+			"sniffer":
+				has_sniffer = true
+			"xray":
+				xray_range = float(e["range"])
 
 	# Werkzeug
 	if vacuum_rate > 0.0:
@@ -481,7 +511,7 @@ func _random_hits(n: int, p: float) -> int:
 func _roll_gold(amount: int) -> void:
 	if gold_chance <= 0.0:
 		return
-	var count: int = _random_hits(amount, gold_chance)
+	var count: int = _random_hits(amount, minf(gold_chance * gold_mult, 1.0))
 	if count <= 0:
 		return
 	var bonus: float = count * 24.0 * current_crumb_value() * payout_bonus
@@ -875,6 +905,36 @@ func check_ring(field: CrumbField, cell: int) -> void:
 	ring_position = field.cell_world_position(cell)
 	ring_revealed.emit(ring_position)
 	save_game()
+
+
+## Wo der Ring liegt (auch solange er noch unter Krümeln steckt). null-Feld = unbekannt.
+func ring_field() -> CrumbField:
+	for id in fields:
+		var f: CrumbField = fields[id]
+		if f.zone == ring_zone:
+			return f
+	return null
+
+
+func ring_world_position() -> Vector3:
+	if ring_state == "visible":
+		return ring_position
+	var f: CrumbField = ring_field()
+	if f == null or ring_cell < 0:
+		return Vector3.INF
+	return f.cell_world_position(ring_cell)
+
+
+## Zonen, die die Hellseherin ausgeschlossen hat (nie die Ring-Zone).
+func psychic_excluded_zones() -> Array[int]:
+	var others: Array[int] = []
+	for z in [3, 4, 5]:
+		if z != ring_zone:
+			others.append(z)
+	# Feste Reihenfolge je Spielstand, damit Stufe 1 nicht bei jedem Laden wechselt.
+	if ring_cell % 2 == 1:
+		others.reverse()
+	return others.slice(0, mini(psychic_level, others.size()))
 
 
 func collect_ring(change_scene: bool = true) -> void:

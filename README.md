@@ -13,13 +13,15 @@ Schauplatz ist ein riesiger Teppich, auf dem überall bunte Krümel liegen – u
 - **5 Zonen** mit zusammen 2 Mio. Extra-Krümeln: unter dem Sofa (Wagenheber hebt es an), zwischen den Kissen, hinter der Heizung, oben auf dem Regal, unter dem Teppichrand. Öffnen sich erst ab einer Menge gesaugter Krümel; Krümel in Zone n zählen 2ⁿ-fach
 - **Der Ring** liegt zufällig in Zone 3, 4 oder 5. Freigesaugt glitzert er mit Lichtstrahl, **E** hebt ihn auf
 - **Antrags-Szene** in Ich-Perspektive: Dein Schatz kommt herein – jedes Mal eine andere Low-Poly-Figur (Mann/Frau, 6 Hauttöne, 6 Haarfarben, 7 Frisuren, Outfits), danach Statistik und Weiterspielen
+- **Krümel-Details** in den Optionen (24 / 60 / 120 sichtbare Krümel pro Feld); es verschwinden immer die Krümel genau dort, wo man sammelt
 - **Musik:** drei eigene Loops (Menü, Wohnzimmer, Antrag)
 - **Wohnzimmer in Ich-Perspektive** mit riesigem Teppich, Sofa, Heizung, Bücherregal und Mülleimer
 - **Krümel-Felder-System:** 3 Mio. Krümel auf dem Teppich, aufgeteilt in Felder (sichtbar ist eine repräsentative Menge)
 - **Kern-Spielablauf:** per Hand sammeln → Hosentasche voll → zum Mülleimer → Geld
 - **Shop (Tab)** mit allen 63 Upgrades aus `data/upgrades.json`, sortiert nach Preis
   - Umgesetzt: Werkzeuge (Hände bis Schwarzes Loch), Saugkraft, Beutel-Pfad, Helfer, Krümel-Karriere, Turbo, Espresso, Putz-Playlist, Schwiegermutter, Krümfluencer, Bröselbank
-  - Noch „Kommt bald“: Suchwerkzeuge (Taschenlampe, Detektor …), Leihhund Bello, Schnellverschluss
+  - Suchwerkzeuge: Taschenlampe (Lichtkegel, Ring blitzt bei Annäherung), Opas Lupe, Metalldetektor (piept, Anzeige rechts), Ringfilter, Hellseherin, Spürhund-Pfeil, Röntgenbrille
+  - Noch „Kommt bald“: Leihhund Bello, Schnellverschluss
 - **Deutsch und Englisch** (umschaltbar im Shop), Zahlen mit Mio./Mrd./Bio. bzw. M/B/T
 - **Automatisches Speichern** alle 30 Sekunden und beim Beenden
 - **40 Erfolge und 20 Bonusfunde** (Socke, Fernbedienung, Pfandflaschen, Ohrring …) mit Meldung oben im Bild

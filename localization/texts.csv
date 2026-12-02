@@ -177,25 +177,25 @@ UPG_K9_NAME,Hübsche Verpackung,Fancy Packaging
 UPG_K9_DESC,Krümelwert +10 %,Crumb value +10%
 UPG_K9_GAG,"Schleifchen drauf, Preis rauf.","Put a bow on it, put the price up."
 UPG_F1_NAME,Taschenlampe,Flashlight
-UPG_F1_DESC,"Ring und Bonusfunde blitzen im Umkreis +0,5 m auf",Ring and bonus finds sparkle within +0.5 m
+UPG_F1_DESC,"Zielst du nah an den versteckten Ring, blitzt er kurz auf (+0,5 m pro Stufe)",Aim close to the hidden ring and it glints (+0.5 m per level)
 UPG_F1_GAG,"Leuchtet auch Dinge an, die man nie sehen wollte.",Also lights up things you never wanted to see.
 UPG_F2_NAME,Opas Lupe,Grandpa's Magnifier
-UPG_F2_DESC,Goldkrümel sind von Weitem sichtbar,Golden crumbs are visible from afar
+UPG_F2_DESC,Goldkrümel doppelt so häufig,Golden crumbs twice as often
 UPG_F2_GAG,Opa hat damit 1974 eine Briefmarke gefunden. Jetzt: Gold.,Grandpa found a stamp with it in 1974. Now: gold.
 UPG_F3_NAME,Metalldetektor vom Flohmarkt,Flea Market Metal Detector
-UPG_F3_DESC,Piept bei Metall in 3 m (auch Kronkorken!),Beeps at metal within 3 m (bottle caps too!)
+UPG_F3_DESC,"Piept, wenn der Ring im Umkreis von 3 m liegt (manchmal auch bei Kronkorken)",Beeps when the ring is within 3 m (sometimes at bottle caps too)
 UPG_F3_GAG,Piept bei jedem Kronkorken. Und beim Gürtel.,Beeps at every bottle cap. And at your belt.
 UPG_F4_NAME,Ringfilter,Ring Filter
-UPG_F4_DESC,"Detektor ignoriert Müll, Reichweite +2 m","Detector ignores junk, range +2 m"
+UPG_F4_DESC,"Keine Fehlalarme mehr, Reichweite +2 m pro Stufe","No more false alarms, range +2 m per level"
 UPG_F4_GAG,Endlich nur noch Gold. Theoretisch.,Finally only gold. In theory.
 UPG_F5_NAME,Hellseherin am Telefon,Psychic Hotline
-UPG_F5_DESC,Schließt eine der Ring-Zonen (Z3–Z5) aus,Rules out one of the ring zones (Z3–Z5)
+UPG_F5_DESC,Schließt pro Stufe eine Ring-Zone aus,Rules out one ring zone per level
 UPG_F5_GAG,"„Ich sehe … einen Teppich.“ 2,99 Euro pro Minute.",'I see … a carpet.' 2.99 euros per minute.
 UPG_F6_NAME,Spürhund Rex,Rex the Sniffer Dog
-UPG_F6_DESC,Pfeil zeigt grob Richtung Ring,Arrow roughly points towards the ring
+UPG_F6_DESC,Pfeil oben im Bild zeigt grob Richtung Ring,Arrow at the top roughly points towards the ring
 UPG_F6_GAG,Bellos großer Bruder. Hat bei der Polizei gekündigt.,Bello's big brother. Quit the police force.
 UPG_F7_NAME,Röntgenbrille aus dem Comicheft,Comic Book X-Ray Specs
-UPG_F7_DESC,Ring durch Krümel hindurch sichtbar in 5 m,Ring visible through crumbs within 5 m
+UPG_F7_DESC,Ring schimmert im Umkreis von 5 m durch alles hindurch,Ring shimmers through everything within 5 m
 UPG_F7_GAG,Hat 1 Dollar gekostet. Funktioniert trotzdem.,Cost 1 dollar. Works anyway.
 UPG_Z1_NAME,Wagenheber,Car Jack
 UPG_Z1_DESC,Zone frei: unter dem Sofa (ab 400.000 gesaugten Krümeln),"Zone unlocked: under the sofa (from 400,000 crumbs collected)"
@@ -399,3 +399,9 @@ OPT_SFX,Effekte,Effects
 OPT_MOUSE,Mausempfindlichkeit,Mouse sensitivity
 OPT_FULLSCREEN,Vollbild,Fullscreen
 OPT_LANGUAGE,Sprache: Deutsch,Language: English
+ZONE_3,hinter der Heizung,behind the radiator
+ZONE_4,oben auf dem Regal,on top of the shelf
+ZONE_5,unter dem Teppichrand,under the carpet edge
+HUD_PSYCHIC,Hellseherin: Der Ring ist nicht %s.,Psychic: The ring is not %s.
+OPT_CRUMBS,Krümel-Details,Crumb detail
+OPT_CRUMBS_HINT,(gilt ab dem nächsten Laden),(applies on next load)

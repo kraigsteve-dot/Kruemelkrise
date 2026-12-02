@@ -26,6 +26,13 @@ func _ready() -> void:
 	box.add_child(_slider_row("OPT_SFX", Settings.sfx_volume, 0.0, 1.0, "sfx_volume"))
 	box.add_child(_slider_row("OPT_MOUSE", Settings.mouse_sensitivity, 0.3, 3.0, "mouse_sensitivity"))
 
+	var detail: Control = _slider_row("OPT_CRUMBS", float(Settings.crumb_detail), 0.0, 2.0, "crumb_detail")
+	(detail.get_child(1) as HSlider).step = 1.0
+	(detail.get_child(1) as HSlider).tick_count = 3
+	(detail.get_child(1) as HSlider).ticks_on_borders = true
+	box.add_child(detail)
+	box.add_child(UiStyle.label("OPT_CRUMBS_HINT", 15, Color(0.85, 0.78, 0.68)))
+
 	var fs: CheckButton = CheckButton.new()
 	fs.text = "OPT_FULLSCREEN"
 	fs.button_pressed = Settings.fullscreen

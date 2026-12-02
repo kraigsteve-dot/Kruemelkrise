@@ -4,6 +4,7 @@
   music_game.ogg      locker, leicht hüpfend (Wohnzimmer)
   music_proposal.ogg  romantisch-kitschig (Antrags-Szene)
   sparkle.ogg         Glitzern, wenn der Ring freiliegt
+  beep.ogg            Metalldetektor
 
 Aufruf: python3 tools/assetgen/music.py
 Alle Loops sind nahtlos: Ausklänge am Ende werden an den Anfang zurückgefaltet.
@@ -235,10 +236,18 @@ def make_sparkle():
     write("sparkle", x)
 
 
+def make_beep():
+    t = tt(0.07)
+    x = np.sign(np.sin(2 * np.pi * 1760 * t)) * 0.3 + np.sin(2 * np.pi * 1760 * t)
+    x = lp(x, 5000) * np.clip(t / 0.003, 0, 1) * np.clip((0.07 - t) / 0.01, 0, 1)
+    write("beep", x / np.max(np.abs(x)) * 0.7)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     make_menu()
     make_game()
     make_proposal()
     make_sparkle()
+    make_beep()
     print("Musik erzeugt.")

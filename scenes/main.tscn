@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3]
+[gd_scene load_steps=35 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/world/trash_bin.tscn" id="2_bin"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://scripts/world/zone_props.gd" id="13_zones"]
 [ext_resource type="Script" path="res://scripts/world/main_scene.gd" id="14_main"]
 [ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="15_pause"]
+[ext_resource type="Script" path="res://scripts/world/ring_search.gd" id="16_search"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0"]
 size = Vector3(14, 0.2, 12)
@@ -306,3 +307,6 @@ visual_per_cell = 12
 random_seed = 4716
 
 [node name="PauseMenu" parent="." instance=ExtResource("15_pause")]
+
+[node name="RingSearch" type="Node3D" parent="."]
+script = ExtResource("16_search")

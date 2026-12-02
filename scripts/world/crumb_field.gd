@@ -44,6 +44,7 @@ var remaining: int = 0
 var _multimesh: MultiMesh
 var _base_transforms: Array[Transform3D] = []
 var _visible_per_cell: PackedInt32Array = PackedInt32Array()
+var _instance_visible: PackedByteArray = PackedByteArray()
 
 const HIDDEN_OFFSET: Vector3 = Vector3(0.0, -50.0, 0.0)
 
@@ -54,6 +55,8 @@ func _ready() -> void:
 	rows = int(ceil(size.y / cell_size))
 	var cell_count: int = cols * rows
 	initial_per_cell = int(ceil(float(total_crumbs) / float(cell_count)))
+	# Krümel-Details aus den Optionen: mehr sichtbare Krümel pro Feld
+	visual_per_cell = maxi(4, int(round(visual_per_cell * Settings.crumb_detail_factor())))
 
 	counts.resize(cell_count)
 	_visible_per_cell.resize(cell_count)
@@ -128,12 +131,15 @@ func _build_multimesh() -> void:
 	_multimesh.use_colors = true
 	_multimesh.mesh = mesh
 	_multimesh.instance_count = cols * rows * visual_per_cell
+	_instance_visible.resize(_multimesh.instance_count)
+	_instance_visible.fill(1)
 
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = random_seed
 	_base_transforms.clear()
 	var half: Vector2 = size * 0.5
 	for cell in cols * rows:
+		_visible_per_cell[cell] = visual_per_cell
 		var cx: int = cell % cols
 		var cz: int = cell / cols
 		for k in visual_per_cell:
@@ -156,7 +162,10 @@ func _build_multimesh() -> void:
 	add_child(mmi)
 
 
-func _update_cell_visual(cell: int) -> void:
+## Passt die sichtbaren Krümel eines Feldes an seine Zahl an.
+## `near` (lokal): Es verschwinden die Krümel, die diesem Punkt am nächsten liegen –
+## man sieht also genau dort, wo man klickt/saugt, wie der Teppich sauber wird.
+func _update_cell_visual(cell: int, near: Vector3 = Vector3.INF) -> void:
 	# floor: Der erste Krümel, der aus einem vollen Feld verschwindet, ist sichtbar.
 	var target: int = 0
 	if counts[cell] > 0:
@@ -164,13 +173,48 @@ func _update_cell_visual(cell: int) -> void:
 	var current: int = _visible_per_cell[cell]
 	if target == current:
 		return
-	for k in visual_per_cell:
-		var index: int = cell * visual_per_cell + k
-		var t: Transform3D = _base_transforms[index]
-		if k >= target:
-			t.origin += HIDDEN_OFFSET
-		_multimesh.set_instance_transform(index, t)
+	var base: int = cell * visual_per_cell
+	if target < current and near == Vector3.INF:
+		# Ohne Bezugspunkt (Laden, Helfer): einfach von hinten ausblenden – die Lage ist eh zufällig.
+		var to_hide: int = current - target
+		for k in range(visual_per_cell - 1, -1, -1):
+			if to_hide <= 0:
+				break
+			if _instance_visible[base + k] == 1:
+				_set_instance(base + k, false)
+				to_hide -= 1
+	elif target < current:
+		for n in current - target:
+			var pick: int = -1
+			var best: float = INF
+			for k in visual_per_cell:
+				var index: int = base + k
+				if _instance_visible[index] == 0:
+					continue
+				var score: float = _base_transforms[index].origin.distance_squared_to(near)
+				if score < best:
+					best = score
+					pick = index
+			if pick < 0:
+				break
+			_set_instance(pick, false)
+	else:
+		var missing: int = target - current
+		for k in visual_per_cell:
+			if missing <= 0:
+				break
+			if _instance_visible[base + k] == 0:
+				_set_instance(base + k, true)
+				missing -= 1
 	_visible_per_cell[cell] = target
+
+
+func _set_instance(index: int, visible_now: bool) -> void:
+	_instance_visible[index] = 1 if visible_now else 0
+	var t: Transform3D = _base_transforms[index]
+	if not visible_now:
+		t.origin += HIDDEN_OFFSET
+	_multimesh.set_instance_transform(index, t)
 
 
 func _recount() -> void:
@@ -229,7 +273,7 @@ func take_at(world_pos: Vector3, radius: float, amount: int) -> int:
 		var take: int = mini(counts[cell], amount - taken)
 		counts[cell] -= take
 		taken += take
-		_update_cell_visual(cell)
+		_update_cell_visual(cell, local)
 		Game.check_ring(self, cell)
 
 	if taken > 0:

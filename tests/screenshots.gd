@@ -38,6 +38,12 @@ func _run() -> void:
 	await _frames(5)
 	var cam: Camera3D = Camera3D.new()
 	main.add_child(cam)
+	cam.position = Vector3(0, 1.6, 0.0)
+	cam.look_at(Vector3(0, 0.0, -2.0))
+	cam.current = true
+	main.get_node("HUD").hide()
+	await _frames(10)
+	await _shot("01b_carpet_detail")
 	cam.position = Vector3(0, 3.2, 1.0)
 	cam.look_at(Vector3(0, 0.3, -5.2))
 	cam.current = true
@@ -62,8 +68,25 @@ func _run() -> void:
 	cam.look_at(Vector3(0, 0.0, 4.4))
 	await _frames(5)
 	await _shot("06_carpet_edge")
+	# Suchwerkzeuge aus Spielersicht
+	for id in ["F1", "F1", "F1", "F3", "F5", "F3", "F6"]:
+		Game.buy(id)
+	Game.levels["F6"] = 1
+	Game.levels["F7"] = 1
+	Game._recompute()
+	Game.upgrade_bought.emit("F7", 1)
+	var player: Node3D = main.get_node("Player")
+	var rp: Vector3 = Game.ring_world_position()
+	player.global_position = Vector3(rp.x - 1.2, 0.05, rp.z + 0.8) if rp.y < 1.0 else Vector3(-5.6, 0.05, -1.4)
+	player.look_at(Vector3(rp.x, player.global_position.y, rp.z))
+	player.get_node("Head").rotation.x = deg_to_rad(-30)
+	player.get_node("Head/Camera3D").current = true
+	main.get_node("HUD").show()
+	await _frames(40)
+	await _shot("06b_search_tools")
+	cam.current = true
+	main.get_node("HUD").hide()
 	Game.ring_state = "hidden"
-	Game.check_ring(Game.fields["z1_sofa"], 0)   # zone mismatch -> nothing
 	Game.ring_revealed.emit(Vector3(1.0, 0.02, 2.0))
 	cam.position = Vector3(1.0, 1.4, 3.5)
 	cam.look_at(Vector3(1.0, 0.3, 2.0))
