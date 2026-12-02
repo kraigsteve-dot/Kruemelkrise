@@ -40,11 +40,15 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
 - **Tastenbelegung:** E = Ausleeren/Interagieren, T = Turbo, Q = Espresso, Tab = Shop.
 - **Spieltempo-Regel:** Geld darf absurd eskalieren, der Krümel-Durchsatz (Krümel pro Sekunde) bleibt begrenzt.
   Sonst ist der Raum in Minuten leer (Ergebnis der Balancing-Simulation vom 01.12.2026).
-- **Balancing-Stand (Simulation 02.12.2026 mit echtem Spielcode, `tests/balance_sim.tscn`):**
-  Bot klickt 4×/s, sammelt 75 % der Zeit, kauft immer das günstigste Upgrade.
-  Handsauger nach 4–5 min, Nass-Trocken-Sauger ca. 50 min, Wagenheber ca. 1:50 h,
-  Ring nach ca. 3:20 h (Zone 3), 3:50 h (Zone 4), 4:20 h (Zone 5),
-  Schwarzes Loch ca. 4:50 h, Raum komplett leer ca. 5:20 h, insgesamt ca. 31 Bio. Münzen verdient.
+- **Balancing-Stand (Simulation 02.12.2026 abends, großer Raum, `tests/balance_sim.tscn`):**
+  Bot klickt 4×/s, sammelt 75 % der Zeit, kauft immer das günstigste Upgrade, läuft 26 m zum Mülleimer und zurück.
+  Handsauger nach ca. 5,5 min, Nass-Trocken-Sauger ca. 35 min, Wagenheber ca. 1:15 h,
+  Ring nach ca. 2:20 h (Zone 3), 2:40 h (Zone 4), 3:00 h (Zone 5),
+  Schwarzes Loch ca. 3:15 h, Raum komplett leer ca. 3:45 h, insgesamt ca. 37 Bio. Münzen verdient.
+- **Raum:** 28 × 22 m, Teppich 18 × 14 m, Mülleimer in der Ecke gut 4 m vom Teppich entfernt
+  (vom Mülleimer aus erreicht man den Teppich nicht – erst nach "Mülleimer rückt näher").
+- **Werkzeuge:** Hände 1, Handfeger 2, Kehrschaufel 3 Krümel pro Klick (max. ca. 5,5 Klicks/s);
+  Akku-Handsauger 25 Krümel/s – Saugen ist immer klar besser als Klicken.
 - **Wichtig:** Krümel sind endlich (5 Mio.), also ist auch das Geld endlich. Späte Preise müssen zur
   erreichbaren Geldmenge passen – nach Änderungen an Preisen/Werten immer die Simulation laufen lassen.
 - **Zielspielzeit:** 3–5 Stunden bis zum Ring.

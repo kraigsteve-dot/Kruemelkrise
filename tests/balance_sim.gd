@@ -108,7 +108,7 @@ func _run() -> void:
 			elif Game.has_chute:
 				_trip_left = 1.5
 			else:
-				var dist: float = 14.0
+				var dist: float = 26.0   # Hin- und Rückweg zum Mülleimer in der Ecke (großer Raum)
 				if Game.bin_closer:
 					dist *= 0.7
 				if Game.has_second_bin:

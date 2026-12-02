@@ -67,6 +67,14 @@ func _run() -> void:
 	Game.bag = 0
 	Game.bag_units = 0.0
 
+	# Zielanzeige: frisches Spiel = 0 % sauber
+	var goal_panels: Array = main.get_node("HUD").find_children("*", "GoalPanel", true, false)
+	_check(goal_panels.size() == 1, "Zielanzeige fehlt")
+	if goal_panels.size() == 1:
+		goal_panels[0].call("_refresh")
+		var clean_text: String = goal_panels[0].get("_clean").text
+		_check(not clean_text.contains("-"), "Sauberkeit negativ: " + clean_text)
+
 	# Zonen: anfangs gesperrt
 	_check(Game.fields.size() == 6, "Erwartet 6 Krümelfelder, gefunden: %d" % Game.fields.size())
 	var sofa_field: CrumbField = Game.fields.get("z1_sofa")

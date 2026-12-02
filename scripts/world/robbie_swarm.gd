@@ -5,7 +5,7 @@ extends Node3D
 
 const ROBBIE_SCENE: PackedScene = preload("res://scenes/items/robbie.tscn")
 
-@export var area_size: Vector2 = Vector2(9.4, 7.4)
+@export var area_size: Vector2 = Vector2(17.4, 13.4)
 @export var max_visible: int = 12
 @export var speed: float = 0.35
 

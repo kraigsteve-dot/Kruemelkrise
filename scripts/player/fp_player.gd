@@ -6,7 +6,7 @@ extends CharacterBody3D
 @export var base_speed: float = 3.0
 @export var acceleration: float = 14.0
 @export var mouse_sensitivity: float = 0.0025
-@export var click_cooldown: float = 0.1
+@export var click_cooldown: float = 0.18
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _click_timer: float = 0.0
 var _vacuum_accum: float = 0.0
