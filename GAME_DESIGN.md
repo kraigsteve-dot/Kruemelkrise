@@ -32,7 +32,7 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
   Erstes Upgrade nach 30–60 s, Handsauger nach ca. 5 min.
 - **Beutel:** Geld gibt es erst beim Ausleeren am Mülleimer.
 - **Teuerster Sauger** ist von Anfang an ausgegraut mit Preis sichtbar.
-- **Zonen öffnen sich durch Sauberkeit UND Geld:** ab 0,4 / 1 / 1,8 / 2,5 / 3,1 Mio. gesaugten Krümeln.
+- **Zonen öffnen sich durch Sauberkeit UND Geld:** ab 0,25 / 0,6 / 1,1 / 1,6 / 2,0 Mio. gesaugten Krümeln.
   Zonen: unter dem Sofa (600 Tsd.), zwischen den Kissen (300 Tsd.), hinter der Heizung (400 Tsd.),
   oben auf dem Regal (300 Tsd.), unter dem Teppichrand (400 Tsd.). Zusammen mit dem Teppich 5 Mio. Krümel.
   Krümel in Zone n sind 2ⁿ-mal so viel wert.
@@ -40,8 +40,13 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
 - **Tastenbelegung:** E = Ausleeren/Interagieren, T = Turbo, Q = Espresso, Tab = Shop.
 - **Spieltempo-Regel:** Geld darf absurd eskalieren, der Krümel-Durchsatz (Krümel pro Sekunde) bleibt begrenzt.
   Sonst ist der Raum in Minuten leer (Ergebnis der Balancing-Simulation vom 01.12.2026).
-- **Balancing-Stand:** Simulation ergibt Handsauger nach ca. 4,5 min, Nass-Trocken-Sauger nach ca. 1 h,
-  Ring nach ca. 2,9 h (Zone 3), 3,4 h (Zone 4), 4,3 h (Zone 5).
+- **Balancing-Stand (Simulation 02.12.2026 mit echtem Spielcode, `tests/balance_sim.tscn`):**
+  Bot klickt 4×/s, sammelt 75 % der Zeit, kauft immer das günstigste Upgrade.
+  Handsauger nach 4–5 min, Nass-Trocken-Sauger ca. 50 min, Wagenheber ca. 1:50 h,
+  Ring nach ca. 3:20 h (Zone 3), 3:50 h (Zone 4), 4:20 h (Zone 5),
+  Schwarzes Loch ca. 4:50 h, Raum komplett leer ca. 5:20 h, insgesamt ca. 31 Bio. Münzen verdient.
+- **Wichtig:** Krümel sind endlich (5 Mio.), also ist auch das Geld endlich. Späte Preise müssen zur
+  erreichbaren Geldmenge passen – nach Änderungen an Preisen/Werten immer die Simulation laufen lassen.
 - **Zielspielzeit:** 3–5 Stunden bis zum Ring.
 
 ## Erfolge und Bonusfunde

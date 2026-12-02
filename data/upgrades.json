@@ -48,7 +48,7 @@
     "type": "tool",
     "tier": 2,
     "mode": "click",
-    "per_action": 10,
+    "per_action": 5,
     "radius": 0.5
    }
   },
@@ -56,7 +56,7 @@
    "id": "W3",
    "path": "Werkzeug",
    "max_level": 1,
-   "base_cost": 150,
+   "base_cost": 400,
    "cost_factor": 1,
    "phase": "Start",
    "requires": "W2",
@@ -82,7 +82,7 @@
     "type": "tool",
     "tier": 4,
     "mode": "vacuum",
-    "rate_mult": 1.2
+    "rate_mult": 1.35
    }
   },
   {
@@ -98,7 +98,7 @@
     "type": "tool",
     "tier": 5,
     "mode": "vacuum",
-    "rate_mult": 1.2
+    "rate_mult": 1.35
    }
   },
   {
@@ -114,7 +114,7 @@
     "type": "tool",
     "tier": 6,
     "mode": "vacuum",
-    "rate_mult": 1.2
+    "rate_mult": 1.35
    }
   },
   {
@@ -130,7 +130,7 @@
     "type": "tool",
     "tier": 7,
     "mode": "vacuum",
-    "rate_mult": 1.2
+    "rate_mult": 1.35
    }
   },
   {
@@ -146,7 +146,7 @@
     "type": "tool",
     "tier": 8,
     "mode": "vacuum",
-    "rate_mult": 1.2
+    "rate_mult": 1.35
    }
   },
   {
@@ -162,14 +162,14 @@
     "type": "tool",
     "tier": 9,
     "mode": "vacuum",
-    "rate_mult": 1.2
+    "rate_mult": 1.35
    }
   },
   {
    "id": "W9",
    "path": "Werkzeug",
    "max_level": 1,
-   "base_cost": 140000000000,
+   "base_cost": 60000000000,
    "cost_factor": 1,
    "phase": "Endgame",
    "requires": "W8",
@@ -178,7 +178,7 @@
     "type": "tool",
     "tier": 10,
     "mode": "vacuum",
-    "rate_mult": 1.2
+    "rate_mult": 1.35
    }
   },
   {
@@ -194,7 +194,7 @@
     "type": "tool",
     "tier": 11,
     "mode": "vacuum",
-    "rate_mult": 1.8
+    "rate_mult": 2.0
    }
   },
   {
@@ -274,7 +274,7 @@
    "id": "B1",
    "path": "Beutel",
    "max_level": 1,
-   "base_cost": 48,
+   "base_cost": 120,
    "cost_factor": 1,
    "phase": "Start",
    "requires": "W2",
@@ -403,7 +403,7 @@
    "effect": {
     "type": "helper",
     "group": "people",
-    "rate": 0.5
+    "rate": 1
    }
   },
   {
@@ -418,7 +418,7 @@
    "effect": {
     "type": "helper",
     "group": "robots",
-    "rate": 0.5
+    "rate": 1
    }
   },
   {
@@ -462,7 +462,7 @@
    "effect": {
     "type": "helper",
     "group": "people",
-    "rate": 3
+    "rate": 6
    }
   },
   {
@@ -492,14 +492,14 @@
    "effect": {
     "type": "helper",
     "group": "drones",
-    "rate": 5
+    "rate": 10
    }
   },
   {
    "id": "H8",
    "path": "Helfer",
    "max_level": 1,
-   "base_cost": 730000000000,
+   "base_cost": 200000000000,
    "cost_factor": 1,
    "phase": "Endgame",
    "requires": "H7",
@@ -563,7 +563,7 @@
    "implemented": true,
    "effect": {
     "type": "value_mult",
-    "value": 2.4
+    "value": 3
    }
   },
   {
@@ -577,7 +577,7 @@
    "implemented": true,
    "effect": {
     "type": "value_mult",
-    "value": 2.4
+    "value": 5
    }
   },
   {
@@ -591,35 +591,35 @@
    "implemented": true,
    "effect": {
     "type": "value_mult",
-    "value": 3.2
+    "value": 10
    }
   },
   {
    "id": "K7",
    "path": "Krümelwert",
    "max_level": 1,
-   "base_cost": 83000000000,
+   "base_cost": 20000000000,
    "cost_factor": 1,
    "phase": "Endgame",
    "requires": "K6",
    "implemented": true,
    "effect": {
     "type": "value_mult",
-    "value": 4
+    "value": 20
    }
   },
   {
    "id": "K8",
    "path": "Krümelwert",
    "max_level": 1,
-   "base_cost": 350000000000,
+   "base_cost": 100000000000,
    "cost_factor": 1,
    "phase": "Endgame",
    "requires": "K7",
    "implemented": true,
    "effect": {
     "type": "value_mult",
-    "value": 4
+    "value": 25
    }
   },
   {
@@ -721,7 +721,7 @@
    "id": "F7",
    "path": "Suche",
    "max_level": 1,
-   "base_cost": 350000000000,
+   "base_cost": 150000000000,
    "cost_factor": 1,
    "phase": "Endgame",
    "requires": "F6",
@@ -743,7 +743,7 @@
    "effect": {
     "type": "zone",
     "zone": 1,
-    "gate": 400000
+    "gate": 250000
    }
   },
   {
@@ -758,7 +758,7 @@
    "effect": {
     "type": "zone",
     "zone": 2,
-    "gate": 1000000
+    "gate": 600000
    }
   },
   {
@@ -773,7 +773,7 @@
    "effect": {
     "type": "zone",
     "zone": 3,
-    "gate": 1800000
+    "gate": 1100000
    }
   },
   {
@@ -788,7 +788,7 @@
    "effect": {
     "type": "zone",
     "zone": 4,
-    "gate": 2500000
+    "gate": 1600000
    }
   },
   {
@@ -803,7 +803,7 @@
    "effect": {
     "type": "zone",
     "zone": 5,
-    "gate": 3100000
+    "gate": 2000000
    }
   },
   {
