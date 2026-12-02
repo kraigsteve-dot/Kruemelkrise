@@ -150,6 +150,15 @@ func _make_row(id: String) -> Control:
 	cost.add_theme_font_size_override("font_size", 18)
 	buy_box.add_child(cost)
 
+	if Game.is_implemented(id) and not Game.gate_reached(id):
+		var gate: Label = Label.new()
+		gate.text = tr("SHOP_GATE") % NumberFormat.format(Game.gate_of(id))
+		gate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		gate.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		gate.add_theme_font_size_override("font_size", 12)
+		gate.add_theme_color_override("font_color", Color(1.0, 0.7, 0.4))
+		buy_box.add_child(gate)
+
 	var button: Button = Button.new()
 	if Game.is_implemented(id):
 		button.text = tr("SHOP_BUY")

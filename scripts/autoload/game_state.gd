@@ -18,11 +18,18 @@ signal item_found(id: String, value: float)
 signal gold_found(count: int, value: float)
 signal locale_changed
 signal game_saved
+signal ring_revealed(world_pos: Vector3)
+signal ring_found
 
 const UPGRADES_PATH: String = "res://data/upgrades.json"
 const FINDS_PATH: String = "res://data/finds.json"
 const SAVE_PATH: String = "user://kruemelkrise_save.json"
-const SAVE_VERSION: int = 1
+const SAVE_VERSION: int = 2
+const MAIN_SCENE: String = "res://scenes/main.tscn"
+const MENU_SCENE: String = "res://ui/main_menu.tscn"
+const PROPOSAL_SCENE: String = "res://scenes/proposal.tscn"
+## Ring gilt als freigelegt, wenn sein Feld auf diesen Anteil leer gesaugt ist.
+const RING_REVEAL_FILL: float = 0.35
 const AUTOSAVE_INTERVAL: float = 30.0
 const SUPPORTED_LOCALES: Array[String] = ["de", "en"]
 
@@ -37,6 +44,7 @@ var _find_weight_total: float = 0.0
 var levels: Dictionary = {}       # id -> Stufe (int)
 var money: float = 0.0
 var bag: int = 0
+var bag_units: float = 0.0         # Wert-Einheiten im Beutel (Zonen-Krümel zählen 2ⁿ-fach)
 var crumbs_collected: float = 0.0
 var play_time: float = 0.0
 var locale: String = "de"
@@ -44,6 +52,10 @@ var locale: String = "de"
 var stats: Dictionary = {}
 var found_items: Dictionary = {}   # Fund-ID -> Anzahl
 var unlocked_achievements: Dictionary = {}   # Erfolg-ID -> true
+var ring_zone: int = 3             # Zone, in der der Ring liegt (3–5)
+var ring_cell: int = -1            # Feld-Index im Zonenfeld, -1 = noch nicht ausgelost
+var ring_state: String = "hidden"  # hidden / visible / found
+var ring_position: Vector3 = Vector3.ZERO
 
 # --- Abgeleitete Werte (werden in _recompute() gesetzt) ---
 var tool_id: String = "W0"
@@ -78,10 +90,14 @@ var mother_timer: float = 0.0
 var mother_time_left: float = 0.0
 
 # --- Welt ---
-var crumb_field: CrumbField = null  # meldet sich selbst an
+var crumb_field: CrumbField = null  # großer Teppich, meldet sich selbst an
+var fields: Dictionary = {}        # field_id -> CrumbField (Teppich + Zonen)
+var playing: bool = false          # true, solange das Wohnzimmer läuft (nicht im Menü)
+var aim_hint: String = ""          # Hinweis für das HUD, z. B. gesperrte Zone
+var ring_nearby: bool = false      # Spieler steht am freigelegten Ring
 var near_bins: int = 0            # Anzahl Mülleimer in Reichweite
 var ui_open: bool = false         # Shop offen -> Spieler steuert nicht
-var pending_field_state: Array = []
+var pending_field_state: Dictionary = {}   # field_id -> Array
 
 var _helper_accum: float = 0.0
 var _autosave_timer: float = 0.0
@@ -167,8 +183,19 @@ func is_available(id: String) -> bool:
 	return true
 
 
+## Zonen brauchen zusätzlich genug gesaugte Krümel (Sauberkeit).
+func gate_reached(id: String) -> bool:
+	var effect: Dictionary = upgrade_by_id[id].get("effect", {})
+	return crumbs_collected >= float(effect.get("gate", 0))
+
+
+func gate_of(id: String) -> float:
+	var effect: Dictionary = upgrade_by_id[id].get("effect", {})
+	return float(effect.get("gate", 0))
+
+
 func can_buy(id: String) -> bool:
-	return is_available(id) and is_implemented(id) and money >= get_cost(id)
+	return is_available(id) and is_implemented(id) and gate_reached(id) and money >= get_cost(id)
 
 
 func buy(id: String) -> bool:
@@ -384,18 +411,29 @@ func is_bag_full() -> bool:
 	return not portal_bag and bag >= bag_capacity
 
 
+## Wertfaktor eines Krümels aus Zone n.
+static func zone_factor(zone: int) -> float:
+	return pow(2.0, float(maxi(zone, 0)))
+
+
+func is_zone_unlocked(zone: int) -> bool:
+	return zone <= 0 or get_level("Z%d" % zone) > 0
+
+
 ## Fügt gesammelte Krümel hinzu. Mit Portal-Beutel wird sofort ausgezahlt.
-func add_crumbs(amount: int) -> void:
+func add_crumbs(amount: int, zone: int = 0) -> void:
 	if amount <= 0:
 		return
 	crumbs_collected += amount
 	crumbs_collected_changed.emit(crumbs_collected)
 	_roll_gold(amount)
 	_roll_finds(amount)
+	var units: float = amount * zone_factor(zone)
 	if portal_bag:
-		_pay(amount)
+		_pay(units)
 		return
 	bag += amount
+	bag_units += units
 	bag_changed.emit(bag, bag_capacity)
 	if is_bag_full():
 		if auto_empty:
@@ -412,16 +450,17 @@ func can_empty_here() -> bool:
 func empty_bag() -> void:
 	if bag <= 0:
 		return
-	var amount: int = bag
+	var units: float = bag_units if bag_units > 0.0 else float(bag)
 	bag = 0
-	var earned: float = _pay(amount)
+	bag_units = 0.0
+	var earned: float = _pay(units)
 	bag_changed.emit(bag, bag_capacity)
 	_add_stat("bag_emptied", 1)
 	bag_emptied.emit(earned)
 
 
-func _pay(crumbs: int) -> float:
-	var earned: float = crumbs * current_crumb_value() * payout_bonus
+func _pay(units: float) -> float:
+	var earned: float = units * current_crumb_value() * payout_bonus
 	money += earned
 	_add_stat("total_earned", earned)
 	money_changed.emit(money)
@@ -538,7 +577,7 @@ func activate_espresso() -> bool:
 # ---------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
-	if get_tree().paused:
+	if get_tree().paused or not playing:
 		return
 	play_time += delta
 
@@ -564,11 +603,13 @@ func _process(delta: float) -> void:
 		var whole: int = int(_helper_accum)
 		if whole > 0:
 			_helper_accum -= whole
-			var taken: int = crumb_field.take_random(whole)
-			if taken > 0:
-				crumbs_collected += taken
-				crumbs_collected_changed.emit(crumbs_collected)
-				_pay(taken)
+			var field: CrumbField = _pick_helper_field()
+			if field != null:
+				var taken: int = field.take_random(whole)
+				if taken > 0:
+					crumbs_collected += taken
+					crumbs_collected_changed.emit(crumbs_collected)
+					_pay(taken * zone_factor(field.zone))
 
 	_autosave_timer += delta
 	if _autosave_timer >= AUTOSAVE_INTERVAL:
@@ -619,15 +660,20 @@ func _reset_state() -> void:
 	levels["B0"] = 1
 	money = 0.0
 	bag = 0
+	bag_units = 0.0
 	crumbs_collected = 0.0
 	play_time = 0.0
+	ring_zone = randi_range(3, 5)
+	ring_cell = -1
+	ring_state = "hidden"
+	ring_position = Vector3.ZERO
 	turbo_time_left = 0.0
 	turbo_cooldown_left = 0.0
 	espresso_time_left = 0.0
 	espresso_cooldown_left = 0.0
 	mother_timer = 0.0
 	mother_time_left = 0.0
-	pending_field_state = []
+	pending_field_state = {}
 	stats = {}
 	found_items = {}
 	unlocked_achievements = {}
@@ -645,9 +691,20 @@ func save_game() -> void:
 		"stats": stats,
 		"found_items": found_items,
 		"achievements": unlocked_achievements,
+		"bag_units": bag_units,
+		"ring": {
+			"zone": ring_zone,
+			"cell": ring_cell,
+			"state": ring_state,
+			"pos": [ring_position.x, ring_position.y, ring_position.z],
+		},
 	}
-	if crumb_field != null:
-		data["field"] = Array(crumb_field.get_state())
+	# Felder, die gerade nicht in der Szene sind, behalten ihren letzten Stand.
+	var field_data: Dictionary = pending_field_state.duplicate()
+	for id in fields:
+		var f: CrumbField = fields[id]
+		field_data[id] = Array(f.get_state())
+	data["fields"] = field_data
 	var file: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
 		push_warning("Spielstand konnte nicht gespeichert werden.")
@@ -677,7 +734,18 @@ func load_game() -> bool:
 		var id: String = String(key)
 		if upgrade_by_id.has(id):
 			levels[id] = int(saved_levels[key])
-	pending_field_state = data.get("field", [])
+	bag_units = float(data.get("bag_units", float(bag)))
+	pending_field_state = data.get("fields", {})
+	if data.has("field"):   # Spielstand-Version 1: nur der große Teppich
+		pending_field_state["main"] = data["field"]
+	var ring: Dictionary = data.get("ring", {})
+	if not ring.is_empty():
+		ring_zone = clampi(int(ring.get("zone", 3)), 3, 5)
+		ring_cell = int(ring.get("cell", -1))
+		ring_state = String(ring.get("state", "hidden"))
+		var p: Array = ring.get("pos", [0, 0, 0])
+		if p.size() == 3:
+			ring_position = Vector3(float(p[0]), float(p[1]), float(p[2]))
 	stats = data.get("stats", {})
 	found_items = data.get("found_items", {})
 	unlocked_achievements = data.get("achievements", {})
@@ -693,13 +761,144 @@ func reset_game() -> void:
 	_recompute()
 	money_changed.emit(money)
 	crumb_field = null
+	fields.clear()
 	near_bins = 0
 	ui_open = false
 	get_tree().reload_current_scene()
 
 
+## Neues Spiel aus dem Menü: Spielstand löschen, ohne eine Szene neu zu laden.
+func new_game() -> void:
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+	var keep_locale: String = locale
+	_reset_state()
+	set_locale(keep_locale)
+	_recompute()
+	money_changed.emit(money)
+
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+
 ## Wird vom Krümelfeld beim Start abgeholt.
-func consume_field_state() -> Array:
-	var state: Array = pending_field_state
-	pending_field_state = []
+func consume_field_state(field_id: String = "main") -> Array:
+	var state: Array = pending_field_state.get(field_id, [])
+	pending_field_state.erase(field_id)
 	return state
+
+
+# ---------------------------------------------------------------------------
+# Felder und Zonen
+# ---------------------------------------------------------------------------
+
+func register_field(field: CrumbField) -> void:
+	fields[field.field_id] = field
+	if field.field_id == "main":
+		crumb_field = field
+	if field.zone == ring_zone and ring_cell < 0:
+		ring_cell = randi() % field.counts.size()
+
+
+func unregister_field(field: CrumbField) -> void:
+	if fields.get(field.field_id) == field:
+		# Stand merken, falls die Szene ohne Speichern gewechselt wird.
+		pending_field_state[field.field_id] = Array(field.get_state())
+		fields.erase(field.field_id)
+	if crumb_field == field:
+		crumb_field = null
+
+
+func total_remaining() -> int:
+	var total: int = 0
+	for id in fields:
+		var f: CrumbField = fields[id]
+		total += f.remaining
+	return total
+
+
+## Helfer arbeiten auf allen offenen Feldern, gewichtet nach Restmenge.
+func _pick_helper_field() -> CrumbField:
+	var total: float = 0.0
+	for id in fields:
+		var f: CrumbField = fields[id]
+		if f.is_unlocked():
+			total += f.remaining
+	if total <= 0.0:
+		return null
+	var pick: float = randf() * total
+	for id in fields:
+		var f: CrumbField = fields[id]
+		if not f.is_unlocked():
+			continue
+		pick -= f.remaining
+		if pick <= 0.0:
+			return f
+	return crumb_field
+
+
+## Sammelt an einem Weltpunkt aus allen Feldern, die dort greifen.
+## Gibt die Menge zurück und legt sie direkt in den Beutel.
+func collect_at(world_pos: Vector3, radius: float, amount: int) -> int:
+	var total: int = 0
+	for id in fields:
+		if total >= amount:
+			break
+		var f: CrumbField = fields[id]
+		var taken: int = f.take_at(world_pos, radius, amount - total)
+		if taken > 0:
+			add_crumbs(taken, f.zone)
+			total += taken
+	return total
+
+
+## Name des Upgrades, das eine gesperrte Zone an diesem Punkt öffnen würde ("" = nichts gesperrt).
+func locked_zone_at(world_pos: Vector3) -> String:
+	for id in fields:
+		var f: CrumbField = fields[id]
+		if f.zone > 0 and not f.is_unlocked() and f.covers_point(world_pos):
+			return "Z%d" % f.zone
+	return ""
+
+
+# ---------------------------------------------------------------------------
+# Der Ring
+# ---------------------------------------------------------------------------
+
+func check_ring(field: CrumbField, cell: int) -> void:
+	if ring_state != "hidden" or field.zone != ring_zone or cell != ring_cell:
+		return
+	if field.cell_fill(cell) > RING_REVEAL_FILL:
+		return
+	ring_state = "visible"
+	ring_position = field.cell_world_position(cell)
+	ring_revealed.emit(ring_position)
+	save_game()
+
+
+func collect_ring(change_scene: bool = true) -> void:
+	if ring_state != "visible":
+		return
+	ring_state = "found"
+	ring_nearby = false
+	_add_stat("ring_found", 1)
+	ring_found.emit()
+	save_game()
+	if change_scene:
+		playing = false
+		get_tree().change_scene_to_file(PROPOSAL_SCENE)
+
+
+## Nach der Antrags-Szene zurück ins Wohnzimmer (Spielstand liegt schon auf der Platte).
+func continue_after_proposal() -> void:
+	get_tree().change_scene_to_file(MAIN_SCENE)
+
+
+func go_to_menu() -> void:
+	if playing:
+		save_game()
+	playing = false
+	ui_open = false
+	get_tree().paused = false
+	get_tree().change_scene_to_file(MENU_SCENE)

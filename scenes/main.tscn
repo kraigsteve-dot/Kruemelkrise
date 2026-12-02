@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3]
+[gd_scene load_steps=34 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/world/trash_bin.tscn" id="2_bin"]
@@ -12,6 +12,9 @@
 [ext_resource type="Material" path="res://assets/materials/radiator.tres" id="10_radiator"]
 [ext_resource type="Material" path="res://assets/materials/shelf_wood.tres" id="11_shelf"]
 [ext_resource type="Script" path="res://scripts/world/robbie_swarm.gd" id="12_robbies"]
+[ext_resource type="Script" path="res://scripts/world/zone_props.gd" id="13_zones"]
+[ext_resource type="Script" path="res://scripts/world/main_scene.gd" id="14_main"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="15_pause"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0"]
 size = Vector3(14, 0.2, 12)
@@ -73,6 +76,7 @@ ambient_light_energy = 0.55
 tonemap_mode = 2
 
 [node name="Main" type="Node3D"]
+script = ExtResource("14_main")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_room")
@@ -229,3 +233,76 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 3.5)
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
 
 [node name="Shop" parent="." instance=ExtResource("4_shop")]
+
+[node name="Zones" type="Node3D" parent="."]
+script = ExtResource("13_zones")
+sofa_nodes = Array[NodePath]([NodePath("../Room/SofaSeat"), NodePath("../Room/SofaBack"), NodePath("../Room/SofaArmLeft"), NodePath("../Room/SofaArmRight")])
+cushion_field = NodePath("ZoneCushions")
+carpet_material = ExtResource("6_carpet")
+
+[node name="ZoneSofaUnder" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -5.4)
+script = ExtResource("5_field")
+field_id = "z1_sofa"
+zone = 1
+vertical_tolerance = 0.6
+extra_reach = 0.6
+size = Vector2(2.4, 0.8)
+cell_size = 0.2
+total_crumbs = 600000
+visual_per_cell = 12
+random_seed = 4712
+
+[node name="ZoneCushions" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, -5.35)
+script = ExtResource("5_field")
+field_id = "z2_cushions"
+zone = 2
+vertical_tolerance = 0.25
+extra_reach = 0.2
+size = Vector2(2.2, 0.7)
+cell_size = 0.2
+total_crumbs = 300000
+visual_per_cell = 12
+random_seed = 4713
+
+[node name="ZoneRadiator" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0.01, 1.5)
+script = ExtResource("5_field")
+field_id = "z3_radiator"
+zone = 3
+vertical_tolerance = 0.5
+extra_reach = 0.5
+size = Vector2(0.45, 1.6)
+cell_size = 0.2
+total_crumbs = 400000
+visual_per_cell = 12
+random_seed = 4714
+
+[node name="ZoneShelf" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 2.11, -2.5)
+script = ExtResource("5_field")
+field_id = "z4_shelf"
+zone = 4
+vertical_tolerance = 0.7
+extra_reach = 0.4
+size = Vector2(1.1, 0.35)
+cell_size = 0.15
+total_crumbs = 300000
+visual_per_cell = 12
+random_seed = 4715
+
+[node name="ZoneCarpetEdge" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 4.36)
+script = ExtResource("5_field")
+field_id = "z5_edge"
+zone = 5
+vertical_tolerance = 0.3
+extra_reach = 0.3
+size = Vector2(10, 0.7)
+cell_size = 0.2
+total_crumbs = 400000
+visual_per_cell = 12
+random_seed = 4716
+
+[node name="PauseMenu" parent="." instance=ExtResource("15_pause")]

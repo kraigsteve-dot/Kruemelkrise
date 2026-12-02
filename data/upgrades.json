@@ -739,7 +739,7 @@
    "cost_factor": 1,
    "phase": "Früh",
    "requires": null,
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "zone",
     "zone": 1,
@@ -754,7 +754,7 @@
    "cost_factor": 1,
    "phase": "Mitte",
    "requires": "Z1",
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "zone",
     "zone": 2,
@@ -769,7 +769,7 @@
    "cost_factor": 1,
    "phase": "Mitte",
    "requires": "Z2",
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "zone",
     "zone": 3,
@@ -784,7 +784,7 @@
    "cost_factor": 1,
    "phase": "Spät",
    "requires": "Z3",
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "zone",
     "zone": 4,
@@ -799,7 +799,7 @@
    "cost_factor": 1,
    "phase": "Endgame",
    "requires": "Z4",
-   "implemented": false,
+   "implemented": true,
    "effect": {
     "type": "zone",
     "zone": 5,

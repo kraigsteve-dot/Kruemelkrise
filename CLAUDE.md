@@ -8,7 +8,7 @@ Diese Datei legt fest, wie Claude in diesem Repository arbeitet. Sie gilt für j
 - **Sprache:** ausschließlich GDScript – kein C#, keine GDExtensions
 - **Renderer:** `gl_compatibility` (Compatibility). Keine Features, die nur in Forward+ oder Mobile funktionieren (z. B. SDFGI, VoxelGI, volumetrischer Nebel, SSR, SSAO).
 - **Zielplattform:** Windows-PC
-- **Hauptszene:** `res://scenes/main.tscn`
+- **Startszene:** `res://ui/main_menu.tscn` (Hauptmenü), Wohnzimmer: `res://scenes/main.tscn`, Antrag: `res://scenes/proposal.tscn`
 
 ## 2. Ordnerstruktur
 
@@ -23,7 +23,7 @@ Diese Datei legt fest, wie Claude in diesem Repository arbeitet. Sie gilt für j
 | `ui/` | UI-Szenen (HUD, Menüs) |
 | `data/` | Spieldaten (z. B. `upgrades.json`) |
 | `localization/` | Übersetzungstabelle `texts.csv` (Spalten `keys`, `de`, `en`) |
-| `scripts/autoload/` | Globale Singletons: `Game` (Spielzustand), `Sfx` (Sounds), `Achievements` (Erfolge) |
+| `scripts/autoload/` | Globale Singletons: `Settings` (Optionen), `Game` (Spielzustand), `Sfx` (Sounds + Musik), `Achievements` (Erfolge) |
 
 Neue Dateien kommen immer in den passenden Ordner. Keine Dateien im Projekt-Root außer Projekt- und Doku-Dateien.
 
@@ -62,6 +62,9 @@ Neue Dateien kommen immer in den passenden Ordner. Keine Dateien im Projekt-Root
 - **Krümel** existieren nur als Zahlen im `CrumbField` (Felder-System). Sichtbar ist eine repräsentative Menge per MultiMesh.
 - **Spielstand:** `user://kruemelkrise_save.json`, Autosave alle 30 s und beim Beenden.
 - **Kollisionsebenen:** 1 = Welt, 2 = Spieler.
+- **Zonen:** eigene `CrumbField`-Knoten unter `Zones` in `main.tscn` (`zone`, `vertical_tolerance`, `extra_reach`). Sammeln läuft immer über `Game.collect_at()`, das alle Felder abfragt.
+- **Audio-Busse:** `Music` und `SFX` (`default_bus_layout.tres`), Lautstärken aus `Settings`.
+- **Vorschaubilder:** `xvfb-run godot --rendering-driver opengl3 res://tests/screenshots.tscn` rendert Menü, Zonen und Antrags-Szene nach `user://shots/`.
 - **Export (später):** `*.json` und `*.csv` müssen im Export enthalten sein (Export-Filter prüfen).
 
 ## 4c. Game Design

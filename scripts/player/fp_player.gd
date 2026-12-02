@@ -1,7 +1,7 @@
 extends CharacterBody3D
 ## Spielfigur in Ich-Perspektive.
 ## WASD/Pfeiltasten laufen, Maus umsehen, Linksklick sammeln,
-## E ausleeren, T Turbo, Q Espresso, Esc gibt die Maus frei.
+## E ausleeren/Ring aufheben, T Turbo, Q Espresso. Esc öffnet das Pausenmenü.
 
 @export var base_speed: float = 3.0
 @export var acceleration: float = 14.0
@@ -23,6 +23,8 @@ var _last_collect_point: Vector3 = Vector3.ZERO
 
 func _ready() -> void:
 	add_to_group("player")
+	mouse_sensitivity *= Settings.mouse_sensitivity
+	Settings.changed.connect(func() -> void: mouse_sensitivity = 0.0025 * Settings.mouse_sensitivity)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Game.item_found.connect(_on_item_found)
 
@@ -35,14 +37,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_y(-motion.relative.x * mouse_sensitivity)
 		_head.rotate_x(-motion.relative.y * mouse_sensitivity)
 		_head.rotation.x = clampf(_head.rotation.x, deg_to_rad(-85.0), deg_to_rad(85.0))
-	elif event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.is_pressed() and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		# Erster Klick nach Esc holt nur die Maus zurück, sammelt aber nicht.
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact"):
-		if Game.can_empty_here():
+		if Game.ring_nearby:
+			Game.collect_ring()
+		elif Game.can_empty_here():
 			Game.empty_bag()
 	elif event.is_action_pressed("turbo"):
 		Game.activate_turbo()
@@ -64,6 +66,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	_click_timer = maxf(0.0, _click_timer - delta)
+	_update_aim_hint()
 	if Game.ui_open or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		_vacuum_accum = 0.0
 		return
@@ -90,17 +93,26 @@ func _handle_collecting(delta: float) -> void:
 
 func _collect(amount: int) -> void:
 	var space: int = Game.bag_space()
-	if space <= 0 or Game.crumb_field == null:
+	if space <= 0 or Game.fields.is_empty():
 		return
 	_ray.force_raycast_update()
 	if not _ray.is_colliding():
 		return
 	var point: Vector3 = _ray.get_collision_point()
 	_last_collect_point = point
-	var taken: int = Game.crumb_field.take_at(point, Game.tool_radius, mini(amount, space))
+	var taken: int = Game.collect_at(point, Game.tool_radius, mini(amount, space))
 	if taken > 0:
-		Game.add_crumbs(taken)
 		Game.player_collected.emit(taken)
+
+
+## Zeigt im HUD, welches Upgrade eine gesperrte Zone öffnet.
+func _update_aim_hint() -> void:
+	Game.aim_hint = ""
+	if Game.ui_open or not _ray.is_colliding():
+		return
+	var upgrade: String = Game.locked_zone_at(_ray.get_collision_point())
+	if upgrade != "":
+		Game.aim_hint = tr("HUD_ZONE_LOCKED") % Game.upgrade_name(upgrade)
 
 
 # ---------------------------------------------------------------------------

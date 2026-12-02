@@ -16,6 +16,10 @@ const TURBO: AudioStream = preload("res://assets/audio/turbo.ogg")
 const ESPRESSO: AudioStream = preload("res://assets/audio/espresso.ogg")
 const DOORBELL: AudioStream = preload("res://assets/audio/doorbell.ogg")
 const UI_CLICK: AudioStream = preload("res://assets/audio/ui_click.ogg")
+const SPARKLE: AudioStream = preload("res://assets/audio/sparkle.ogg")
+
+const MUSIC_FADE: float = 1.2
+const MUSIC_DB: float = -6.0
 
 const POOL_SIZE: int = 8
 const VACUUM_VOLUME_DB: float = -8.0
@@ -28,12 +32,21 @@ var _next: int = 0
 var _vacuum: AudioStreamPlayer
 var _vacuum_level: float = 0.0   # 0 = aus, 1 = voll an (für weiches Ein-/Ausblenden)
 var _pickup_cooldown: float = 0.0
+var _music: AudioStreamPlayer
+var _music_name: String = ""
+var _music_tween: Tween
+var _tracks: Dictionary = {
+	"menu": preload("res://assets/audio/music_menu.ogg"),
+	"game": preload("res://assets/audio/music_game.ogg"),
+	"proposal": preload("res://assets/audio/music_proposal.ogg"),
+}
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in POOL_SIZE:
 		var player: AudioStreamPlayer = AudioStreamPlayer.new()
+		player.bus = &"SFX"
 		add_child(player)
 		_pool.append(player)
 
@@ -41,7 +54,17 @@ func _ready() -> void:
 	_vacuum_big.loop = true
 	_vacuum = AudioStreamPlayer.new()
 	_vacuum.volume_db = SILENT_DB
+	_vacuum.bus = &"SFX"
 	add_child(_vacuum)
+
+	for key in _tracks:
+		var track: AudioStreamOggVorbis = _tracks[key]
+		track.loop = true
+	_music = AudioStreamPlayer.new()
+	_music.bus = &"Music"
+	_music.volume_db = SILENT_DB
+	add_child(_music)
+	Game.ring_revealed.connect(func(_pos: Vector3) -> void: play(SPARKLE, -2.0))
 
 	Game.player_collected.connect(_on_player_collected)
 	Game.bag_emptied.connect(func(_earned: float) -> void: play(COINS))
@@ -63,6 +86,30 @@ func play(stream: AudioStream, volume_db: float = 0.0, pitch: float = 1.0) -> vo
 	player.volume_db = volume_db
 	player.pitch_scale = pitch
 	player.play()
+
+
+## Wechselt die Hintergrundmusik weich ("menu", "game", "proposal", "" = Stille).
+func play_music(track: String) -> void:
+	if track == _music_name:
+		return
+	_music_name = track
+	if _music_tween != null and _music_tween.is_valid():
+		_music_tween.kill()
+	_music_tween = create_tween()
+	if _music.playing:
+		_music_tween.tween_property(_music, "volume_db", SILENT_DB, MUSIC_FADE * 0.5)
+	if track == "" or not _tracks.has(track):
+		_music_tween.tween_callback(_music.stop)
+		return
+	_music_tween.tween_callback(func() -> void:
+		_music.stream = _tracks[track]
+		_music.volume_db = SILENT_DB
+		_music.play())
+	_music_tween.tween_property(_music, "volume_db", MUSIC_DB, MUSIC_FADE)
+
+
+func current_music() -> String:
+	return _music_name
 
 
 ## Kurzer Klick für Menüs.
@@ -116,6 +163,8 @@ func _process(delta: float) -> void:
 
 	var sucking: bool = (
 		Game.tool_mode == "vacuum"
+		and Game.playing
+		and not get_tree().paused
 		and not Game.ui_open
 		and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 		and Input.is_action_pressed("collect")

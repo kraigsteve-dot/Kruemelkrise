@@ -23,6 +23,9 @@ func _frames(count: int) -> void:
 
 
 func _run() -> void:
+	# Frischer Spielstand für den Test
+	Game.new_game()
+
 	# Hauptszene starten
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
@@ -50,6 +53,17 @@ func _run() -> void:
 	Game.near_bins = 0
 	_check(Game.money > before, "Ausleeren bringt kein Geld")
 
+	# Zonen: anfangs gesperrt
+	_check(Game.fields.size() == 6, "Erwartet 6 Krümelfelder, gefunden: %d" % Game.fields.size())
+	var sofa_field: CrumbField = Game.fields.get("z1_sofa")
+	_check(sofa_field != null, "Zonenfeld unter dem Sofa fehlt")
+	if sofa_field != null:
+		var probe: Vector3 = sofa_field.global_position + Vector3(0, 0.1, 0.3)
+		_check(sofa_field.take_at(probe, 0.5, 100) == 0, "Gesperrte Zone lässt sich aussaugen")
+		_check(Game.locked_zone_at(probe) == "Z1", "Sperr-Hinweis fehlt: " + Game.locked_zone_at(probe))
+	_check(not Game.can_buy("Z1") or Game.crumbs_collected >= 400000, "Zone ignoriert die Sauberkeits-Schwelle")
+	Game.crumbs_collected = 4.0e6   # alle Zonen-Schwellen erreicht
+
 	# Alle umgesetzten Upgrades kaufen (mehrere Runden wegen Voraussetzungen und Stufen)
 	Game.money = 1.0e18
 	var bought: int = 0
@@ -63,6 +77,45 @@ func _run() -> void:
 	_check(bought > 40, "Zu wenige Upgrades gekauft: %d" % bought)
 	_check(Game.tool_id == "W10", "Schwarzes Loch nicht erreicht, Werkzeug: " + Game.tool_id)
 	await _frames(10)
+
+	# Zonen offen: Krümel dort zählen mehr
+	for z in range(1, 6):
+		_check(Game.is_zone_unlocked(z), "Zone %d nicht offen" % z)
+	_check(is_equal_approx(Game.zone_factor(3), 8.0), "Zonenfaktor falsch")
+	if sofa_field != null:
+		var got: int = Game.collect_at(sofa_field.global_position + Vector3(0, 0.1, 0.3), 0.5, 50)
+		_check(got > 0, "Offene Zone lässt sich nicht aussaugen")
+	var shelf: CrumbField = Game.fields.get("z4_shelf")
+	if shelf != null:
+		_check(shelf.take_at(shelf.global_position + Vector3(0, -2.0, 0), 0.5, 50) == 0, "Regal-Zone greift vom Boden aus")
+
+	# Ring freisaugen und aufheben
+	var ring_field: CrumbField = null
+	for id in Game.fields:
+		var f: CrumbField = Game.fields[id]
+		if f.zone == Game.ring_zone:
+			ring_field = f
+	_check(ring_field != null and Game.ring_cell >= 0, "Ring wurde nicht ausgelost")
+	if ring_field != null:
+		var pos: Vector3 = ring_field.cell_world_position(Game.ring_cell)
+		for i in 20:
+			ring_field.take_at(pos, 0.05, 100000)
+		_check(Game.ring_state == "visible", "Ring nicht freigelegt: " + Game.ring_state)
+		await _frames(5)
+		_check(get_tree().get_first_node_in_group("ring") != null, "Ring liegt nicht im Zimmer")
+		Game.collect_ring(false)
+		_check(Game.ring_state == "found", "Ring nicht aufgehoben")
+		_check(Game.get_stat("ring_found") >= 1.0, "Ring-Zähler fehlt")
+
+	# Pausenmenü
+	var pause: Node = main.get_node("PauseMenu")
+	pause.open()
+	await _frames(3)
+	_check(get_tree().paused, "Pause hält das Spiel nicht an")
+	pause.call("_show_options")
+	await _frames(3)
+	pause.close()
+	_check(not get_tree().paused, "Pause lässt sich nicht beenden")
 
 	# Funde und Boosts auslösen
 	for f in Game.finds:
@@ -98,6 +151,54 @@ func _run() -> void:
 	Game.save_game()
 	_check(Game.load_game(), "Spielstand lässt sich nicht laden")
 	_check(is_equal_approx(Game.money, money_before), "Geld nach dem Laden anders")
+
+	# Einstellungen und Musik
+	_check(AudioServer.get_bus_index("Music") >= 0 and AudioServer.get_bus_index("SFX") >= 0, "Audio-Busse fehlen")
+	Settings.set_value("music_volume", 0.5)
+	_check(is_equal_approx(Settings.music_volume, 0.5), "Einstellung wird nicht übernommen")
+	Sfx.play_music("game")
+	_check(Sfx.current_music() == "game", "Musik startet nicht")
+
+	# Partner-Figuren: Vielfalt
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 42
+	var genders: Dictionary = {}
+	var skins: Dictionary = {}
+	var hairs: Dictionary = {}
+	for i in 60:
+		var t: Dictionary = Partner.random_traits(rng)
+		genders[t["female"]] = true
+		skins[t["skin"]] = true
+		hairs[t["hair"]] = true
+		var p: Partner = Partner.new(t)
+		add_child(p)
+		p.walk(0.1)
+		p.cheer()
+		p.queue_free()
+	_check(genders.size() == 2, "Partner: nicht beide Geschlechter")
+	_check(skins.size() >= 5, "Partner: zu wenig Hauttöne")
+	_check(hairs.size() >= 5, "Partner: zu wenig Haarfarben")
+
+	# Hauptszene schließen, Antrags-Szene komplett durchklicken
+	main.queue_free()
+	await _frames(5)
+	var proposal: Node = load("res://scenes/proposal.tscn").instantiate()
+	add_child(proposal)
+	await _frames(5)
+	for i in 15:
+		proposal.call("_next_step")
+		await _frames(8)
+	_check(proposal.get("_finished") == true, "Antrags-Szene endet nicht in der Statistik")
+	proposal.queue_free()
+	await _frames(5)
+
+	# Hauptmenü
+	var menu: Node = load("res://ui/main_menu.tscn").instantiate()
+	add_child(menu)
+	await _frames(10)
+	menu.call("_show_options")
+	await _frames(5)
+	menu.queue_free()
 
 	await _frames(30)
 	if _failures == 0:

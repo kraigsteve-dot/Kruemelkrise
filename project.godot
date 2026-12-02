@@ -12,13 +12,14 @@ config_version=5
 
 config/name="Krümelkrise"
 config/description="Ein kleines 3D-Spiel über Krümel auf einem großen Teppich."
-config/version="0.2.0"
-run/main_scene="res://scenes/main.tscn"
+config/version="0.3.0"
+run/main_scene="res://ui/main_menu.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
+Settings="*res://scripts/autoload/settings.gd"
 Game="*res://scripts/autoload/game_state.gd"
 Sfx="*res://scripts/autoload/sfx.gd"
 Achievements="*res://scripts/autoload/achievements.gd"

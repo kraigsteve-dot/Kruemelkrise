@@ -27,6 +27,8 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
 - **Beutel:** Geld gibt es erst beim Ausleeren am Mülleimer.
 - **Teuerster Sauger** ist von Anfang an ausgegraut mit Preis sichtbar.
 - **Zonen öffnen sich durch Sauberkeit UND Geld:** ab 0,4 / 1 / 1,8 / 2,5 / 3,1 Mio. gesaugten Krümeln.
+  Zonen: unter dem Sofa (600 Tsd.), zwischen den Kissen (300 Tsd.), hinter der Heizung (400 Tsd.),
+  oben auf dem Regal (300 Tsd.), unter dem Teppichrand (400 Tsd.). Zusammen mit dem Teppich 5 Mio. Krümel.
   Krümel in Zone n sind 2ⁿ-mal so viel wert.
 - **Grafikstil:** schlichter Low-Poly-Look aus Grundformen, kräftige Farben, keine Texturen auf Objekten.
 - **Tastenbelegung:** E = Ausleeren/Interagieren, T = Turbo, Q = Espresso, Tab = Shop.
@@ -54,12 +56,14 @@ Ablauf, wenn der Ring gefunden wird (Texte `PROPOSAL_*` in `texts.csv`):
 2. Großer Schriftzug **„DER RING!“**, Musik-Stinger.
 3. Kurze Textfolge auf schwarzem Hintergrund, je 2–3 Sekunden, per Klick weiter:
    - *Du pustest die letzten Krümel weg. Er ist unversehrt.*
-   - *Draußen klingelt es. Sie ist zu früh.* (Türklingel-Sound)
+   - *Es klingelt. Dein Schatz ist zu früh.* (Türklingel-Sound, Figur kommt herein)
    - *Du gehst auf ein Knie. Mitten auf dem saubersten Teppich der Stadt.*
    - *„Willst du …“*
    - *„… ist das da ein Schwarzes Loch in einer Thermoskanne?“* (nur wenn gekauft, sonst überspringen)
-   - *Sie sagt Ja.*
+   - *Die Antwort: Ja!*
    - **Krise bewältigt.**
+   - **Die Figur, die den Antrag bekommt,** ist jedes Mal zufällig: Mann oder Frau, helle bis dunkle Haut,
+     helle bis dunkle Haare, verschiedene Frisuren und Outfits. Texte bleiben geschlechtsneutral („dein Schatz“).
 4. **Statistik-Bildschirm:** Spielzeit, gesammelte Krümel, verdiente Münzen, Ausleerungen, Bonusfunde, gekaufte Upgrades, Erfolge x/40.
 5. Button **„Weiterspielen“**: zurück ins Wohnzimmer, alle restlichen Krümel und Upgrades bleiben (für das Schwarze Loch).
 

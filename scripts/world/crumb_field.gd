@@ -7,6 +7,17 @@ extends Node3D
 
 signal field_changed(remaining: int)
 
+## Eindeutiger Name im Spielstand ("main" = großer Teppich).
+@export var field_id: String = "main"
+## 0 = Teppich (immer offen), 1–5 = Zone, die erst mit Upgrade Z1–Z5 freigeschaltet wird.
+@export var zone: int = 0
+## Nur Treffer in dieser Höhe (± Meter zur Feldhöhe) sammeln hier.
+## So greift ein Treffer oben am Regal nicht ins Feld unter dem Sofa.
+@export var vertical_tolerance: float = 100.0
+## Zusätzliche Reichweite, damit man unter Möbel und hinter die Heizung kommt.
+@export var extra_reach: float = 0.0
+## Krümel erst zeigen, wenn die Zone offen ist (sie liegen unter Möbeln/Abdeckungen).
+@export var hide_while_locked: bool = true
 @export var size: Vector2 = Vector2(10.0, 8.0)
 @export var cell_size: float = 0.5
 @export var total_crumbs: int = 3_000_000
@@ -49,7 +60,7 @@ func _ready() -> void:
 	for i in cell_count:
 		counts[i] = initial_per_cell
 
-	var saved: Array = Game.consume_field_state()
+	var saved: Array = Game.consume_field_state(field_id)
 	if saved.size() == cell_count:
 		for i in cell_count:
 			counts[i] = clampi(int(saved[i]), 0, initial_per_cell)
@@ -58,12 +69,42 @@ func _ready() -> void:
 	_recount()
 	for i in cell_count:
 		_update_cell_visual(i)
-	Game.crumb_field = self
+	Game.register_field(self)
+	_update_lock_visual()
+	Game.upgrade_bought.connect(func(_id: String, _lvl: int) -> void: _update_lock_visual())
+
+
+func _update_lock_visual() -> void:
+	var mmi: Node3D = get_node_or_null("CrumbMultiMesh")
+	if mmi != null:
+		mmi.visible = is_unlocked() or not hide_while_locked
 
 
 func _exit_tree() -> void:
-	if Game.crumb_field == self:
-		Game.crumb_field = null
+	Game.unregister_field(self)
+
+
+func is_unlocked() -> bool:
+	return zone <= 0 or Game.is_zone_unlocked(zone)
+
+
+## Liegt ein Weltpunkt über/neben diesem Feld (für Sperr-Hinweise)?
+func covers_point(world_pos: Vector3, margin: float = 0.3) -> bool:
+	var local: Vector3 = to_local(world_pos)
+	if absf(local.y) > vertical_tolerance:
+		return false
+	var half: Vector2 = size * 0.5 + Vector2(margin + extra_reach, margin + extra_reach)
+	return absf(local.x) <= half.x and absf(local.z) <= half.y
+
+
+func cell_world_position(cell: int) -> Vector3:
+	return to_global(_cell_center(cell))
+
+
+func cell_fill(cell: int) -> float:
+	if cell < 0 or cell >= counts.size() or initial_per_cell <= 0:
+		return 0.0
+	return float(counts[cell]) / float(initial_per_cell)
 
 
 # ---------------------------------------------------------------------------
@@ -152,9 +193,12 @@ func _cell_center(cell: int) -> Vector3:
 ## Entnimmt bis zu `amount` Krümel im Umkreis `radius` um einen Weltpunkt.
 ## Nächste Felder zuerst. Gibt die tatsächlich entnommene Menge zurück.
 func take_at(world_pos: Vector3, radius: float, amount: int) -> int:
-	if amount <= 0 or remaining <= 0:
+	if amount <= 0 or remaining <= 0 or not is_unlocked():
 		return 0
 	var local: Vector3 = to_local(world_pos)
+	if absf(local.y) > vertical_tolerance:
+		return 0
+	radius += extra_reach
 	var half: Vector2 = size * 0.5
 	if local.x < -half.x - radius or local.x > half.x + radius or local.z < -half.y - radius or local.z > half.y + radius:
 		return 0
@@ -186,6 +230,7 @@ func take_at(world_pos: Vector3, radius: float, amount: int) -> int:
 		counts[cell] -= take
 		taken += take
 		_update_cell_visual(cell)
+		Game.check_ring(self, cell)
 
 	if taken > 0:
 		remaining -= taken
@@ -209,6 +254,7 @@ func take_random(amount: int) -> int:
 		counts[cell] -= take
 		taken += take
 		_update_cell_visual(cell)
+		Game.check_ring(self, cell)
 	if taken > 0:
 		remaining -= taken
 		field_changed.emit(remaining)

@@ -23,6 +23,8 @@ var _hint_pulse: float = 0.0
 
 
 func _ready() -> void:
+	Game.ring_revealed.connect(func(_pos: Vector3) -> void:
+		_queue_toast(tr("HUD_RING_SPARKLE"), tr("HUD_RING_SPARKLE_GAG"), Color(1.0, 0.9, 0.45)))
 	Game.money_changed.connect(_on_money_changed)
 	Game.bag_changed.connect(_on_bag_changed)
 	Game.stats_changed.connect(_refresh_all)
@@ -127,8 +129,8 @@ func _process(delta: float) -> void:
 	_update_toasts(delta)
 
 	# Verbleibende Krümel
-	if Game.crumb_field != null:
-		_crumbs.text = tr("HUD_CRUMBS_LEFT") % NumberFormat.format(Game.crumb_field.remaining)
+	if not Game.fields.is_empty():
+		_crumbs.text = tr("HUD_CRUMBS_LEFT") % NumberFormat.format(Game.total_remaining())
 
 	# Kein Text-Tutorial: Nur ein pulsierendes "Klick!", bis der erste Krümel gesammelt ist.
 	_click_hint.visible = Game.crumbs_collected <= 0.0
@@ -137,12 +139,16 @@ func _process(delta: float) -> void:
 		_click_hint.modulate.a = 0.55 + 0.45 * sin(_hint_pulse)
 
 	# Hinweis unter dem Fadenkreuz
-	if Game.is_bag_full():
+	if Game.ring_nearby:
+		_prompt.text = tr("HUD_RING_PROMPT")
+	elif Game.is_bag_full():
 		_prompt.text = tr("HUD_BAG_FULL")
 		if Game.can_empty_here():
 			_prompt.text += "  " + tr("HUD_BIN_PROMPT")
 	elif Game.bag > 0 and Game.near_bins > 0:
 		_prompt.text = tr("HUD_BIN_PROMPT")
+	elif Game.aim_hint != "":
+		_prompt.text = Game.aim_hint
 	else:
 		_prompt.text = ""
 

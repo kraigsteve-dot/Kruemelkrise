@@ -12,7 +12,7 @@ HUD_CLICK_HINT,Klick!,Click!
 HUD_BIN_PROMPT,E: Ausleeren,E: Empty
 HUD_CHUTE_PROMPT,E: Müllrutsche,E: Trash chute
 HUD_PAYOUT,+%s Münzen,+%s coins
-HUD_CONTROLS,WASD: laufen · Maus: umsehen · Linksklick: sammeln · E: ausleeren · Tab: Shop · Esc: Maus frei,WASD: move · Mouse: look · Left click: collect · E: empty · Tab: shop · Esc: free mouse
+HUD_CONTROLS,WASD: laufen · Maus: umsehen · Linksklick: sammeln · E: ausleeren · Tab: Shop · Esc: Pause,WASD: move · Mouse: look · Left click: collect · E: empty · Tab: shop · Esc: pause
 HUD_TURBO_READY,Turbo bereit (T),Turbo ready (T)
 HUD_TURBO_ACTIVE,TURBO!,TURBO!
 HUD_TURBO_COOLDOWN,Turbo: %d s,Turbo: %d s
@@ -363,11 +363,11 @@ HUD_GOLD,Goldkrümel! +%s,Golden crumb! +%s
 PROPOSAL_FOUND,Da! Zwischen den Krümeln glitzert etwas …,There! Something is sparkling between the crumbs …
 PROPOSAL_RING,DER RING!,THE RING!
 PROPOSAL_1,Du pustest die letzten Krümel weg. Er ist unversehrt.,You blow away the last crumbs. It's unharmed.
-PROPOSAL_2,Draußen klingelt es. Sie ist zu früh.,The doorbell rings. She's early.
+PROPOSAL_2,Es klingelt. Dein Schatz ist zu früh.,The doorbell rings. Your sweetheart is early.
 PROPOSAL_3,Du gehst auf ein Knie. Mitten auf dem saubersten Teppich der Stadt.,You go down on one knee. In the middle of the cleanest carpet in town.
 PROPOSAL_4,„Willst du …“,"""Will you …"""
 PROPOSAL_5,„… ist das da ein Schwarzes Loch in einer Thermoskanne?“,"""… is that a black hole in a thermos?"""
-PROPOSAL_6,Sie sagt Ja.,She says yes.
+PROPOSAL_6,Die Antwort: Ja!,The answer: yes!
 PROPOSAL_7,Krise bewältigt.,Crisis averted.
 STATS_TITLE,Statistik,Statistics
 STATS_TIME,Spielzeit: %s,Play time: %s
@@ -378,3 +378,24 @@ STATS_FINDS,Bonusfunde: %s,Bonus finds: %s
 STATS_UPGRADES,Gekaufte Upgrades: %s,Upgrades bought: %s
 STATS_ACHIEVEMENTS,Erfolge: %s / %s,Achievements: %s / %s
 STATS_CONTINUE,Weiterspielen,Keep playing
+HUD_ZONE_LOCKED,Gesperrt – du brauchst: %s,Locked – you need: %s
+HUD_RING_PROMPT,E: Ring aufheben,E: Pick up the ring
+HUD_RING_SPARKLE,Da glitzert etwas!,Something is sparkling!
+HUD_RING_SPARKLE_GAG,Folge dem Lichtstrahl …,Follow the beam of light …
+SHOP_GATE,Erst ab %s gesaugten Krümeln,Only from %s crumbs collected
+MENU_TAGLINE,Irgendwo in diesen Krümeln liegt der Verlobungsring.,Somewhere in these crumbs lies the engagement ring.
+MENU_CONTINUE,Weiterspielen,Continue
+MENU_SAVE_INFO,Spielzeit %d:%02d h · %s Münzen,Play time %d:%02d h · %s coins
+MENU_NEW_GAME,Neues Spiel,New game
+MENU_NEW_GAME_CONFIRM,Wirklich? Spielstand wird gelöscht!,Really? Your save will be deleted!
+MENU_OPTIONS,Optionen,Options
+MENU_QUIT,Beenden,Quit
+MENU_BACK,Zurück,Back
+MENU_PAUSED,Pause,Paused
+MENU_RESUME,Weiter,Resume
+MENU_TO_MAIN,Hauptmenü,Main menu
+OPT_MUSIC,Musik,Music
+OPT_SFX,Effekte,Effects
+OPT_MOUSE,Mausempfindlichkeit,Mouse sensitivity
+OPT_FULLSCREEN,Vollbild,Fullscreen
+OPT_LANGUAGE,Sprache: Deutsch,Language: English

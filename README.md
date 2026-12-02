@@ -3,18 +3,23 @@
 Ein kleines 3D-Spiel, entwickelt mit **Godot 4** und **GDScript**.
 Schauplatz ist ein riesiger Teppich, auf dem überall bunte Krümel liegen – und eine kleine Spielfigur, die mittendrin steht.
 
-> **Status:** Version 0.2.0 – Fundament und Kern-Spielablauf (Phase 1 + Kern von Phase 2). Ein Wohnzimmer in Ich-Perspektive, Krümel sammeln, Mülleimer, Geld, Shop.
+> **Status:** Version 0.3.0 – komplett durchspielbar: Hauptmenü, Wohnzimmer mit 5 Zonen, Ring, Antrags-Szene, Statistik.
 
 ---
 
 ## Was ist bisher drin?
 
+- **Hauptmenü** mit Weiterspielen, Neues Spiel, Optionen (Musik, Effekte, Maus, Vollbild, Sprache) und **Pausenmenü (Esc)**
+- **5 Zonen** mit zusammen 2 Mio. Extra-Krümeln: unter dem Sofa (Wagenheber hebt es an), zwischen den Kissen, hinter der Heizung, oben auf dem Regal, unter dem Teppichrand. Öffnen sich erst ab einer Menge gesaugter Krümel; Krümel in Zone n zählen 2ⁿ-fach
+- **Der Ring** liegt zufällig in Zone 3, 4 oder 5. Freigesaugt glitzert er mit Lichtstrahl, **E** hebt ihn auf
+- **Antrags-Szene** in Ich-Perspektive: Dein Schatz kommt herein – jedes Mal eine andere Low-Poly-Figur (Mann/Frau, 6 Hauttöne, 6 Haarfarben, 7 Frisuren, Outfits), danach Statistik und Weiterspielen
+- **Musik:** drei eigene Loops (Menü, Wohnzimmer, Antrag)
 - **Wohnzimmer in Ich-Perspektive** mit riesigem Teppich, Sofa, Heizung, Bücherregal und Mülleimer
 - **Krümel-Felder-System:** 3 Mio. Krümel auf dem Teppich, aufgeteilt in Felder (sichtbar ist eine repräsentative Menge)
 - **Kern-Spielablauf:** per Hand sammeln → Hosentasche voll → zum Mülleimer → Geld
 - **Shop (Tab)** mit allen 63 Upgrades aus `data/upgrades.json`, sortiert nach Preis
   - Umgesetzt: Werkzeuge (Hände bis Schwarzes Loch), Saugkraft, Beutel-Pfad, Helfer, Krümel-Karriere, Turbo, Espresso, Putz-Playlist, Schwiegermutter, Krümfluencer, Bröselbank
-  - Noch „Kommt bald“: Zonen, Ringsuche, Opas Lupe, Leihhund Bello, Schnellverschluss
+  - Noch „Kommt bald“: Suchwerkzeuge (Taschenlampe, Detektor …), Leihhund Bello, Schnellverschluss
 - **Deutsch und Englisch** (umschaltbar im Shop), Zahlen mit Mio./Mrd./Bio. bzw. M/B/T
 - **Automatisches Speichern** alle 30 Sekunden und beim Beenden
 - **40 Erfolge und 20 Bonusfunde** (Socke, Fernbedienung, Pfandflaschen, Ohrring …) mit Meldung oben im Bild
@@ -39,7 +44,7 @@ Alle Grafiken bestehen aus Godot-Grundformen und selbst definierten Materialien 
 2. **Entpacken:** Die ZIP-Datei z. B. nach `C:\Godot\` entpacken. Godot muss nicht installiert werden – die `.exe` startet direkt.
 3. **Projekt holen:** Das Repository klonen (z. B. mit GitHub Desktop) oder auf GitHub über **Code → Download ZIP** herunterladen und entpacken.
 4. **Importieren:** Godot starten → **Importieren** → zur Datei `project.godot` im Projektordner navigieren → **Importieren & Bearbeiten**.
-5. **Starten:** Im Editor oben rechts auf ▶ (**F5**) klicken. Die Hauptszene startet automatisch.
+5. **Starten:** Im Editor oben rechts auf ▶ (**F5**) klicken. Das Hauptmenü startet automatisch.
 
 Beim ersten Öffnen legt Godot den Ordner `.godot/` an (Import-Cache). Der Ordner ist absichtlich nicht im Repository.
 Falls Godot meldet, das Projekt stamme aus einer anderen Version, einfach bestätigen.
@@ -60,12 +65,12 @@ GitHub → Reiter **Actions** → letzten grünen Lauf öffnen → unten unter *
 | Tab | Shop öffnen/schließen |
 | T | Turbo (ab Upgrade „Turbo-Knopf“) |
 | Q | Espresso (ab Upgrade „Doppelter Espresso“) |
-| Esc | Maus freigeben (Klick ins Spiel holt sie zurück) |
+| Esc | Pausenmenü (Weiter, Optionen, Hauptmenü) |
 | F8 | **Nur zum Testen:** Geld ×10 (nur im Editor/Debug-Build) |
 
 ## Testen (Checkliste)
 
-1. Start: Siehst du das Wohnzimmer und ein pulsierendes „Klick!“?
+1. Start: Kommt das Hauptmenü mit Musik? „Neues Spiel“ → Wohnzimmer mit pulsierendem „Klick!“?
 2. Klick auf den Teppich: Zählt die Hosentasche hoch (max. 20)?
 3. Zum Mülleimer (hinten rechts) laufen, **E** drücken: Gibt es Münzen?
 4. **Tab:** Öffnet sich der Shop? Kannst du den Handfeger kaufen?
@@ -76,6 +81,9 @@ GitHub → Reiter **Actions** → letzten grünen Lauf öffnen → unten unter *
 9. Modelle: Siehst du das Werkzeug unten rechts? Poppt bei einem Fund das Fundstück auf? Fahren gekaufte Robbies herum?
 10. Erfolge und Funde: Erscheint oben eine Meldung (z. B. „Erfolg: Der erste Krümel“)?
 11. Fühlen sich die ersten 5 Minuten gut an? Was nervt, was macht Spaß?
+12. **Esc:** Pausenmenü, Optionen (Lautstärke, Maus) wirken sofort?
+13. Zonen schnell testen: **F8** mehrmals, im Shop Wagenheber & Co. kaufen (Sauberkeits-Schwelle beachten). Hebt sich das Sofa, fliegen die Kissen, klappt der Teppichrand hoch? Zeigt das HUD „Gesperrt – du brauchst …“ beim Zielen auf gesperrte Stellen?
+14. Antrags-Szene ansehen: im Ordner `tests/` gibt es dafür nichts zum Klicken – am schnellsten, indem du die Zonen saugst, bis der Ring glitzert. Passt die Szene, gefällt die Figur?
 
 Spielstand zurücksetzen: im Shop unten „Spielstand zurücksetzen“ (zweimal klicken).
 
@@ -91,7 +99,8 @@ Kruemelkrise/
 ├── data/upgrades.json     Alle Upgrades (Kosten, Effekte) – datengetrieben
 ├── localization/texts.csv Alle Texte auf Deutsch und Englisch
 ├── scenes/                Alle Spielszenen (.tscn)
-│   ├── main.tscn          Hauptszene (Wohnzimmer, Krümelfeld, Mülleimer, Spieler)
+│   ├── main.tscn          Wohnzimmer (Krümelfelder, Zonen, Mülleimer, Spieler)
+│   ├── proposal.tscn      Antrags-Szene
 │   ├── player/            Spielfigur (Ich-Perspektive)
 │   ├── items/             Low-Poly-Modelle (Fundsachen, Werkzeuge, Robbie)
 │   └── world/             Spielobjekte (z. B. Mülleimer)
