@@ -177,7 +177,7 @@ UPG_K9_NAME,Hübsche Verpackung,Fancy Packaging
 UPG_K9_DESC,Krümelwert +10 %,Crumb value +10%
 UPG_K9_GAG,"Schleifchen drauf, Preis rauf.","Put a bow on it, put the price up."
 UPG_F1_NAME,Taschenlampe,Flashlight
-UPG_F1_DESC,"Zielst du nah an den versteckten Ring, blitzt er kurz auf (+0,5 m pro Stufe)",Aim close to the hidden ring and it glints (+0.5 m per level)
+UPG_F1_DESC,"Zielst du nah an den versteckten Ring, blitzt es an der Stelle kurz auf (+0,2 m pro Stufe)",Aim close to the hidden ring and that spot glints (+0.2 m per level)
 UPG_F1_GAG,"Leuchtet auch Dinge an, die man nie sehen wollte.",Also lights up things you never wanted to see.
 UPG_F2_NAME,Opas Lupe,Grandpa's Magnifier
 UPG_F2_DESC,Goldkrümel doppelt so häufig,Golden crumbs twice as often
@@ -186,7 +186,7 @@ UPG_F3_NAME,Metalldetektor vom Flohmarkt,Flea Market Metal Detector
 UPG_F3_DESC,"Piept, wenn der Ring im Umkreis von 3 m liegt (manchmal auch bei Kronkorken)",Beeps when the ring is within 3 m (sometimes at bottle caps too)
 UPG_F3_GAG,Piept bei jedem Kronkorken. Und beim Gürtel.,Beeps at every bottle cap. And at your belt.
 UPG_F4_NAME,Ringfilter,Ring Filter
-UPG_F4_DESC,"Keine Fehlalarme mehr, Reichweite +2 m pro Stufe","No more false alarms, range +2 m per level"
+UPG_F4_DESC,"Keine Fehlalarme mehr, Reichweite +1 m pro Stufe","No more false alarms, range +1 m per level"
 UPG_F4_GAG,Endlich nur noch Gold. Theoretisch.,Finally only gold. In theory.
 UPG_F5_NAME,Hellseherin am Telefon,Psychic Hotline
 UPG_F5_DESC,Schließt pro Stufe eine Ring-Zone aus,Rules out one ring zone per level
@@ -195,7 +195,7 @@ UPG_F6_NAME,Spürhund Rex,Rex the Sniffer Dog
 UPG_F6_DESC,Pfeil oben im Bild zeigt grob Richtung Ring,Arrow at the top roughly points towards the ring
 UPG_F6_GAG,Bellos großer Bruder. Hat bei der Polizei gekündigt.,Bello's big brother. Quit the police force.
 UPG_F7_NAME,Röntgenbrille aus dem Comicheft,Comic Book X-Ray Specs
-UPG_F7_DESC,Ring schimmert im Umkreis von 5 m durch alles hindurch,Ring shimmers through everything within 5 m
+UPG_F7_DESC,Im Umkreis von 5 m leuchtet ein Kreis auf: Irgendwo darin liegt der Ring,Within 5 m a circle lights up: the ring is somewhere inside
 UPG_F7_GAG,Hat 1 Dollar gekostet. Funktioniert trotzdem.,Cost 1 dollar. Works anyway.
 UPG_Z1_NAME,Wagenheber,Car Jack
 UPG_Z1_DESC,Zone frei: unter dem Sofa (ab 400.000 gesaugten Krümeln),"Zone unlocked: under the sofa (from 400,000 crumbs collected)"
@@ -213,11 +213,11 @@ UPG_Z5_NAME,Fitnessstudio-Abo,Gym Membership
 UPG_Z5_DESC,"Zone frei: unter dem Teppichrand (ab 3,1 Mio. gesaugten Krümeln)",Zone unlocked: under the carpet edge (from 3.1M crumbs collected)
 UPG_Z5_GAG,Man muss den Teppich anheben können. Leg Day.,You have to be able to lift the carpet. Leg day.
 UPG_E1_NAME,Pfand-Profi,Deposit Pro
-UPG_E1_DESC,"Bonusfunde (Münzen, Pfand) +25 %","Bonus finds (coins, bottle deposits) +25%"
+UPG_E1_DESC,Fundstücke bringen +25 % pro Stufe,Finds earn +25% per level
 UPG_E1_GAG,Hinter dem Sofa liegt ein Vermögen in Pfandflaschen.,There's a fortune in empty bottles behind the sofa.
-UPG_E2_NAME,Flohmarktstand,Flea Market Stall
-UPG_E2_DESC,"Gefundener Müll (Lego, Socken) bringt Geld","Found junk (Lego, socks) earns money"
-UPG_E2_GAG,"Einzelne Socke, gut erhalten: 50 Cent.","Single sock, good condition: 50 cents."
+UPG_E2_NAME,Schatzsucher-Hut,Treasure Hunter Hat
+UPG_E2_DESC,Fundstücke doppelt so häufig,Finds twice as often
+UPG_E2_GAG,Sieht lächerlich aus. Funktioniert trotzdem.,Looks ridiculous. Works anyway.
 UPG_E3_NAME,Glückssocke,Lucky Sock
 UPG_E3_DESC,1 % Chance pro Stufe auf Goldkrümel (×25),1% chance per level for golden crumbs (×25)
 UPG_E3_GAG,Ungewaschen. Wegen dem Glück.,Unwashed. For luck.
@@ -405,3 +405,5 @@ ZONE_5,unter dem Teppichrand,under the carpet edge
 HUD_PSYCHIC,Hellseherin: Der Ring ist nicht %s.,Psychic: The ring is not %s.
 OPT_CRUMBS,Krümel-Details,Crumb detail
 OPT_CRUMBS_HINT,(gilt ab dem nächsten Laden),(applies on next load)
+FIND_CARD_VALUE,+%s Münzen,+%s coins
+FIND_CARD_NEW,Neuer Fund!,New find!

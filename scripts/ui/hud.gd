@@ -22,7 +22,12 @@ var _popup_tween: Tween
 var _hint_pulse: float = 0.0
 
 
+var _find_card: FindCard
+
+
 func _ready() -> void:
+	_find_card = FindCard.new()
+	add_child(_find_card)
 	Game.ring_revealed.connect(func(_pos: Vector3) -> void:
 		_queue_toast(tr("HUD_RING_SPARKLE"), tr("HUD_RING_SPARKLE_GAG"), Color(1.0, 0.9, 0.45)))
 	Game.money_changed.connect(_on_money_changed)
@@ -72,13 +77,7 @@ func _on_player_collected(amount: int) -> void:
 
 
 func _on_item_found(id: String, value: float) -> void:
-	var item_name: String = tr("FIND_%s_NAME" % id)
-	var title: String
-	if value > 0.0:
-		title = tr("HUD_FIND") % [item_name, NumberFormat.format(value)]
-	else:
-		title = tr("HUD_FIND_NO_VALUE") % item_name
-	_queue_toast(title, tr("FIND_%s_GAG" % id), Color(1.0, 0.9, 0.6))
+	_find_card.show_find(id, value, int(Game.found_items.get(id, 0)) <= 1)
 
 
 func _on_gold_found(_count: int, value: float) -> void:

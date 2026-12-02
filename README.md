@@ -20,11 +20,11 @@ Schauplatz ist ein riesiger Teppich, auf dem überall bunte Krümel liegen – u
 - **Kern-Spielablauf:** per Hand sammeln → Hosentasche voll → zum Mülleimer → Geld
 - **Shop (Tab)** mit allen 63 Upgrades aus `data/upgrades.json`, sortiert nach Preis
   - Umgesetzt: Werkzeuge (Hände bis Schwarzes Loch), Saugkraft, Beutel-Pfad, Helfer, Krümel-Karriere, Turbo, Espresso, Putz-Playlist, Schwiegermutter, Krümfluencer, Bröselbank
-  - Suchwerkzeuge: Taschenlampe (Lichtkegel, Ring blitzt bei Annäherung), Opas Lupe, Metalldetektor (piept, Anzeige rechts), Ringfilter, Hellseherin, Spürhund-Pfeil, Röntgenbrille
+  - Suchwerkzeuge – nur Hinweise, nie der Ring selbst: Taschenlampe (Lichtkegel, Zielstelle blitzt in Ringnähe), Opas Lupe, Metalldetektor (piept, Anzeige rechts), Ringfilter, Hellseherin, Spürhund-Pfeil, Röntgenbrille (Leuchtkreis um die Ringgegend)
   - Noch „Kommt bald“: Leihhund Bello, Schnellverschluss
 - **Deutsch und Englisch** (umschaltbar im Shop), Zahlen mit Mio./Mrd./Bio. bzw. M/B/T
 - **Automatisches Speichern** alle 30 Sekunden und beim Beenden
-- **40 Erfolge und 20 Bonusfunde** (Socke, Fernbedienung, Pfandflaschen, Ohrring …) mit Meldung oben im Bild
+- **40 Erfolge und 20 Bonusfunde** (Socke, Fernbedienung, Pfandflaschen, Ohrring …). Jeder Fund bringt Geld und erscheint als große Karte in der Bildmitte (drehendes Modell, Name, Spruch, Betrag)
 - **Low-Poly-Modelle:** Werkzeug in der Hand (vom Handfeger bis zum Schwarzen Loch, wippt beim Laufen, vibriert beim Saugen), Fundsachen poppen beim Fund auf, gekaufte Saugroboter fahren sichtbar über den Teppich
 - **Eigene Sounds und Texturen:** Klicken, Fegen, Staubsauger (klingt mit jedem Sauger anders), Münzen, Kauf-Jingle, Türklingel; Teppich, Holzdielen, Tapete, Sofastoff – alles per Code erzeugt (`tools/assetgen/`)
 

@@ -1,10 +1,11 @@
 extends Node3D
 ## Suchwerkzeuge für den Ring (Upgrades F1–F7). Liest nur Werte aus Game:
-## - Taschenlampe: Lichtkegel an der Kamera, Ring blitzt auf, wenn man nah an ihn heranzielt
+## - Taschenlampe: Lichtkegel an der Kamera, die Zielstelle blitzt auf, wenn der Ring nah ist
 ## - Metalldetektor: piept schneller, je näher der Ring ist (ohne Ringfilter auch mal bei Kronkorken)
 ## - Hellseherin: Hinweis im Bild, welche Zonen es nicht sind
 ## - Spürhund Rex: Pfeil oben im Bild zeigt grob in Richtung Ring
-## - Röntgenbrille: Ring schimmert in der Nähe durch die Krümel
+## - Röntgenbrille: In der Nähe leuchtet ein Kreis, irgendwo darin liegt der Ring
+## Grundsatz: Werkzeuge geben nur Hinweise – den Ring selbst sieht man erst, wenn er freigesaugt ist.
 
 const GLINT_COOLDOWN: float = 1.2
 const FALSE_ALARM_CHANCE: float = 0.06   # pro Sekunde, ohne Ringfilter
@@ -14,7 +15,7 @@ var _glint: MeshInstance3D
 var _glint_cooldown: float = 0.0
 var _beep_timer: float = 0.0
 var _false_alarm: float = 0.0
-var _ghost: Node3D
+var _ghost: MeshInstance3D
 var _arrow_jitter: float = 0.0
 var _arrow_jitter_timer: float = 0.0
 
@@ -82,7 +83,7 @@ func _update_glint(player: Node3D, ring_pos: Vector3, active: bool) -> void:
 	if flat > Game.flashlight_range or absf(hit.y - ring_pos.y) > 0.8:
 		return
 	_glint_cooldown = GLINT_COOLDOWN
-	_glint.global_position = ring_pos + Vector3(0, 0.04, 0)
+	_glint.global_position = hit + Vector3(0, 0.04, 0)
 	_glint.visible = true
 	_glint.scale = Vector3.ZERO
 	var t: Tween = _glint.create_tween()
@@ -148,8 +149,13 @@ func _update_ghost(player: Node3D, ring_pos: Vector3, active: bool) -> void:
 		show = d <= Game.xray_range
 	_ghost.visible = show
 	if show:
-		_ghost.global_position = ring_pos + Vector3(0, 0.08, 0)
-		_ghost.rotation.y += get_process_delta_time() * 1.5
+		# Kreis leicht versetzt, damit er nur die Gegend verrät, nicht die genaue Stelle.
+		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+		rng.seed = Game.ring_cell * 7919 + Game.ring_zone
+		var offset: Vector2 = Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.2, 0.6)
+		_ghost.global_position = ring_pos + Vector3(offset.x, 0.03, offset.y)
+		var pulse: float = 0.3 + 0.15 * sin(Time.get_ticks_msec() * 0.004)
+		(_ghost.material_override as StandardMaterial3D).albedo_color.a = pulse
 
 
 # ---------------------------------------------------------------------------
@@ -183,16 +189,22 @@ func _build_glint() -> void:
 
 
 func _build_ghost() -> void:
-	_ghost = preload("res://scripts/world/ring_pickup.gd").build_ring_model()
+	var disc: CylinderMesh = CylinderMesh.new()
+	disc.top_radius = 1.0
+	disc.bottom_radius = 1.0
+	disc.height = 0.01
+	disc.radial_segments = 32
 	var mat: StandardMaterial3D = StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.no_depth_test = true   # durch Krümel und Möbel sichtbar
-	mat.albedo_color = Color(0.5, 1.0, 0.7, 0.55)
-	for mi in _ghost.find_children("*", "MeshInstance3D", true, false):
-		(mi as MeshInstance3D).material_override = mat
-	_ghost.scale = Vector3.ONE * 1.5
-	_ghost.visible = false
+	mat.no_depth_test = true   # auch durch Möbel sichtbar (z. B. oben auf dem Regal)
+	mat.albedo_color = Color(0.5, 1.0, 0.7, 0.35)
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = disc
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visible = false
+	_ghost = mi
 	add_child(_ghost)
 
 
@@ -201,7 +213,7 @@ func _build_ui() -> void:
 	layer.layer = 5
 	add_child(layer)
 	_ui = Control.new()
-	_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(_ui)
 

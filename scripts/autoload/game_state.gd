@@ -377,7 +377,7 @@ func _recompute() -> void:
 		tool_mode = "vacuum"
 		vacuum_rate *= rate_mult * (1.0 + suction_pct)
 		# Größere Maschinen haben einen größeren Saugkopf.
-		tool_radius = 0.5 * (1.0 + 0.06 * maxf(0.0, float(best_tier - 3)))
+		tool_radius = 0.5 * (1.0 + 0.12 * maxf(0.0, float(best_tier - 3)))
 		if tool_id == "W10":
 			tool_radius *= 4.0
 	tool_radius *= (1.0 + radius_pct)
@@ -526,7 +526,8 @@ func _roll_gold(amount: int) -> void:
 func _roll_finds(amount: int) -> void:
 	if finds.is_empty() or find_chance_per_crumb <= 0.0:
 		return
-	var count: int = mini(_random_hits(amount, find_chance_per_crumb), 3)
+	var chance: float = find_chance_per_crumb * (2.0 if has_flea_market else 1.0)
+	var count: int = mini(_random_hits(amount, chance), 3)
 	for i in count:
 		var pick: float = randf() * _find_weight_total
 		var chosen: Dictionary = finds[0]
@@ -537,11 +538,8 @@ func _roll_finds(amount: int) -> void:
 				break
 		var id: String = String(chosen["id"])
 		var kind: String = String(chosen["kind"])
-		var value: float = 0.0
-		if kind != "junk" or has_flea_market:
-			value = float(chosen["crumb_value"]) * current_crumb_value() * payout_bonus
-			if kind == "coin" or kind == "deposit":
-				value *= bonus_find_mult
+		# Jeder Fund bringt Geld (Münzen direkt, Pfand und Trödel werden verkauft).
+		var value: float = float(chosen["crumb_value"]) * current_crumb_value() * payout_bonus * bonus_find_mult
 		found_items[id] = int(found_items.get(id, 0)) + 1
 		_add_stat("finds", 1)
 		if value > 0.0:

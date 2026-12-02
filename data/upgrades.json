@@ -647,7 +647,7 @@
    "implemented": true,
    "effect": {
     "type": "flashlight",
-    "value": 0.5
+    "value": 0.2
    }
   },
   {
@@ -688,7 +688,7 @@
    "implemented": true,
    "effect": {
     "type": "ring_filter",
-    "range": 2
+    "range": 1
    }
   },
   {

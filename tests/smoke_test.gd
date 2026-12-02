@@ -53,6 +53,20 @@ func _run() -> void:
 	Game.near_bins = 0
 	_check(Game.money > before, "Ausleeren bringt kein Geld")
 
+	# Jeder Fund bringt Geld (auch Trödel, ohne Upgrade)
+	var chance_before: float = Game.find_chance_per_crumb
+	Game.find_chance_per_crumb = 1.0
+	var finds_money: float = Game.money
+	for i in 10:
+		Game.add_crumbs(1)
+	Game.find_chance_per_crumb = chance_before
+	_check(Game.money > finds_money, "Funde bringen kein Geld")
+	await _frames(5)
+	var card: FindCard = main.get_node("HUD").get("_find_card")
+	_check(card != null and card.is_showing(), "Fund-Karte erscheint nicht")
+	Game.bag = 0
+	Game.bag_units = 0.0
+
 	# Zonen: anfangs gesperrt
 	_check(Game.fields.size() == 6, "Erwartet 6 Krümelfelder, gefunden: %d" % Game.fields.size())
 	var sofa_field: CrumbField = Game.fields.get("z1_sofa")

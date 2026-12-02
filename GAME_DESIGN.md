@@ -21,6 +21,9 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
 ## Spielregeln
 
 - **Ring:** liegt zufällig in Zone 3, 4 oder 5 – nie in den ersten Minuten findbar.
+- **Nichts ist vorher sichtbar:** Ring und Fundstücke sieht man nicht beim Herumlaufen. Suchwerkzeuge (F1–F7)
+  geben nur Hinweise (Blitzen an der Zielstelle, Piepen, Pfeil, Leuchtkreis), sichtbar wird der Ring erst, wenn er freigesaugt ist.
+- **Fundstücke bringen immer Geld** und erscheinen groß in der Bildmitte mit Modell, Name und Spruch.
 - **Nach dem Fund:** Antrags-Szene + Statistik-Bildschirm, danach optional weiterspielen.
 - **Start (0–5 min):** mühsam per Hand sammeln, Hosentasche mit 20 Krümeln Platz.
   Erstes Upgrade nach 30–60 s, Handsauger nach ca. 5 min.
@@ -45,7 +48,7 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
 - **20 Bonusfunde** in `data/finds.json`: Münzen, Pfand, Müll (Socke, Lego, Plektrum, Fernbedienung …) und Raritäten.
   - Chance: 1 Fund pro ca. 4.000 von Hand/Sauger gesammelten Krümeln (Helfer finden nichts).
   - Wert = Krümel-Gegenwert × aktueller Krümelwert, wächst also mit dem Spiel mit.
-  - Münzen/Pfand zahlen immer (+25 % je Stufe Pfand-Profi), Müll nur mit Flohmarktstand.
+  - Alle Funde zahlen (+25 % je Stufe Pfand-Profi), Schatzsucher-Hut verdoppelt die Fundchance.
 - **Goldkrümel (Glückssocke):** 1 % pro Stufe, bringen das 25-Fache.
 
 ## Antrags-Szene (Phase 4)

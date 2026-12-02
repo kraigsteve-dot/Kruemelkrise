@@ -50,6 +50,12 @@ func _run() -> void:
 	main.get_node("HUD").hide()
 	await _frames(10)
 	await _shot("02_sofa_locked")
+	main.get_node("HUD").show()
+	Game.found_items["remote"] = 1
+	Game.item_found.emit("remote", 1234.0)
+	await _frames(8)
+	await _shot("02b_find_card")
+	main.get_node("HUD").hide()
 	Game.crumbs_collected = 4.0e6
 	Game.money = 1.0e15
 	for z in range(1, 6):

@@ -370,7 +370,7 @@ func _build_ui() -> void:
 	var layer: CanvasLayer = CanvasLayer.new()
 	add_child(layer)
 	var root: Control = Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(root)
 
@@ -389,13 +389,13 @@ func _build_ui() -> void:
 	_big = UiStyle.label("", 110, Color(1.0, 0.85, 0.35))
 	_big.add_theme_color_override("font_outline_color", UiStyle.BROWN)
 	_big.add_theme_constant_override("outline_size", 20)
-	_big.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_big.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_big.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_big.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_big)
 
 	var center: CenterContainer = CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center.hide()
 	root.add_child(center)
 	_stats_panel = center

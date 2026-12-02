@@ -16,7 +16,7 @@ var _new_armed: bool = false
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Game.playing = false
 	Game.ui_open = false
 	get_tree().paused = false
@@ -25,7 +25,7 @@ func _ready() -> void:
 
 	var bg: ColorRect = ColorRect.new()
 	bg.color = Color(0.93, 0.85, 0.72)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var carpet: ColorRect = ColorRect.new()
 	carpet.color = Color(0.72, 0.3, 0.27)
@@ -36,7 +36,7 @@ func _ready() -> void:
 	_add_crumb_rain()
 
 	var center: CenterContainer = CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var outer: VBoxContainer = VBoxContainer.new()
 	outer.add_theme_constant_override("separation", 26)
