@@ -9,7 +9,7 @@ Man beginnt mit bloßen Händen und arbeitet sich über absurde Upgrades bis zum
 
 - **V1:** ein großer Raum, ein Ziel (Ring), ein Ende
 - **V2 (später):** weitere Locations, frei wählbar – keine Kampagne (siehe unten)
-- Englischer Titel: **CRUMB CRISIS**
+- Englischer Titel (Arbeitstitel): **CRUMBLE CRISIS** – „Crumble“ allein ist auf Steam vergeben, „Crumb Crisis“ als Game-Jam-Spiel (Stand 02.12.2026)
 
 ## Upgrade-Liste
 
