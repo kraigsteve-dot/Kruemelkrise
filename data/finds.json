@@ -1,0 +1,126 @@
+{
+ "version": 1,
+ "find_chance_per_crumb": 0.00025,
+ "finds": [
+  {
+   "id": "coin_small",
+   "kind": "coin",
+   "crumb_value": 25,
+   "weight": 30
+  },
+  {
+   "id": "coin_big",
+   "kind": "coin",
+   "crumb_value": 400,
+   "weight": 8
+  },
+  {
+   "id": "schilling",
+   "kind": "coin",
+   "crumb_value": 900,
+   "weight": 3
+  },
+  {
+   "id": "bottle",
+   "kind": "deposit",
+   "crumb_value": 150,
+   "weight": 18
+  },
+  {
+   "id": "can",
+   "kind": "deposit",
+   "crumb_value": 150,
+   "weight": 14
+  },
+  {
+   "id": "sock",
+   "kind": "junk",
+   "crumb_value": 120,
+   "weight": 14
+  },
+  {
+   "id": "lego",
+   "kind": "junk",
+   "crumb_value": 300,
+   "weight": 12
+  },
+  {
+   "id": "hair_tie",
+   "kind": "junk",
+   "crumb_value": 80,
+   "weight": 12
+  },
+  {
+   "id": "popcorn",
+   "kind": "junk",
+   "crumb_value": 20,
+   "weight": 10
+  },
+  {
+   "id": "button",
+   "kind": "junk",
+   "crumb_value": 40,
+   "weight": 10
+  },
+  {
+   "id": "battery",
+   "kind": "junk",
+   "crumb_value": 60,
+   "weight": 8
+  },
+  {
+   "id": "guitar_pick",
+   "kind": "junk",
+   "crumb_value": 200,
+   "weight": 5
+  },
+  {
+   "id": "toy_car",
+   "kind": "junk",
+   "crumb_value": 400,
+   "weight": 4
+  },
+  {
+   "id": "key",
+   "kind": "junk",
+   "crumb_value": 600,
+   "weight": 3
+  },
+  {
+   "id": "concert_ticket",
+   "kind": "junk",
+   "crumb_value": 500,
+   "weight": 3
+  },
+  {
+   "id": "pizza_crust",
+   "kind": "junk",
+   "crumb_value": 10,
+   "weight": 6
+  },
+  {
+   "id": "remote",
+   "kind": "junk",
+   "crumb_value": 1500,
+   "weight": 2
+  },
+  {
+   "id": "ex_number",
+   "kind": "junk",
+   "crumb_value": 1,
+   "weight": 1.5
+  },
+  {
+   "id": "voucher",
+   "kind": "rare",
+   "crumb_value": 1,
+   "weight": 1
+  },
+  {
+   "id": "earring",
+   "kind": "rare",
+   "crumb_value": 3000,
+   "weight": 1.5
+  }
+ ]
+}

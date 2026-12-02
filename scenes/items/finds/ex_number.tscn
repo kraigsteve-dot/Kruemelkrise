@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_0"]
+albedo_color = Color(1, 0.92, 0.35, 1)
+metallic = 0
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_1"]
+albedo_color = Color(0.22, 0.22, 0.25, 1)
+metallic = 0
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_2"]
+albedo_color = Color(0.9, 0.2, 0.2, 1)
+metallic = 0
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Mesh_0"]
+size = Vector3(0.075, 0.0015, 0.075)
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+size = Vector3(0.05, 0.0004, 0.004)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+size = Vector3(0.04, 0.0004, 0.004)
+
+[sub_resource type="PrismMesh" id="Mesh_3"]
+left_to_right = 0.5
+size = Vector3(0.012, 0.012, 0.002)
+
+[node name="ex_number" type="Node3D"]
+
+[node name="Part0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_0")
+surface_material_override/0 = SubResource("Mat_0")
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0009, -0.018)
+mesh = SubResource("Mesh_1")
+surface_material_override/0 = SubResource("Mat_1")
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.0009, -0.006)
+mesh = SubResource("Mesh_2")
+surface_material_override/0 = SubResource("Mat_1")
+
+[node name="Part3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 0.018, 0.001, 0.018)
+mesh = SubResource("Mesh_3")
+surface_material_override/0 = SubResource("Mat_2")

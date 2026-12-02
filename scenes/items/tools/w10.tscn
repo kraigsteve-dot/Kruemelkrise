@@ -1,0 +1,107 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_0"]
+albedo_color = Color(0.2, 0.42, 0.38, 1)
+metallic = 0.4
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_1"]
+albedo_color = Color(0.75, 0.77, 0.8, 1)
+metallic = 0.7
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_2"]
+albedo_color = Color(0, 0, 0, 1)
+metallic = 0
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_3"]
+albedo_color = Color(1, 0.55, 0.15, 1)
+metallic = 0
+roughness = 0.8
+emission_enabled = true
+emission = Color(1, 0.55, 0.15, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="StandardMaterial3D" id="Mat_4"]
+albedo_color = Color(0.6, 0.25, 0.95, 1)
+metallic = 0
+roughness = 0.8
+emission_enabled = true
+emission = Color(0.6, 0.25, 0.95, 1)
+emission_energy_multiplier = 2
+
+[sub_resource type="CylinderMesh" id="Mesh_0"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.28
+radial_segments = 14
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_1"]
+top_radius = 0.047
+bottom_radius = 0.047
+height = 0.05
+radial_segments = 14
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_2"]
+top_radius = 0.04
+bottom_radius = 0.047
+height = 0.03
+radial_segments = 14
+rings = 0
+
+[sub_resource type="SphereMesh" id="Mesh_3"]
+radius = 0.06
+height = 0.12
+radial_segments = 14
+rings = 8
+
+[sub_resource type="TorusMesh" id="Mesh_4"]
+inner_radius = 0.07
+outer_radius = 0.11
+rings = 24
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="Mesh_5"]
+inner_radius = 0.11
+outer_radius = 0.13
+rings = 24
+ring_segments = 4
+
+[node name="W10" type="Node3D"]
+
+[node name="Disk" type="Node3D" parent="." groups=["spin"]]
+transform = Transform3D(1, 0, 0, 0, 0.9063, -0.4226, 0, 0.4226, 0.9063, 0, 0.06, -0.24)
+metadata/spin_axis = Vector3(0, 1, 0)
+
+[node name="Part0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.342, -0.9397, 0, 0.9397, 0.342, 0, 0, 0)
+mesh = SubResource("Mesh_0")
+surface_material_override/0 = SubResource("Mat_0")
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.342, -0.9397, 0, 0.9397, 0.342, 0, -0.045, 0.125)
+mesh = SubResource("Mesh_1")
+surface_material_override/0 = SubResource("Mat_1")
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.342, -0.9397, 0, 0.9397, 0.342, 0, 0.05, -0.14)
+mesh = SubResource("Mesh_2")
+surface_material_override/0 = SubResource("Mat_1")
+
+[node name="Part3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.24)
+mesh = SubResource("Mesh_3")
+surface_material_override/0 = SubResource("Mat_2")
+
+[node name="Part4" type="MeshInstance3D" parent="Disk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_4")
+surface_material_override/0 = SubResource("Mat_3")
+
+[node name="Part5" type="MeshInstance3D" parent="Disk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_5")
+surface_material_override/0 = SubResource("Mat_4")

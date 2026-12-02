@@ -8,7 +8,7 @@ Diese Datei legt fest, wie Claude in diesem Repository arbeitet. Sie gilt für j
 - **Sprache:** ausschließlich GDScript – kein C#, keine GDExtensions
 - **Renderer:** `gl_compatibility` (Compatibility). Keine Features, die nur in Forward+ oder Mobile funktionieren (z. B. SDFGI, VoxelGI, volumetrischer Nebel, SSR, SSAO).
 - **Zielplattform:** Windows-PC
-- **Hauptszene:** `res://scenes/main.tscn`
+- **Startszene:** `res://ui/main_menu.tscn` (Hauptmenü), Wohnzimmer: `res://scenes/main.tscn`, Antrag: `res://scenes/proposal.tscn`
 
 ## 2. Ordnerstruktur
 
@@ -21,6 +21,9 @@ Diese Datei legt fest, wie Claude in diesem Repository arbeitet. Sie gilt für j
 | `assets/models/` | 3D-Modelle (bevorzugt `.glb`) |
 | `assets/audio/` | Sounds und Musik (bevorzugt `.ogg`) |
 | `ui/` | UI-Szenen (HUD, Menüs) |
+| `data/` | Spieldaten (z. B. `upgrades.json`) |
+| `localization/` | Übersetzungstabelle `texts.csv` (Spalten `keys`, `de`, `en`) |
+| `scripts/autoload/` | Globale Singletons: `Settings` (Optionen), `Game` (Spielzustand), `Sfx` (Sounds + Musik), `Achievements` (Erfolge) |
 
 Neue Dateien kommen immer in den passenden Ordner. Keine Dateien im Projekt-Root außer Projekt- und Doku-Dateien.
 
@@ -50,7 +53,22 @@ Neue Dateien kommen immer in den passenden Ordner. Keine Dateien im Projekt-Root
   DE: Tsd., Mio., Mrd., Bio. – EN: K, M, B, T. Achtung: deutsche „Billion“ = englische „trillion“.
 - Geldbeträge intern als `float` (große Werte bis weit über 10¹²).
 
-## 4b. Game Design
+## 4b. Architektur
+
+- **`Game` (Autoload, `scripts/autoload/game_state.gd`)** hält Geld, Beutel, Upgrade-Stufen und alle daraus berechneten Werte.
+  Andere Skripte lesen Werte von `Game` und reagieren auf seine Signale – sie berechnen keine Upgrade-Effekte selbst.
+- **Erfolge und Bonusfunde** sind ebenfalls datengetrieben (`data/achievements.json`, `data/finds.json`). Erfolge prüfen Zähler über `Game.get_stat()`.
+- **Neue Upgrade-Effekte:** Effekt-Typ in `data/upgrades.json` eintragen, in `Game._recompute()` auswerten, `"implemented": true` setzen.
+- **Krümel** existieren nur als Zahlen im `CrumbField` (Felder-System). Sichtbar ist eine repräsentative Menge per MultiMesh.
+- **Spielstand:** `user://kruemelkrise_save.json`, Autosave alle 30 s und beim Beenden.
+- **Kollisionsebenen:** 1 = Welt, 2 = Spieler.
+- **Zonen:** eigene `CrumbField`-Knoten unter `Zones` in `main.tscn` (`zone`, `vertical_tolerance`, `extra_reach`). Sammeln läuft immer über `Game.collect_at()`, das alle Felder abfragt.
+- **Audio-Busse:** `Music` und `SFX` (`default_bus_layout.tres`), Lautstärken aus `Settings`.
+- **Vorschaubilder:** `xvfb-run godot --rendering-driver opengl3 res://tests/screenshots.tscn` rendert Menü, Zonen und Antrags-Szene nach `user://shots/`.
+- **Balancing-Simulation:** `godot --headless res://tests/balance_sim.tscn -- <Ring-Zone 3|4|5> [Seed] [full]` spielt mit dem echten Code im Zeitraffer durch.
+- **Export (später):** `*.json` und `*.csv` müssen im Export enthalten sein (Export-Filter prüfen).
+
+## 4c. Game Design
 
 - Spielregeln und Grundsatzentscheidungen stehen in `GAME_DESIGN.md` und sind verbindlich.
 - Upgrades sind **datengetrieben**: eine Datendatei, kein eigener Code pro Upgrade.
@@ -67,6 +85,13 @@ Neue Dateien kommen immer in den passenden Ordner. Keine Dateien im Projekt-Root
 - Zeilenenden LF (siehe `.gitattributes`).
 - Arbeit immer auf einem eigenen Branch (`feature/...`, `fix/...`), Übernahme per Pull Request in `main`.
 - Kleine, thematisch saubere Commits mit klarer Nachricht.
+
+## 6a. Automatische Prüfung (GitHub Actions)
+
+- `.github/workflows/godot.yml` läuft bei jedem Push: Import, Rauchtest `tests/smoke_test.tscn`, danach Export Windows + Web.
+- Ein Push gilt erst als fertig, wenn der Check grün ist. Fehler aus dem Log beheben, bevor Lars testet.
+- Neue Systeme bekommen einen Eintrag im Rauchtest.
+- Godot-Version für CI steht in `GODOT_VERSION` im Workflow.
 
 ## 7. Arbeitsweise
 

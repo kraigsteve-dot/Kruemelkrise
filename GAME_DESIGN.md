@@ -8,8 +8,8 @@ Man beginnt mit bloßen Händen und arbeitet sich über absurde Upgrades bis zum
 „Schwarzen Loch in einer Thermoskanne“ hoch.
 
 - **V1:** ein großer Raum, ein Ziel (Ring), ein Ende
-- **V2 (später):** Kampagne mit mehreren Leveln/Orten und Gegenspielern (Kind, Hund)
-- Englischer Titel: **CRUMB CRISIS**
+- **V2 (später):** weitere Locations, frei wählbar – keine Kampagne (siehe unten)
+- Englischer Titel (Arbeitstitel): **CRUMBLE CRISIS** – „Crumble“ allein ist auf Steam vergeben, „Crumb Crisis“ als Game-Jam-Spiel (Stand 02.12.2026)
 
 ## Upgrade-Liste
 
@@ -21,18 +21,88 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
 ## Spielregeln
 
 - **Ring:** liegt zufällig in Zone 3, 4 oder 5 – nie in den ersten Minuten findbar.
+- **Nichts ist vorher sichtbar:** Ring und Fundstücke sieht man nicht beim Herumlaufen. Suchwerkzeuge (F1–F7)
+  geben nur Hinweise (Blitzen an der Zielstelle, Piepen, Pfeil, Leuchtkreis), sichtbar wird der Ring erst, wenn er freigesaugt ist.
+- **Ring freilegen:** entweder gezielt ca. 1.500 Krümel genau an seiner Stelle saugen (ca. 1 Minute, belohnt die Suche)
+  oder warten, bis Helfer sein Feld fast leer geräumt haben (Sicherheitsnetz, damit niemand festhängt).
+- **Erster Fund garantiert** nach 120 Krümeln (10-Cent-Münze) – zeigt ohne Text, dass es Funde gibt.
+- **Fundstücke bringen immer Geld** und erscheinen groß in der Bildmitte mit Modell, Name und Spruch.
 - **Nach dem Fund:** Antrags-Szene + Statistik-Bildschirm, danach optional weiterspielen.
 - **Start (0–5 min):** mühsam per Hand sammeln, Hosentasche mit 20 Krümeln Platz.
   Erstes Upgrade nach 30–60 s, Handsauger nach ca. 5 min.
 - **Beutel:** Geld gibt es erst beim Ausleeren am Mülleimer.
 - **Teuerster Sauger** ist von Anfang an ausgegraut mit Preis sichtbar.
-- **Zonen öffnen sich durch Sauberkeit UND Geld:** ab 0,4 / 1 / 1,8 / 2,5 / 3,1 Mio. gesaugten Krümeln.
+- **Zonen öffnen sich durch Sauberkeit UND Geld:** ab 0,25 / 0,6 / 1,1 / 1,6 / 2,0 Mio. gesaugten Krümeln.
+  Zonen: unter dem Sofa (600 Tsd.), zwischen den Kissen (300 Tsd.), hinter der Heizung (400 Tsd.),
+  oben auf dem Regal (300 Tsd.), unter dem Teppichrand (400 Tsd.). Zusammen mit dem Teppich 5 Mio. Krümel.
   Krümel in Zone n sind 2ⁿ-mal so viel wert.
+- **Grafikstil:** schlichter Low-Poly-Look aus Grundformen, kräftige Farben, keine Texturen auf Objekten.
+- **Tastenbelegung:** E = Ausleeren/Interagieren, T = Turbo, Q = Espresso, Tab = Shop.
 - **Spieltempo-Regel:** Geld darf absurd eskalieren, der Krümel-Durchsatz (Krümel pro Sekunde) bleibt begrenzt.
   Sonst ist der Raum in Minuten leer (Ergebnis der Balancing-Simulation vom 01.12.2026).
-- **Balancing-Stand:** Simulation ergibt Handsauger nach ca. 4,5 min, Nass-Trocken-Sauger nach ca. 1 h,
-  Ring nach ca. 2,9 h (Zone 3), 3,4 h (Zone 4), 4,3 h (Zone 5).
+- **Balancing-Stand (Simulation 02.12.2026 mit echtem Spielcode, `tests/balance_sim.tscn`):**
+  Bot klickt 4×/s, sammelt 75 % der Zeit, kauft immer das günstigste Upgrade.
+  Handsauger nach 4–5 min, Nass-Trocken-Sauger ca. 50 min, Wagenheber ca. 1:50 h,
+  Ring nach ca. 3:20 h (Zone 3), 3:50 h (Zone 4), 4:20 h (Zone 5),
+  Schwarzes Loch ca. 4:50 h, Raum komplett leer ca. 5:20 h, insgesamt ca. 31 Bio. Münzen verdient.
+- **Wichtig:** Krümel sind endlich (5 Mio.), also ist auch das Geld endlich. Späte Preise müssen zur
+  erreichbaren Geldmenge passen – nach Änderungen an Preisen/Werten immer die Simulation laufen lassen.
 - **Zielspielzeit:** 3–5 Stunden bis zum Ring.
+
+## Erfolge und Bonusfunde
+
+- **40 Erfolge** in `data/achievements.json` (Krümel-Meilensteine, Werkzeuge, Funde, Boosts, Spielzeit, Ring).
+  Freischalten über Zähler in `Game.get_stat()`, Meldung oben im HUD, gespeichert im Spielstand.
+- **20 Bonusfunde** in `data/finds.json`: Münzen, Pfand, Müll (Socke, Lego, Plektrum, Fernbedienung …) und Raritäten.
+  - Chance: 1 Fund pro ca. 4.000 von Hand/Sauger gesammelten Krümeln (Helfer finden nichts).
+  - Wert = Krümel-Gegenwert × aktueller Krümelwert, wächst also mit dem Spiel mit.
+  - Alle Funde zahlen (+25 % je Stufe Pfand-Profi), Schatzsucher-Hut verdoppelt die Fundchance.
+- **Goldkrümel (Glückssocke):** 1 % pro Stufe, bringen das 25-Fache.
+
+## Antrags-Szene (Phase 4)
+
+Ablauf, wenn der Ring gefunden wird (Texte `PROPOSAL_*` in `texts.csv`):
+
+1. Spiel stoppt, Kamera zoomt langsam auf eine glitzernde Stelle im Teppich: *„Da! Zwischen den Krümeln glitzert etwas …“*
+2. Großer Schriftzug **„DER RING!“**, Musik-Stinger.
+3. Kurze Textfolge auf schwarzem Hintergrund, je 2–3 Sekunden, per Klick weiter:
+   - *Du pustest die letzten Krümel weg. Er ist unversehrt.*
+   - *Es klingelt. Dein Schatz ist zu früh.* (Türklingel-Sound, Figur kommt herein)
+   - *Du gehst auf ein Knie. Mitten auf dem saubersten Teppich der Stadt.*
+   - *„Willst du …“*
+   - *„… ist das da ein Schwarzes Loch in einer Thermoskanne?“* (nur wenn gekauft, sonst überspringen)
+   - *Die Antwort: Ja!*
+   - **Krise bewältigt.**
+   - **Die Figur, die den Antrag bekommt,** ist jedes Mal zufällig: Mann oder Frau, helle bis dunkle Haut,
+     helle bis dunkle Haare, verschiedene Frisuren und Outfits. Texte bleiben geschlechtsneutral („dein Schatz“).
+4. **Statistik-Bildschirm:** Spielzeit, gesammelte Krümel, verdiente Münzen, Ausleerungen, Bonusfunde, gekaufte Upgrades, Erfolge x/40.
+5. Button **„Weiterspielen“**: zurück ins Wohnzimmer, alle restlichen Krümel und Upgrades bleiben (für das Schwarze Loch).
+
+## V2: Weitere Locations
+
+Das Wohnzimmer bleibt die Basis. Weitere Locations sind frei wählbar und **zu 99 % gleich**:
+gleiche Upgrades, gleicher Ablauf, ähnliche Spieldauer. Jede Location ändert nur:
+
+- **Optik und Zonen-Geografie** (das eigentliche Besondere jedes Ortes)
+- **Krümelsorte**, **Zielobjekt** und **Fundliste**
+- höchstens **ein kleines Extra**, nur wo es sich wirklich anbietet
+
+Entschieden (01.12.2026): **keine Kampagne, keine Spezialisierungen.** Wiederspielwert über Locations,
+Zufallsposition des Ziels, Funde/Erfolge sammeln und Bestzeiten.
+
+| Location | Statt Krümel | Ziel | Zonen (Beispiele) | Funde (Beispiele) | Extra |
+|---|---|---|---|---|---|
+| 🍿 **Kinosaal** | Popcorn, Nachos, Gummibärchen | Autoschlüssel | unter den Sitzen, zwischen den Polstern, hintere Reihen/Loge, vor/hinter der Leinwand, Projektorraum | 3D-Brille, Kinoticket, Handy, Strohhalm | keins |
+| ⭐ **Roter Teppich** (Premiere) | Glitzer, Konfetti, Häppchen | Diamant-Ohrring eines Stars | Absperrungen, Fotowand, Treppe, Pressebereich | Autogrammkarte, Presseausweis, falsche Wimper, Champagnerkorken | Paparazzi-Blitzlicht |
+| 🏨 **Grand Hotel** (Lobby) | Croissant-Krümel, Zuckertütchen | Schlüsselkarte der Präsidentensuite | unter dem Empfang, Sessel, Gepäckecke, Aufzug | Hotelseife, Trinkgeld, Minibar-Fläschchen, „Bitte nicht stören“-Schild | Kofferwagen verteilt neue Krümel |
+| 🧸 **Kinderzimmer** | Kekskrümel, Glitzer, Knete | Milchzahn (Zahnfee kommt heute Nacht) | unter dem Bett, Spielzeugkiste, Bällebad, Kuscheltier-Berg | Murmel, Sammelkarte, Dinofigur, Pflaster | Lego verstopft den Sauger |
+| ✈️ **Flugzeugkabine** | Erdnüsse, Brezeln, Salzstangen | Bordkarte für den Anschlussflug | unter den Sitzen, Gepäckfächer, Bordküche, Cockpit-Tür | Kopfhörer, Spucktüte (unbenutzt), Flugmeilen-Karte | Turbulenzen verschieben Krümel |
+| 🧞 **Fliegender Teppich** (Märchen aus 1001 Nacht) | Datteln, Pistazienschalen, Sesam, Goldstaub | Wunderlampe | Fransen, Eck-Quasten, Muster in der Mitte | Basar-Münzen, Flöte, Gewürzsäckchen, Wunschzettel | keins – Ausblick über die Märchenstadt; Abschluss-Ort |
+
+**Wichtig beim fliegenden Teppich:** nur das frei nutzbare Märchen, **nichts aus der Disney-Version**
+(keine Figuren, Namen, Designs oder Farben, die daran erinnern).
+
+Reserve: Schloss-Ballsaal nach dem Ball (Ziel: gläserner Schuh), Disco (Ziel: Garderobenmarke).
 
 ## Grundsatzentscheidungen (01.12.2026)
 
@@ -47,11 +117,11 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
 
 ## Fahrplan
 
-- **Phase 0 – Planung:** Konzept ✅, Upgrades ✅, Entscheidungen ✅, Balancing-Simulation ⬜
-- **Phase 1 – Fundament:** Übersetzung DE/EN, Zahlenanzeige, Speicherstand, Upgrade-Daten, Felder-System, Ich-Perspektive
-- **Phase 2 – Kern:** Hände → Hosentasche → Mülleimer → Geld, erste Werkzeuge. Meilenstein: Machen die ersten 5 Minuten Spaß?
-- **Phase 3 – Alle Upgrades:** Shop, Helfer, Boosts
+- **Phase 0 – Planung:** Konzept ✅, Upgrades ✅, Entscheidungen ✅, Balancing-Simulation ✅
+- **Phase 1 – Fundament:** Übersetzung DE/EN, Zahlenanzeige, Speicherstand, Upgrade-Daten, Felder-System, Ich-Perspektive ✅ (Version 0.2.0, ungetestet)
+- **Phase 2 – Kern:** Hände → Hosentasche → Mülleimer → Geld, erste Werkzeuge ✅ gebaut (Version 0.2.0) – Meilenstein offen: Machen die ersten 5 Minuten Spaß?
+- **Phase 3 – Alle Upgrades:** Shop ✅, Helfer ✅, Boosts ✅ – offen: Bello, Schnellverschluss; sichtbar bisher nur Robbies
 - **Phase 4 – Ringsuche & Ende:** Zonen, Suchwerkzeuge, Ring, Antrags-Szene, Statistik
-- **Phase 5 – Feinschliff:** Sounds, Effekte, Erfolge
+- **Phase 5 – Feinschliff:** Sounds ✅, Effekte, Erfolge ✅ (System + 40 Erfolge), Bonusfunde ✅
 - **Phase 6 – Testen & Balancing**
 - **Danach:** englische Version, ggf. Steam-Seite, V2

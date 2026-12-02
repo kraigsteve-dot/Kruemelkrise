@@ -1,0 +1,285 @@
+{
+ "version": 1,
+ "achievements": [
+  {
+   "id": "first_crumb",
+   "stat": "crumbs",
+   "key": null,
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "crumbs_100",
+   "stat": "crumbs",
+   "key": null,
+   "threshold": 100,
+   "hidden": false
+  },
+  {
+   "id": "crumbs_10k",
+   "stat": "crumbs",
+   "key": null,
+   "threshold": 10000,
+   "hidden": false
+  },
+  {
+   "id": "crumbs_100k",
+   "stat": "crumbs",
+   "key": null,
+   "threshold": 100000,
+   "hidden": false
+  },
+  {
+   "id": "crumbs_1m",
+   "stat": "crumbs",
+   "key": null,
+   "threshold": 1000000,
+   "hidden": false
+  },
+  {
+   "id": "crumbs_3m",
+   "stat": "crumbs",
+   "key": null,
+   "threshold": 3000000,
+   "hidden": false
+  },
+  {
+   "id": "clicks_500",
+   "stat": "clicks",
+   "key": null,
+   "threshold": 500,
+   "hidden": false
+  },
+  {
+   "id": "first_payout",
+   "stat": "bag_emptied",
+   "key": null,
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "payouts_100",
+   "stat": "bag_emptied",
+   "key": null,
+   "threshold": 100,
+   "hidden": false
+  },
+  {
+   "id": "payouts_1000",
+   "stat": "bag_emptied",
+   "key": null,
+   "threshold": 1000,
+   "hidden": false
+  },
+  {
+   "id": "bag_full",
+   "stat": "bag_filled",
+   "key": null,
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "earned_1k",
+   "stat": "total_earned",
+   "key": null,
+   "threshold": 1000,
+   "hidden": false
+  },
+  {
+   "id": "earned_1m",
+   "stat": "total_earned",
+   "key": null,
+   "threshold": 1000000,
+   "hidden": false
+  },
+  {
+   "id": "earned_1b",
+   "stat": "total_earned",
+   "key": null,
+   "threshold": 1000000000,
+   "hidden": false
+  },
+  {
+   "id": "earned_1t",
+   "stat": "total_earned",
+   "key": null,
+   "threshold": 1000000000000,
+   "hidden": false
+  },
+  {
+   "id": "tool_brush",
+   "stat": "upgrade",
+   "key": "W1",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "tool_vacuum",
+   "stat": "upgrade",
+   "key": "W3",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "tool_wetdry",
+   "stat": "upgrade",
+   "key": "W4b",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "tool_leaf",
+   "stat": "upgrade",
+   "key": "W7",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "tool_blackhole",
+   "stat": "upgrade",
+   "key": "W10",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "robbie",
+   "stat": "upgrade",
+   "key": "H2",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "mothership",
+   "stat": "upgrade",
+   "key": "H8",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "portal",
+   "stat": "upgrade",
+   "key": "B9",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "crumb_standard",
+   "stat": "upgrade",
+   "key": "K8",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "viral",
+   "stat": "upgrade",
+   "key": "X4",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "upgrades_10",
+   "stat": "upgrades_bought",
+   "key": null,
+   "threshold": 10,
+   "hidden": false
+  },
+  {
+   "id": "upgrades_100",
+   "stat": "upgrades_bought",
+   "key": null,
+   "threshold": 100,
+   "hidden": false
+  },
+  {
+   "id": "first_find",
+   "stat": "finds",
+   "key": null,
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "finds_100",
+   "stat": "finds",
+   "key": null,
+   "threshold": 100,
+   "hidden": false
+  },
+  {
+   "id": "find_sock",
+   "stat": "find",
+   "key": "sock",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "find_remote",
+   "stat": "find",
+   "key": "remote",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "find_earring",
+   "stat": "find",
+   "key": "earring",
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "find_ex",
+   "stat": "find",
+   "key": "ex_number",
+   "threshold": 1,
+   "hidden": true
+  },
+  {
+   "id": "gold_crumb",
+   "stat": "gold_crumbs",
+   "key": null,
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "turbo",
+   "stat": "turbo_used",
+   "key": null,
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "espresso_10",
+   "stat": "espresso_used",
+   "key": null,
+   "threshold": 10,
+   "hidden": false
+  },
+  {
+   "id": "mother_1",
+   "stat": "mother_events",
+   "key": null,
+   "threshold": 1,
+   "hidden": false
+  },
+  {
+   "id": "mother_5",
+   "stat": "mother_events",
+   "key": null,
+   "threshold": 5,
+   "hidden": false
+  },
+  {
+   "id": "playtime_1h",
+   "stat": "play_time",
+   "key": null,
+   "threshold": 3600,
+   "hidden": false
+  },
+  {
+   "id": "ring",
+   "stat": "ring_found",
+   "key": null,
+   "threshold": 1,
+   "hidden": false
+  }
+ ]
+}

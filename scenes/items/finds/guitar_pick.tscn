@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_0"]
+albedo_color = Color(1, 0.55, 0.15, 1)
+metallic = 0
+roughness = 0.3
+
+[sub_resource type="PrismMesh" id="Mesh_0"]
+left_to_right = 0.5
+size = Vector3(0.03, 0.033, 0.0012)
+
+[sub_resource type="SphereMesh" id="Mesh_1"]
+radius = 0.0105
+height = 0.021
+radial_segments = 10
+rings = 6
+
+[node name="guitar_pick" type="Node3D"]
+
+[node name="Part0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+mesh = SubResource("Mesh_0")
+surface_material_override/0 = SubResource("Mat_0")
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.4, 0, 0, 0, 0.06, 0, 0, 0, 1, 0, 0, -0.004)
+mesh = SubResource("Mesh_1")
+surface_material_override/0 = SubResource("Mat_0")
