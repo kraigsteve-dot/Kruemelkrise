@@ -62,10 +62,10 @@ size = Vector3(0.12, 0.6, 1.4)
 size = Vector3(0.12, 0.6, 1.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7"]
-size = Vector3(1.2, 2.1, 0.4)
+size = Vector3(0.6, 2.1, 0.95)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
-size = Vector3(1.2, 2.1, 0.4)
+size = Vector3(0.6, 2.1, 0.95)
 
 [sub_resource type="BoxMesh" id="BoxMesh_carpet"]
 size = Vector3(18, 0.02, 14)
@@ -199,7 +199,7 @@ surface_material_override/0 = ExtResource("10_radiator")
 shape = SubResource("BoxShape3D_6")
 
 [node name="Bookshelf" type="StaticBody3D" parent="Room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 1.05, -2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.7, 1.05, -2.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Room/Bookshelf"]
 mesh = SubResource("BoxMesh_7")
@@ -291,13 +291,13 @@ visual_per_cell = 12
 random_seed = 4714
 
 [node name="ZoneShelf" type="Node3D" parent="Zones"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 2.11, -2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.7, 2.11, -2.5)
 script = ExtResource("5_field")
 field_id = "z4_shelf"
 zone = 4
 vertical_tolerance = 0.7
 extra_reach = 0.4
-size = Vector2(1.1, 0.35)
+size = Vector2(0.5, 0.85)
 cell_size = 0.15
 total_crumbs = 300000
 visual_per_cell = 12

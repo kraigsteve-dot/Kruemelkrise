@@ -182,17 +182,17 @@ func _build_brush() -> void:
 
 func _build_ladder() -> void:
 	_ladder = Node3D.new()
-	# Lehnt an der breiten Seite des Regals (Front zeigt Richtung Teppich, +z).
-	_ladder.position = Vector3(-13.7, 0, -1.78)
+	# Lehnt an der Front des Regals (zeigt ins Zimmer, +x).
+	_ladder.position = Vector3(-12.9, 0, -2.5)
 	add_child(_ladder)
 	var frame: Node3D = Node3D.new()
-	frame.rotation = Vector3(deg_to_rad(-14), 0, 0)
+	frame.rotation = Vector3(0, 0, deg_to_rad(14))
 	_ladder.add_child(frame)
 	var wood: Color = Color(0.82, 0.68, 0.45)
-	for x in [-0.22, 0.22]:
-		_box(frame, Vector3(0.05, 2.0, 0.05), Vector3(x, 1.0, 0), wood)
+	for z in [-0.22, 0.22]:
+		_box(frame, Vector3(0.05, 2.0, 0.05), Vector3(0, 1.0, z), wood)
 	for k in 6:
-		_box(frame, Vector3(0.44, 0.04, 0.05), Vector3(0, 0.3 + k * 0.3, 0), wood)
+		_box(frame, Vector3(0.05, 0.04, 0.44), Vector3(0, 0.3 + k * 0.3, 0), wood)
 	_ladder.scale = Vector3.ZERO
 	_ladder.hide()
 
