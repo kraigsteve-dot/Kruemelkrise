@@ -12,25 +12,50 @@ const WOOD_DARK: Color = Color(0.36, 0.24, 0.16)
 const WOOD_LIGHT: Color = Color(0.78, 0.6, 0.4)
 
 var _clock_hand: Node3D
+var _flutter: Array[Node3D] = []   # Pflanzen und Vorhänge, die beim Triebwerk flattern
+var _flutter_time: float = 0.0
+
+
+## Datei mit den Möbeln dieses Ortes (V2: andere Orte = andere Datei).
+@export_file("*.json") var location_file: String = "res://data/locations/wohnzimmer.json"
+
+var _location: Dictionary = {}
 
 
 func _ready() -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(location_file))
+	_location = parsed if parsed is Dictionary else {}
 	_build_ceiling()
 	_build_window()
-	_build_tv()
-	_build_side_table()
-	_build_plant(Vector3(13.2, 0, -10.3))
-	_build_plant(Vector3(-13.2, 0, 10.3))
-	_build_plant(Vector3(13.2, 0, 8.4))
-	_build_plant(Vector3(-13.2, 0, -10.3))
-	for lamp_pos in [Vector3(-8, 0, -5), Vector3(8, 0, -5), Vector3(-8, 0, 5), Vector3(8, 0, 5)]:
-		_build_ceiling_lamp(lamp_pos)
+	_build_props()
 	_build_pictures()
 	_build_clock()
-	_build_lounge()
-	_build_corner_office()
-	_build_misc()
 	_dress_room_furniture()
+
+
+## Stellt alle Möbel aus der Ortsdatei auf.
+func _build_props() -> void:
+	for item in _location.get("props", []):
+		var d: Dictionary = item
+		var pos: Vector3 = _vec3(d.get("pos", [0, 0, 0]))
+		var node: Node3D = _kenney(String(d["model"]), pos, float(d.get("scale", K_SCALE)), deg_to_rad(float(d.get("rot_deg", 0.0))))
+		if d.has("solid"):
+			_solid(_vec3(d["solid"]), _vec3(d.get("solid_center", [pos.x, 0, pos.z])))
+		if bool(d.get("flutter", false)):
+			_flutter.append(node)
+		if d.has("light"):
+			var l: Dictionary = d["light"]
+			var light: OmniLight3D = OmniLight3D.new()
+			var c: Array = l.get("color", [1, 1, 1])
+			light.light_color = Color(float(c[0]), float(c[1]), float(c[2]))
+			light.light_energy = float(l.get("energy", 0.5))
+			light.omni_range = float(l.get("range", 5.0))
+			light.position = pos + _vec3(l.get("offset", [0, 0, 0]))
+			add_child(light)
+
+
+static func _vec3(a: Array) -> Vector3:
+	return Vector3(float(a[0]), float(a[1]), float(a[2]))
 
 
 ## Sofa und Regal aus main.tscn bekommen Kenney-Modelle; die Kollision (und damit Zonen,
@@ -43,19 +68,26 @@ func _dress_room_furniture() -> void:
 		var mesh: Node3D = room.get_node_or_null(part + "/Mesh")
 		if mesh != null:
 			mesh.visible = false
-	var seat: Node3D = room.get_node_or_null("SofaSeat")
-	if seat != null:
-		# Sitz-Mitte liegt bei y 0,225 und z -10,4; die Sofa-Fläche reicht bis zur Lehne (z -11,0).
-		_kenney("loungeDesignSofa", Vector3(0, -0.225, -0.06), K_SCALE * 1.02, 0.0, seat)
-	var shelf: Node3D = room.get_node_or_null("Bookshelf")
-	if shelf != null:
-		# Regal steht an der Westwand und zeigt ins Zimmer (+x); Mitte liegt bei y 1,05.
-		_kenney("bookcaseOpen", Vector3(0, -1.05, 0), 2.39, PI * 0.5, shelf)
+	var dress: Dictionary = _location.get("furniture_dress", {})
+	for key in [["sofa", "SofaSeat"], ["shelf", "Bookshelf"]]:
+		var target: Node3D = room.get_node_or_null(key[1])
+		if target == null or not dress.has(key[0]):
+			continue
+		var d: Dictionary = dress[key[0]]
+		_kenney(String(d["model"]), _vec3(d.get("offset", [0, 0, 0])), float(d.get("scale", K_SCALE)), deg_to_rad(float(d.get("rot_deg", 0.0))), target)
 
 
 func _process(delta: float) -> void:
 	if _clock_hand != null:
 		_clock_hand.rotation.z -= delta * 0.1
+	# Ab dem Flugzeugtriebwerk flattern Pflanzen und Vorhänge
+	var strength: float = 0.0
+	if Game.player_sucking and Game.tool_mode == "vacuum" and Game.tool_tier >= 10:
+		strength = 0.18 if Game.tool_tier >= 11 else 0.1
+	_flutter_time += delta
+	for n in _flutter:
+		var target: float = sin(_flutter_time * 9.0 + n.position.x) * strength
+		n.rotation.z = lerpf(n.rotation.z, target, clampf(delta * 6.0, 0.0, 1.0))
 
 
 # ---------------------------------------------------------------------------
@@ -156,19 +188,6 @@ func _solid(size: Vector3, pos: Vector3) -> void:
 func _build_ceiling() -> void:
 	# Decke wirft keinen Schatten, sonst wäre das Fensterlicht weg.
 	_box(self, Vector3(28.4, 0.2, 22.4), Vector3(0, 3.1, 0), Color(0.96, 0.94, 0.9), false)
-	# Hängelampe über dem Teppich (das Licht selbst ist CeilingLight in main.tscn)
-	_kenney("lampSquareCeiling", Vector3(0, 3.0 - 0.23 * K_SCALE, 0), K_SCALE)
-
-
-## Weitere Hängelampen, damit der große Raum überall Licht hat.
-func _build_ceiling_lamp(pos: Vector3) -> void:
-	_kenney("lampSquareCeiling", Vector3(pos.x, 3.0 - 0.23 * K_SCALE, pos.z), K_SCALE)
-	var light: OmniLight3D = OmniLight3D.new()
-	light.light_color = Color(1.0, 0.9, 0.75)
-	light.light_energy = 0.45
-	light.omni_range = 9.0
-	light.position = Vector3(pos.x, 2.3, pos.z)
-	add_child(light)
 
 
 func _build_window() -> void:
@@ -188,72 +207,11 @@ func _build_window() -> void:
 	# Vorhänge links und rechts
 	var curtain: Color = Color(0.85, 0.45, 0.35)
 	for z in [0.45, 2.55]:
-		_box(self, Vector3(0.05, 1.7, 0.35), Vector3(x - 0.08, 1.75, z), curtain)
-
-
-func _build_tv() -> void:
-	# Fernsehschrank an der Südwand, Fernseher darauf, Lautsprecher daneben (schauen zum Sofa)
-	var cab: Node3D = _kenney("cabinetTelevision", Vector3(0, 0, 10.62), K_SCALE, PI)
-	_kenney("televisionModern", Vector3(0, 0.31 * K_SCALE, 10.68), K_SCALE, PI)
-	for x in [-2.3, 2.3]:
-		_kenney("speaker", Vector3(x, 0, 10.65), K_SCALE, PI)
-	_solid(Vector3(1.9, 1.8, 0.6), Vector3(0, 0.9, 10.62))
-	for x in [-2.3, 2.3]:
-		_solid(Vector3(0.4, 1.5, 0.4), Vector3(x, 0.75, 10.65))
-	cab.name = "TvCabinet"
-
-
-func _build_side_table() -> void:
-	# Beistelltisch rechts vom Sofa mit Tischlampe
-	_kenney("sideTable", Vector3(1.95, 0, -10.45), 1.8)
-	_kenney("lampRoundTable", Vector3(1.85, 0.38 * 1.8, -10.45), 2.0)
-	var lamp: OmniLight3D = OmniLight3D.new()
-	lamp.light_color = Color(1.0, 0.8, 0.55)
-	lamp.light_energy = 0.7
-	lamp.omni_range = 2.5
-	lamp.position = Vector3(1.85, 1.1, -10.45)
-	add_child(lamp)
-	_solid(Vector3(0.95, 0.7, 0.45), Vector3(1.95, 0.35, -10.45))
-	# Stehlampe links vom Sofa
-	_kenney("lampRoundFloor", Vector3(-4.2, 0, -10.6), K_SCALE)
-	_solid(Vector3(0.4, 2.0, 0.4), Vector3(-4.2, 1.0, -10.6))
-
-
-func _build_plant(pos: Vector3, scale_f: float = 1.0) -> void:
-	_kenney("pottedPlant", pos, 2.6 * scale_f)
-	_solid(Vector3(0.6, 1.4, 0.6) * scale_f, pos + Vector3(0, 0.7, 0))
-
-
-## Leseecke vor dem Fernseher: zwei Sessel, Couchtisch (zwischen Teppichrand und TV)
-func _build_lounge() -> void:
-	_kenney("loungeChairRelax", Vector3(-3.4, 0, 8.9), K_SCALE, PI)
-	_kenney("loungeChairRelax", Vector3(3.4, 0, 8.9), K_SCALE, PI)
-	_kenney("tableCoffee", Vector3(0, 0, 8.9), K_SCALE)
-	_kenney("radio", Vector3(0.2, 0.23 * K_SCALE, 8.9), 1.6)
-	for x in [-3.4, 3.4]:
-		_solid(Vector3(1.15, 1.2, 1.5), Vector3(x, 0.6, 8.9))
-	_solid(Vector3(1.5, 0.55, 0.95), Vector3(0, 0.27, 8.9))
-
-
-## Schreibtischecke im Nordosten
-func _build_corner_office() -> void:
-	_kenney("desk", Vector3(10.6, 0, -10.35), K_SCALE)
-	_kenney("computerScreen", Vector3(10.6, 0.38 * K_SCALE, -10.55), K_SCALE)
-	_kenney("chairDesk", Vector3(10.6, 0, -9.4), K_SCALE, PI)
-	_kenney("plantSmall2", Vector3(11.3, 0.38 * K_SCALE, -10.5), K_SCALE)
-	_solid(Vector3(1.7, 0.9, 1.3), Vector3(10.6, 0.45, -10.35))
-
-
-## Kleinkram: Garderobe an der Tür, Umzugskartons, Teddy auf dem Sessel
-func _build_misc() -> void:
-	_kenney("coatRackStanding", Vector3(-9.4, 0, 10.5), K_SCALE)
-	_solid(Vector3(0.6, 1.8, 0.6), Vector3(-9.4, 0.9, 10.5))
-	_kenney("cardboardBoxClosed", Vector3(-12.6, 0, 8.6), K_SCALE, 0.3)
-	_kenney("cardboardBoxClosed", Vector3(-12.2, 0, 9.3), K_SCALE, -0.2)
-	_kenney("cardboardBoxOpen", Vector3(-11.6, 0, 8.7), K_SCALE, 0.6)
-	_kenney("cardboardBoxClosed", Vector3(-12.4, 0.28 * K_SCALE, 8.95), K_SCALE * 0.9, 0.8)
-	_solid(Vector3(1.8, 1.2, 1.5), Vector3(-12.1, 0.6, 8.9))
-	_kenney("bear", Vector3(3.4, 0.45, 8.75), 1.4)
+		var pivot: Node3D = Node3D.new()
+		pivot.position = Vector3(x - 0.08, 2.6, z)   # oben aufgehängt
+		add_child(pivot)
+		_box(pivot, Vector3(0.05, 1.7, 0.35), Vector3(0, -0.85, 0), curtain)
+		_flutter.append(pivot)
 
 
 func _build_pictures() -> void:

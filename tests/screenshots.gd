@@ -142,6 +142,24 @@ func _run() -> void:
 	main.get_node("HUD").show()
 	await _frames(40)
 	await _shot("06b_search_tools")
+	# Große Sauger: Laubsauger-Wirbel und Schwarzes Loch
+	Game.levels["W7"] = 1
+	Game._recompute()
+	Game.upgrade_bought.emit("W7", 1)
+	main.get_node("HUD").hide()
+	player.global_position = Vector3(0, 0.05, 2.0)
+	player.rotation = Vector3.ZERO
+	player.get_node("Head").rotation.x = deg_to_rad(-45)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.action_press("collect")
+	await _frames(40)
+	await _shot("06d_leafblower")
+	Game.levels["W10"] = 1
+	Game._recompute()
+	Game.upgrade_bought.emit("W10", 1)
+	await _frames(40)
+	await _shot("06e_blackhole")
+	Input.action_release("collect")
 	cam.current = true
 	main.get_node("HUD").hide()
 	Game.ring_state = "hidden"

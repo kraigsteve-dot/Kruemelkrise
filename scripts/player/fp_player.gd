@@ -12,6 +12,9 @@ var _click_timer: float = 0.0
 var _vacuum_accum: float = 0.0
 var _last_collect_point: Vector3 = Vector3.ZERO
 var _crumb_fx: CPUParticles3D
+var _wind_fx: CPUParticles3D
+var _wind_mat: StandardMaterial3D
+var _camera: Camera3D
 var _fx_time: float = 0.0
 
 @onready var _head: Node3D = $Head
@@ -24,6 +27,10 @@ func _ready() -> void:
 	Settings.changed.connect(func() -> void: mouse_sensitivity = 0.0025 * Settings.mouse_sensitivity)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_build_crumb_fx()
+	_build_wind_fx()
+	_camera = $Head/Camera3D
+	_camera.fov = Settings.fov
+	Settings.changed.connect(func() -> void: _camera.fov = Settings.fov)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -32,7 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion: InputEventMouseMotion = event
 		rotate_y(-motion.relative.x * mouse_sensitivity)
-		_head.rotate_x(-motion.relative.y * mouse_sensitivity)
+		_head.rotate_x(-motion.relative.y * mouse_sensitivity * (-1.0 if Settings.invert_y else 1.0))
 		_head.rotation.x = clampf(_head.rotation.x, deg_to_rad(-85.0), deg_to_rad(85.0))
 	elif event is InputEventMouseButton and event.is_pressed() and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		# Erster Klick nach Esc holt nur die Maus zurück, sammelt aber nicht.
@@ -41,6 +48,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact"):
 		if Game.ring_nearby:
 			Game.collect_ring()
+		elif Game.stuck_robbie_nearby:
+			var swarm: Node = get_tree().get_first_node_in_group("robbie_swarm")
+			if swarm != null:
+				swarm.free_robbie()
 		elif Game.can_empty_here():
 			Game.empty_bag()
 	elif event.is_action_pressed("turbo"):
@@ -66,10 +77,13 @@ func _physics_process(delta: float) -> void:
 	_fx_time = maxf(0.0, _fx_time - delta)
 	_crumb_fx.emitting = _fx_time > 0.0
 	_update_aim_hint()
+	Game.player_sucking = false
 	if Game.ui_open or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		_vacuum_accum = 0.0
+		_update_big_vacuum_fx()
 		return
 	_handle_collecting(delta)
+	_update_big_vacuum_fx()
 
 
 func _handle_collecting(delta: float) -> void:
@@ -77,6 +91,7 @@ func _handle_collecting(delta: float) -> void:
 		if not Input.is_action_pressed("collect"):
 			_vacuum_accum = 0.0
 			return
+		Game.player_sucking = true
 		_vacuum_accum += Game.current_vacuum_rate() * delta
 		var whole: int = int(_vacuum_accum)
 		if whole <= 0:
@@ -86,6 +101,7 @@ func _handle_collecting(delta: float) -> void:
 	else:
 		if Input.is_action_just_pressed("collect") and _click_timer <= 0.0:
 			_click_timer = click_cooldown
+			Game.player_sucking = true
 			Game.register_click()
 			_collect(Game.per_action)
 
@@ -165,3 +181,61 @@ func _show_crumb_fx(point: Vector3) -> void:
 		_crumb_fx.amount = wanted
 	_fx_time = 0.15
 	_crumb_fx.emitting = true
+
+
+# ---------------------------------------------------------------------------
+# Große Sauger: Luftwirbel (ab Laubsauger), Bildwackeln (ab Triebwerk),
+# Schwarzes Loch zieht Krümel aus großer Entfernung an
+# ---------------------------------------------------------------------------
+
+func _build_wind_fx() -> void:
+	_wind_fx = CPUParticles3D.new()
+	_wind_fx.top_level = true
+	var quad: QuadMesh = QuadMesh.new()
+	quad.size = Vector2(0.04, 0.22)
+	_wind_mat = StandardMaterial3D.new()
+	_wind_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_wind_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_wind_mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	_wind_mat.albedo_color = Color(1, 1, 1, 0.5)
+	quad.material = _wind_mat
+	_wind_fx.mesh = quad
+	_wind_fx.amount = 60
+	_wind_fx.lifetime = 0.7
+	_wind_fx.emitting = false
+	_wind_fx.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	_wind_fx.gravity = Vector3(0, 1.5, 0)
+	_wind_fx.initial_velocity_min = 0.1
+	_wind_fx.initial_velocity_max = 0.4
+	_wind_fx.radial_accel_min = -9.0
+	_wind_fx.radial_accel_max = -6.0
+	_wind_fx.tangential_accel_min = 6.0
+	_wind_fx.tangential_accel_max = 9.0
+	_wind_fx.particle_flag_align_y = true
+	add_child(_wind_fx)
+
+
+func _update_big_vacuum_fx() -> void:
+	var tier: int = Game.tool_tier
+	var active: bool = Game.player_sucking and Game.tool_mode == "vacuum" and tier >= 8 and _ray.is_colliding()
+	_wind_fx.emitting = active
+	if active:
+		var hole: bool = tier >= 11
+		_wind_fx.global_position = _ray.get_collision_point() + Vector3(0, 0.05, 0)
+		_wind_fx.emission_sphere_radius = 5.0 if hole else Game.tool_radius * 1.4
+		_wind_fx.radial_accel_min = -22.0 if hole else -9.0
+		_wind_fx.radial_accel_max = -16.0 if hole else -6.0
+		_wind_mat.albedo_color = Color(0.45, 0.2, 0.7, 0.55) if hole else Color(1, 1, 1, 0.5)
+	# Ab dem Triebwerk wackelt das Bild ein wenig
+	var shake: float = 0.0
+	if Game.player_sucking and Game.tool_mode == "vacuum":
+		if tier >= 11:
+			shake = 0.018
+		elif tier >= 10:
+			shake = 0.01
+	if shake > 0.0:
+		_camera.h_offset = randf_range(-shake, shake)
+		_camera.v_offset = randf_range(-shake, shake)
+	elif _camera.h_offset != 0.0 or _camera.v_offset != 0.0:
+		_camera.h_offset = 0.0
+		_camera.v_offset = 0.0

@@ -104,3 +104,45 @@ jobs:
         with:
           name: Kruemelkrise-Web
           path: build/web
+
+  itch:
+    name: Auf itch.io hochladen (nur main)
+    # Läuft nur auf main und nur, wenn Lars den Schlüssel BUTLER_API_KEY (Secret)
+    # und das Ziel ITCH_GAME (Variable, z. B. "lars/kruemelkrise") hinterlegt hat.
+    needs: export
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+      ITCH_GAME: ${{ vars.ITCH_GAME }}
+    steps:
+      - name: Prüfen, ob itch.io eingerichtet ist
+        id: setup
+        run: |
+          if [ -n "$BUTLER_API_KEY" ] && [ -n "$ITCH_GAME" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "itch.io noch nicht eingerichtet (BUTLER_API_KEY / ITCH_GAME fehlen) – Upload übersprungen."
+          fi
+
+      - name: Builds holen
+        if: steps.setup.outputs.ready == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          path: builds
+
+      - name: Butler installieren
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          curl -sL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler
+          chmod +x butler/butler
+          ./butler/butler -V
+
+      - name: Hochladen
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          VERSION="$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
+          ./butler/butler push builds/Kruemelkrise-Windows "$ITCH_GAME:windows" --userversion "$VERSION"
+          ./butler/butler push builds/Kruemelkrise-Web "$ITCH_GAME:html5" --userversion "$VERSION"
