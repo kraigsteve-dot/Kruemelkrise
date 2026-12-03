@@ -1,16 +1,15 @@
 extends CanvasLayer
 ## Krümel-Shop (Tab). Baut sich komplett aus den Upgrade-Daten auf.
 ## Aufbau: links Kategorien (mit Zähler, wie viel gerade kaufbar ist),
-## rechts Karten der gewählten Kategorie, günstigste zuerst.
+## rechts Karten der gewählten Kategorie – immer in fester Reihenfolge, nichts springt herum.
+## Fertige Upgrades bleiben stehen (Fertig ✓), gesperrte sind ausgegraut.
 ## Ganz oben: Geld und das große Ziel (Schwarzes Loch).
-## Ausgeblendet: fertig gekaufte und noch nicht umgesetzte Upgrades.
 
 const GOAL_ID: String = "W10"
 const HIDDEN_IDS: Array[String] = ["W0", "B0"]
 const CARD_COLUMNS: int = 3
-## Kategorien: Schlüssel -> Upgrade-Pfade. "ready" = alles, was man gerade kaufen kann.
+## Kategorien: Schlüssel -> Upgrade-Pfade.
 const CATEGORIES: Array[Dictionary] = [
-	{"key": "ready", "paths": []},
 	{"key": "Werkzeug", "paths": ["Werkzeug"]},
 	{"key": "Saugkraft", "paths": ["Saugkraft"]},
 	{"key": "Beutel", "paths": ["Beutel"]},
@@ -37,7 +36,7 @@ var _empty: Label
 var _tab_buttons: Dictionary = {}    # key -> Button
 var _buy_buttons: Dictionary = {}    # id -> Button
 var _cards: Dictionary = {}          # id -> PanelContainer
-var _category: String = "ready"
+var _category: String = "Werkzeug"
 var _refresh_timer: float = 0.0
 
 
@@ -47,7 +46,7 @@ func _ready() -> void:
 	_root.visible = false
 	Game.upgrade_bought.connect(func(_id: String, _lvl: int) -> void:
 		if _root.visible:
-			_rebuild_cards())
+			_rebuild_cards(true))
 	Game.locale_changed.connect(func() -> void:
 		if _root.visible:
 			_rebuild_all())
@@ -81,8 +80,7 @@ func open() -> void:
 	_root.visible = true
 	Sfx.play(Sfx.SHOP_OPEN, -6.0)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	# Gibt es gerade etwas zu kaufen, startet der Shop auf "Jetzt kaufbar".
-	_category = "ready" if _count_ready([]) > 0 else _first_category_with_items()
+	# Der Shop merkt sich die zuletzt gewählte Kategorie.
 	_rebuild_all()
 
 
@@ -123,30 +121,16 @@ func _visible_ids(paths: Array) -> Array[String]:
 	return ids
 
 
+## Alle Upgrades einer Kategorie in fester Reihenfolge (wie in upgrades.json).
 func _ids_for(category: String) -> Array[String]:
-	if category == "ready":
-		var ready: Array[String] = []
-		for id in _visible_ids([]):
-			if Game.can_buy(id):
-				ready.append(id)
-		return ready
+	var paths: Array = []
 	for c in CATEGORIES:
 		if c["key"] == category:
-			var ids: Array[String] = _visible_ids(c["paths"])
-			ids.append_array(_locked_preview(c["paths"], 99 if category == "Werkzeug" else 2))
-			return ids
-	return []
-
-
-## Vorschau auf noch gesperrte Upgrades (Voraussetzung fehlt), ausgegraut.
-## Bei den Werkzeugen die ganze Kette – das Schwarze Loch ist von Anfang an zu sehen.
-func _locked_preview(paths: Array, limit: int) -> Array[String]:
+			paths = c["paths"]
 	var ids: Array[String] = []
 	for u in Game.upgrades:
 		var id: String = String(u["id"])
-		if ids.size() >= limit:
-			break
-		if HIDDEN_IDS.has(id) or Game.is_available(id) or not Game.is_implemented(id) or Game.is_maxed(id):
+		if HIDDEN_IDS.has(id) or not Game.is_implemented(id):
 			continue
 		if paths.has(String(u["path"])):
 			ids.append(id)
@@ -159,13 +143,6 @@ func _count_ready(paths: Array) -> int:
 		if Game.can_buy(id):
 			n += 1
 	return n
-
-
-func _first_category_with_items() -> String:
-	for c in CATEGORIES:
-		if c["key"] != "ready" and not _visible_ids(c["paths"]).is_empty():
-			return c["key"]
-	return "Werkzeug"
 
 
 # ---------------------------------------------------------------------------
@@ -264,8 +241,8 @@ func _update_tab_labels() -> void:
 	for c in CATEGORIES:
 		var key: String = c["key"]
 		var b: Button = _tab_buttons[key]
-		var ready: int = _count_ready(c["paths"]) if key != "ready" else _count_ready([])
-		var name_text: String = tr("SHOP_TAB_READY") if key == "ready" else tr("SHOP_TAB_" + key.to_upper().replace("Ü", "UE"))
+		var ready: int = _count_ready(c["paths"])
+		var name_text: String = tr("SHOP_TAB_" + key.to_upper().replace("Ü", "UE"))
 		b.text = "  %s%s" % [name_text, ("   (%d)" % ready) if ready > 0 else ""]
 		var active: bool = key == _category
 		var sb: StyleBoxFlat = StyleBoxFlat.new()
@@ -282,19 +259,24 @@ func _update_tab_labels() -> void:
 		b.add_theme_color_override("font_hover_color", Color.WHITE)
 
 
-func _rebuild_cards() -> void:
+func _rebuild_cards(keep_scroll: bool = false) -> void:
+	var scroll_pos: int = _scroll.scroll_vertical if keep_scroll and _scroll != null else 0
 	for child in _grid.get_children():
+		_grid.remove_child(child)
 		child.queue_free()
 	_buy_buttons.clear()
 	_cards.clear()
 	var ids: Array[String] = _ids_for(_category)
 	_empty.visible = ids.is_empty()
-	_empty.text = tr("SHOP_EMPTY_READY") if _category == "ready" else tr("SHOP_EMPTY")
+	_empty.text = tr("SHOP_EMPTY")
 	for id in ids:
 		var card: PanelContainer = _make_card(id)
 		_grid.add_child(card)
 		_cards[id] = card
 	_update_tab_labels()
+	if keep_scroll and _scroll != null:
+		await get_tree().process_frame
+		_scroll.scroll_vertical = scroll_pos
 
 
 func _make_card(id: String) -> PanelContainer:
@@ -325,6 +307,12 @@ func _make_card(id: String) -> PanelContainer:
 	var max_level: int = Game.get_max_level(id)
 	if max_level > 1:
 		box.add_child(_level_pips(Game.get_level(id), max_level))
+		var effect: String = _effect_text(id)
+		if effect != "":
+			var eff: Label = UiStyle.label(effect, 15, Color(0.75, 0.95, 0.65))
+			eff.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			eff.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			box.add_child(eff)
 
 	var desc: Label = UiStyle.label(Game.upgrade_desc(id), 16, UiStyle.CREAM)
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -342,6 +330,13 @@ func _make_card(id: String) -> PanelContainer:
 		gate.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		gate.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		box.add_child(gate)
+
+	if Game.is_maxed(id):
+		card.modulate = Color(1, 1, 1, 0.6)
+		var done: Label = UiStyle.label("SHOP_MAXED", 18, Color(0.6, 0.9, 0.55))
+		done.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		box.add_child(done)
+		return card
 
 	if not Game.is_available(id):
 		card.modulate = Color(1, 1, 1, 0.5)
@@ -365,17 +360,36 @@ func _make_card(id: String) -> PanelContainer:
 	return card
 
 
+## Wirkung bei Upgrades mit Stufen: was man jetzt hat und was die nächste Stufe bringt.
+func _effect_text(id: String) -> String:
+	var e: Dictionary = Game.upgrade_by_id[id]["effect"]
+	var lvl: int = Game.get_level(id)
+	var t: String = String(e["type"])
+	var per: float = float(e.get("value", e.get("rate", 0.0)))
+	var fmt: Callable
+	if t in ["suction_rate_pct", "suction_radius_pct", "move_speed_pct", "speed_pct", "bag_pct", "bonus_pct", "value_pct", "payout_pct", "income_pct", "bin_reach"]:
+		fmt = func(n: int) -> String: return "+%s %%" % String.num(per * n * 100.0, 1).trim_suffix(".0")
+	elif t == "helper":
+		fmt = func(n: int) -> String: return "%s/s" % NumberFormat.format(per * n)
+	else:
+		return ""
+	if Game.is_maxed(id):
+		return tr("SHOP_EFFECT_MAX") % fmt.call(lvl)
+	return tr("SHOP_EFFECT") % [fmt.call(lvl), fmt.call(lvl + 1)]
+
+
 func _level_pips(level: int, max_level: int) -> Control:
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 3)
 	var shown: int = mini(max_level, 15)
+	var pip_w: float = 14.0 if shown <= 10 else 9.0
 	for i in shown:
 		var pip: ColorRect = ColorRect.new()
-		pip.custom_minimum_size = Vector2(12, 8)
+		pip.custom_minimum_size = Vector2(pip_w, 10)
 		var filled: bool = float(i) < float(level) * float(shown) / float(max_level)
 		pip.color = Color(1.0, 0.75, 0.3) if filled else Color(1, 1, 1, 0.15)
 		row.add_child(pip)
-	var text: Label = UiStyle.label(tr("SHOP_LEVEL") % [level, max_level], 13, Color(0.85, 0.8, 0.72))
+	var text: Label = UiStyle.label("  " + tr("SHOP_LEVEL") % [level, max_level], 15, Color(1.0, 0.85, 0.5))
 	row.add_child(text)
 	return row
 

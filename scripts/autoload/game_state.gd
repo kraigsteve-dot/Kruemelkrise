@@ -415,7 +415,8 @@ func _recompute() -> void:
 	# Werkzeug
 	if vacuum_rate > 0.0:
 		tool_mode = "vacuum"
-		vacuum_rate *= rate_mult * (1.0 + suction_pct)
+		# Größerer Saugkopf erfasst mehr Fläche auf einmal: Radius-Bonus zählt auch für die Saugrate.
+		vacuum_rate *= rate_mult * (1.0 + suction_pct) * (1.0 + radius_pct)
 		# Größere Maschinen haben einen größeren Saugkopf.
 		tool_radius = 0.5 * (1.0 + 0.12 * maxf(0.0, float(best_tier - 3)))
 		if tool_id == "W10":

@@ -59,17 +59,24 @@ func _run() -> void:
 	Game.money = 500.0
 	shop_early.open()
 	await _frames(5)
-	_check(shop_early.get("_category") == "ready", "Shop startet nicht auf 'Jetzt kaufbar'")
+	_check(shop_early.get("_category") == "Werkzeug", "Shop startet nicht bei den Werkzeugen")
 	var buy_buttons: Dictionary = shop_early.get("_buy_buttons")
-	_check(not buy_buttons.is_empty(), "Shop zeigt keine kaufbaren Karten")
-	if not buy_buttons.is_empty():
-		var first_id: String = buy_buttons.keys()[0]
+	var first_id: String = ""
+	for bid in buy_buttons:
+		if Game.can_buy(bid):
+			first_id = bid
+			break
+	_check(first_id != "", "Shop zeigt keine kaufbaren Karten")
+	if first_id != "":
+		var order_before: Array = (shop_early.get("_cards") as Dictionary).keys()
 		var level_before: int = Game.get_level(first_id)
 		var first_button: Button = buy_buttons[first_id]
 		_check(_click_blocker(shop_early, first_button) == null, "Klicks im Shop werden geschluckt")
 		first_button.pressed.emit()
 		await _frames(3)
 		_check(Game.get_level(first_id) == level_before + 1, "Kaufen im Shop klappt nicht")
+		var order_after: Array = (shop_early.get("_cards") as Dictionary).keys()
+		_check(order_before == order_after, "Karten im Shop springen nach dem Kauf herum")
 	for c in shop_early.CATEGORIES:
 		shop_early.set("_category", c["key"])
 		shop_early.call("_rebuild_all")

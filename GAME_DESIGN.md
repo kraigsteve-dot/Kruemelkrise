@@ -36,18 +36,20 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
   Zonen: unter dem Sofa (600 Tsd.), zwischen den Kissen (300 Tsd.), hinter der Heizung (400 Tsd.),
   oben auf dem Regal (300 Tsd.), unter dem Teppichrand (400 Tsd.). Zusammen mit dem Teppich 5 Mio. Krümel.
   Krümel in Zone n sind 2ⁿ-mal so viel wert.
+- **Shop:** feste Reihenfolge wie in `upgrades.json`, nichts springt; fertige Upgrades bleiben als „Fertig ✓“ stehen, Stufen-Upgrades zeigen „Jetzt → nächste Stufe“.
+- **Saugkreis:** weißer Kreis auf dem Boden zeigt Stelle und Größe des Saugkopfs (rot = gesperrte Zone, orange = Beutel voll).
 - **Grafikstil:** schlichter Low-Poly-Look aus Grundformen, kräftige Farben, keine Texturen auf Objekten.
 - **Tastenbelegung:** E = Ausleeren/Interagieren, T = Turbo, Q = Espresso, Tab = Shop.
 - **Spieltempo-Regel:** Geld darf absurd eskalieren, der Krümel-Durchsatz (Krümel pro Sekunde) bleibt begrenzt.
   Sonst ist der Raum in Minuten leer (Ergebnis der Balancing-Simulation vom 01.12.2026).
 - **Balancing-Stand (Simulation 03.12.2026, nach Feedback „Mitte zu zäh, Rutsche zu stark“):**
   Bot klickt 4×/s, sammelt 75 % der Zeit, kauft immer das günstigste Upgrade, läuft 26 m zum Mülleimer und zurück.
-  Jeder Sauger ab Omas Bodenstaubsauger saugt ×1,4 schneller als der vorige (vorher ×1,25), Turbo-Lunge +6 % je Stufe (max. 20).
+  Jeder Sauger ab Omas Bodenstaubsauger saugt ×1,4 schneller als der vorige (vorher ×1,25), Turbo-Lunge +4 % je Stufe (max. 20), XXL-Düse +3 % Radius und Saugrate je Stufe.
   Müllrutsche und automatisches Leeren behalten 30 % – am Mülleimer gibt es alles.
   Laufen +10 % je Stufe (Hausschuhe, Tempo-Upgrade). Wurfarm: Mülleimer-Reichweite +50 % je Stufe.
   Leihhund Bello frisst 50 Krümel/s neben dir: kein Geld, zählt aber für die Zonen-Schwellen.
   Handsauger ca. 5 min, Nass-Trocken-Sauger ca. 26 min, Wagenheber ca. 23 min, Kissen ca. 51 min,
-  Ring nach ca. 1:25 h (Zone 3), 1:30 h (Zone 4), 1:40 h (Zone 5),
+  Ring nach ca. 1:15 h (Zone 3), 1:25 h (Zone 4), 1:35 h (Zone 5),
   Schwarzes Loch ca. 1:50 h, Raum komplett leer ca. 1:55 h.
 - **Raum:** 28 × 22 m, Teppich 18 × 14 m, Mülleimer in der Ecke gut 4 m vom Teppich entfernt
   (vom Mülleimer aus erreicht man den Teppich nicht – erst nach "Mülleimer rückt näher").

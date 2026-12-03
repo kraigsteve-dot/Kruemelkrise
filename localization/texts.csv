@@ -26,6 +26,9 @@ SHOP_TITLE,Krümel-Shop,Crumb Shop
 SHOP_BUY,Kaufen,Buy
 SHOP_SOON,Kommt bald,Coming soon
 SHOP_LEVEL,Stufe %d / %d,Level %d / %d
+SHOP_EFFECT,Jetzt %s  →  nächste Stufe %s,Now %s  →  next level %s
+SHOP_EFFECT_MAX,Gesamt %s,Total %s
+SHOP_MAXED,Fertig ausgebaut ✓,Fully upgraded ✓
 SHOP_GOAL,Das große Ziel,The ultimate goal
 SHOP_CLOSE,Schließen (Tab),Close (Tab)
 SHOP_EMPTY,Hier gibt es gerade nichts (mehr) zu kaufen.,Nothing (left) to buy here right now.
@@ -84,10 +87,10 @@ UPG_W10_NAME,Schwarzes Loch in einer Thermoskanne,Black Hole in a Thermos
 UPG_W10_DESC,Saugrate ×2 und saugt alles im Sichtfeld,Suction rate ×2 and sucks up everything in sight
 UPG_W10_GAG,Bitte nicht schütteln.,Please do not shake.
 UPG_S1_NAME,Turbo-Lunge,Turbo Lungs
-UPG_S1_DESC,Saugrate +6 %,Suction rate +6%
+UPG_S1_DESC,Saugrate +4 %,Suction rate +4%
 UPG_S1_GAG,Ab Stufe 8 saugt er auch die Gardinen an.,From level 8 it sucks in the curtains too.
 UPG_S2_NAME,XXL-Düse,XXL Nozzle
-UPG_S2_DESC,Saugradius +5 %,Suction radius +5%
+UPG_S2_DESC,"Saugkopf +3 % größer: mehr Fläche auf einmal, Saugrate +3 %","Nozzle 3% bigger: covers more area, suction rate +3%"
 UPG_S2_GAG,Jetzt mit 20 % mehr Düse. Wissenschaftlich nicht belegt.,Now with 20% more nozzle. Not scientifically proven.
 UPG_S3_NAME,Hausschuhe mit Rennstreifen,Racing-Stripe Slippers
 UPG_S3_DESC,Laufgeschwindigkeit +10 %,Movement speed +10%
