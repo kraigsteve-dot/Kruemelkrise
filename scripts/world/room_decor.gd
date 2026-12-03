@@ -2,8 +2,12 @@ extends Node3D
 ## Einrichtung des Wohnzimmers (nur Optik + einfache Kollision):
 ## Decke mit Lampe, Fenster über der Heizung, Fernseher auf Lowboard, Beistelltisch
 ## mit Tischlampe, Zimmerpflanze, Bilder und Uhr an der Wand, Bücher im Regal.
-## Alles aus Grundformen, steht nie auf dem Teppich (Krümelfeld bleibt frei).
+## Möbel aus dem Kenney Furniture Kit (CC0, assets/models/kenney), Rest aus Grundformen.
+## Nichts steht auf dem Teppich (Krümelfeld bleibt frei).
 
+const KENNEY: String = "res://assets/models/kenney/%s.glb"
+## Kenney-Modelle sind klein (ein Sessel ca. 0,5 Einheiten) – auf Wohnzimmergröße bringen.
+const K_SCALE: float = 2.3
 const WOOD_DARK: Color = Color(0.36, 0.24, 0.16)
 const WOOD_LIGHT: Color = Color(0.78, 0.6, 0.4)
 
@@ -15,15 +19,38 @@ func _ready() -> void:
 	_build_window()
 	_build_tv()
 	_build_side_table()
-	_build_plant(Vector3(13.35, 0, -10.35))
-	_build_plant(Vector3(-13.35, 0, 10.35), 0.8)
-	_build_plant(Vector3(13.35, 0, 8.6), 1.2)
-	_build_plant(Vector3(-13.35, 0, -10.35), 1.0)
+	_build_plant(Vector3(13.2, 0, -10.3))
+	_build_plant(Vector3(-13.2, 0, 10.3))
+	_build_plant(Vector3(13.2, 0, 8.4))
+	_build_plant(Vector3(-13.2, 0, -10.3))
 	for lamp_pos in [Vector3(-8, 0, -5), Vector3(8, 0, -5), Vector3(-8, 0, 5), Vector3(8, 0, 5)]:
 		_build_ceiling_lamp(lamp_pos)
 	_build_pictures()
 	_build_clock()
-	_build_books()
+	_build_lounge()
+	_build_corner_office()
+	_build_misc()
+	_dress_room_furniture()
+
+
+## Sofa und Regal aus main.tscn bekommen Kenney-Modelle; die Kollision (und damit Zonen,
+## Wagenheber-Anheben usw.) bleibt wie sie ist.
+func _dress_room_furniture() -> void:
+	var room: Node = get_node_or_null("../Room")
+	if room == null:
+		return
+	for part in ["SofaSeat", "SofaBack", "SofaArmLeft", "SofaArmRight", "Bookshelf"]:
+		var mesh: Node3D = room.get_node_or_null(part + "/Mesh")
+		if mesh != null:
+			mesh.visible = false
+	var seat: Node3D = room.get_node_or_null("SofaSeat")
+	if seat != null:
+		# Sitz-Mitte liegt bei y 0,225 und z -10,4; die Sofa-Fläche reicht bis zur Lehne (z -11,0).
+		_kenney("loungeDesignSofa", Vector3(0, -0.225, -0.06), K_SCALE * 1.02, 0.0, seat)
+	var shelf: Node3D = room.get_node_or_null("Bookshelf")
+	if shelf != null:
+		# Regal steht an der Westwand und zeigt ins Zimmer (+x); Mitte liegt bei y 1,05.
+		_kenney("bookcaseOpen", Vector3(0, -1.05, 0), 2.39, PI * 0.5, shelf)
 
 
 func _process(delta: float) -> void:
@@ -73,6 +100,43 @@ func _cyl(top: float, bottom: float, h: float, seg: int = 10) -> CylinderMesh:
 	return m
 
 
+## Kenney-Modell laden: unten auf y = 0, in x/z mittig, gleichmäßig skaliert, um y gedreht.
+func _kenney(model: String, pos: Vector3, scale_f: float, rot_y: float = 0.0, parent: Node3D = null) -> Node3D:
+	var path: String = KENNEY % model
+	var holder: Node3D = Node3D.new()
+	holder.name = model.capitalize().replace(" ", "")
+	holder.position = pos
+	holder.rotation.y = rot_y
+	holder.scale = Vector3.ONE * scale_f
+	(parent if parent != null else self).add_child(holder)
+	if not ResourceLoader.exists(path):
+		push_warning("Modell fehlt: " + path)
+		return holder
+	var inner: Node3D = (load(path) as PackedScene).instantiate()
+	holder.add_child(inner)
+	var box: AABB = _local_bounds(inner)
+	inner.position = Vector3(-box.get_center().x, -box.position.y, -box.get_center().z)
+	return holder
+
+
+static func _local_bounds(root: Node3D) -> AABB:
+	var total: AABB = AABB()
+	var first: bool = true
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = node
+		if mi.mesh == null:
+			continue
+		var t: Transform3D = Transform3D.IDENTITY
+		var n: Node = mi
+		while n != root and n is Node3D:
+			t = (n as Node3D).transform * t
+			n = n.get_parent()
+		var b: AABB = t * mi.mesh.get_aabb()
+		total = b if first else total.merge(b)
+		first = false
+	return total
+
+
 ## Unsichtbarer Klotz, gegen den man läuft.
 func _solid(size: Vector3, pos: Vector3) -> void:
 	var body: StaticBody3D = StaticBody3D.new()
@@ -93,29 +157,17 @@ func _build_ceiling() -> void:
 	# Decke wirft keinen Schatten, sonst wäre das Fensterlicht weg.
 	_box(self, Vector3(28.4, 0.2, 22.4), Vector3(0, 3.1, 0), Color(0.96, 0.94, 0.9), false)
 	# Hängelampe über dem Teppich (das Licht selbst ist CeilingLight in main.tscn)
-	_box(self, Vector3(0.02, 0.35, 0.02), Vector3(0, 2.82, 0), Color(0.2, 0.2, 0.2), false)
-	var shade: MeshInstance3D = _mesh(self, _cyl(0.12, 0.32, 0.25, 12), Vector3(0, 2.55, 0), _mat(Color(0.95, 0.75, 0.35)), false)
-	shade.material_override.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var bulb: SphereMesh = SphereMesh.new()
-	bulb.radius = 0.07
-	bulb.height = 0.14
-	_mesh(self, bulb, Vector3(0, 2.45, 0), _mat(Color(1.0, 0.95, 0.8), 0.5, 3.0), false)
+	_kenney("lampSquareCeiling", Vector3(0, 3.0 - 0.23 * K_SCALE, 0), K_SCALE)
 
 
 ## Weitere Hängelampen, damit der große Raum überall Licht hat.
 func _build_ceiling_lamp(pos: Vector3) -> void:
-	_box(self, Vector3(0.02, 0.35, 0.02), Vector3(pos.x, 2.82, pos.z), Color(0.2, 0.2, 0.2), false)
-	var shade: MeshInstance3D = _mesh(self, _cyl(0.1, 0.26, 0.22, 12), Vector3(pos.x, 2.56, pos.z), _mat(Color(0.95, 0.75, 0.35)), false)
-	shade.material_override.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var bulb: SphereMesh = SphereMesh.new()
-	bulb.radius = 0.06
-	bulb.height = 0.12
-	_mesh(self, bulb, Vector3(pos.x, 2.47, pos.z), _mat(Color(1.0, 0.95, 0.8), 0.5, 3.0), false)
+	_kenney("lampSquareCeiling", Vector3(pos.x, 3.0 - 0.23 * K_SCALE, pos.z), K_SCALE)
 	var light: OmniLight3D = OmniLight3D.new()
 	light.light_color = Color(1.0, 0.9, 0.75)
 	light.light_energy = 0.45
 	light.omni_range = 9.0
-	light.position = Vector3(pos.x, 2.4, pos.z)
+	light.position = Vector3(pos.x, 2.3, pos.z)
 	add_child(light)
 
 
@@ -140,71 +192,68 @@ func _build_window() -> void:
 
 
 func _build_tv() -> void:
-	# Lowboard an der Südwand, Fernseher darauf (gegenüber dem Sofa)
-	var root: Node3D = Node3D.new()
-	root.position = Vector3(0, 0, 10.62)
-	add_child(root)
-	_box(root, Vector3(2.2, 0.45, 0.5), Vector3(0, 0.225, 0), WOOD_DARK)
-	for x in [-0.55, 0.55]:
-		_box(root, Vector3(1.0, 0.32, 0.02), Vector3(x, 0.24, -0.255), WOOD_LIGHT)
-		_box(root, Vector3(0.12, 0.02, 0.02), Vector3(x, 0.3, -0.27), Color(0.75, 0.75, 0.78))
-	_box(root, Vector3(0.3, 0.04, 0.2), Vector3(0, 0.47, 0), Color(0.1, 0.1, 0.1))
-	_box(root, Vector3(0.05, 0.15, 0.05), Vector3(0, 0.55, 0), Color(0.1, 0.1, 0.1))
-	_box(root, Vector3(1.6, 0.92, 0.06), Vector3(0, 1.1, 0), Color(0.06, 0.06, 0.07))
-	var screen: StandardMaterial3D = _mat(Color(0.12, 0.2, 0.3), 0.2, 0.6)
-	var sm: BoxMesh = BoxMesh.new()
-	sm.size = Vector3(1.5, 0.82, 0.01)
-	_mesh(root, sm, Vector3(0, 1.1, -0.035), screen, false)
-	_box(root, Vector3(0.2, 0.25, 0.2), Vector3(0.85, 0.575, 0), Color(0.2, 0.55, 0.45))   # Box/Konsole
-	_solid(Vector3(2.2, 1.6, 0.5), Vector3(0, 0.8, 10.62))
+	# Fernsehschrank an der Südwand, Fernseher darauf, Lautsprecher daneben (schauen zum Sofa)
+	var cab: Node3D = _kenney("cabinetTelevision", Vector3(0, 0, 10.62), K_SCALE, PI)
+	_kenney("televisionModern", Vector3(0, 0.31 * K_SCALE, 10.68), K_SCALE, PI)
+	for x in [-2.3, 2.3]:
+		_kenney("speaker", Vector3(x, 0, 10.65), K_SCALE, PI)
+	_solid(Vector3(1.9, 1.8, 0.6), Vector3(0, 0.9, 10.62))
+	for x in [-2.3, 2.3]:
+		_solid(Vector3(0.4, 1.5, 0.4), Vector3(x, 0.75, 10.65))
+	cab.name = "TvCabinet"
 
 
 func _build_side_table() -> void:
 	# Beistelltisch rechts vom Sofa mit Tischlampe
-	var root: Node3D = Node3D.new()
-	root.position = Vector3(1.95, 0, -10.4)
-	add_child(root)
-	_box(root, Vector3(0.5, 0.04, 0.5), Vector3(0, 0.55, 0), WOOD_LIGHT)
-	for x in [-0.21, 0.21]:
-		for z in [-0.21, 0.21]:
-			_box(root, Vector3(0.04, 0.53, 0.04), Vector3(x, 0.265, z), WOOD_LIGHT)
-	_mesh(root, _cyl(0.05, 0.08, 0.06), Vector3(0, 0.6, 0), _mat(Color(0.25, 0.3, 0.35)))
-	_box(root, Vector3(0.02, 0.3, 0.02), Vector3(0, 0.78, 0), Color(0.25, 0.3, 0.35))
-	var shade: MeshInstance3D = _mesh(root, _cyl(0.1, 0.17, 0.2, 10), Vector3(0, 0.98, 0), _mat(Color(0.98, 0.9, 0.75)))
-	shade.material_override.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_kenney("sideTable", Vector3(1.95, 0, -10.45), 1.8)
+	_kenney("lampRoundTable", Vector3(1.85, 0.38 * 1.8, -10.45), 2.0)
 	var lamp: OmniLight3D = OmniLight3D.new()
 	lamp.light_color = Color(1.0, 0.8, 0.55)
 	lamp.light_energy = 0.7
 	lamp.omni_range = 2.5
-	lamp.position = Vector3(0, 0.95, 0)
-	root.add_child(lamp)
-	_box(root, Vector3(0.15, 0.08, 0.1), Vector3(0.12, 0.61, 0.12), Color(0.85, 0.3, 0.3))   # Buch
-	_solid(Vector3(0.5, 0.6, 0.5), Vector3(1.95, 0.3, -10.4))
+	lamp.position = Vector3(1.85, 1.1, -10.45)
+	add_child(lamp)
+	_solid(Vector3(0.95, 0.7, 0.45), Vector3(1.95, 0.35, -10.45))
+	# Stehlampe links vom Sofa
+	_kenney("lampRoundFloor", Vector3(-4.2, 0, -10.6), K_SCALE)
+	_solid(Vector3(0.4, 2.0, 0.4), Vector3(-4.2, 1.0, -10.6))
 
 
 func _build_plant(pos: Vector3, scale_f: float = 1.0) -> void:
-	var root: Node3D = Node3D.new()
-	root.position = pos
-	root.scale = Vector3.ONE * scale_f
-	add_child(root)
-	_mesh(root, _cyl(0.22, 0.17, 0.4, 10), Vector3(0, 0.2, 0), _mat(Color(0.82, 0.45, 0.3)))
-	_mesh(root, _cyl(0.2, 0.2, 0.02, 10), Vector3(0, 0.39, 0), _mat(Color(0.3, 0.2, 0.12)))
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = int(pos.x * 100.0)
-	var leaf_mat: StandardMaterial3D = _mat(Color(0.3, 0.6, 0.3))
-	var leaf_mat2: StandardMaterial3D = _mat(Color(0.4, 0.72, 0.35))
-	for i in 9:
-		var leaf: SphereMesh = SphereMesh.new()
-		var r: float = rng.randf_range(0.14, 0.24)
-		leaf.radius = r
-		leaf.height = r * 2.2
-		leaf.radial_segments = 6
-		leaf.rings = 3
-		var a: float = TAU * float(i) / 9.0
-		var p: Vector3 = Vector3(cos(a) * 0.16, 0.6 + rng.randf_range(0.0, 0.7), sin(a) * 0.16)
-		var mi: MeshInstance3D = _mesh(root, leaf, p, leaf_mat if i % 2 == 0 else leaf_mat2)
-		mi.rotation = Vector3(rng.randf_range(-0.5, 0.5), a, rng.randf_range(-0.5, 0.5))
-	_solid(Vector3(0.45 * scale_f, 1.2, 0.45 * scale_f), pos + Vector3(0, 0.6, 0))
+	_kenney("pottedPlant", pos, 2.6 * scale_f)
+	_solid(Vector3(0.6, 1.4, 0.6) * scale_f, pos + Vector3(0, 0.7, 0))
+
+
+## Leseecke vor dem Fernseher: zwei Sessel, Couchtisch (zwischen Teppichrand und TV)
+func _build_lounge() -> void:
+	_kenney("loungeChairRelax", Vector3(-3.4, 0, 8.9), K_SCALE, PI)
+	_kenney("loungeChairRelax", Vector3(3.4, 0, 8.9), K_SCALE, PI)
+	_kenney("tableCoffee", Vector3(0, 0, 8.9), K_SCALE)
+	_kenney("radio", Vector3(0.2, 0.23 * K_SCALE, 8.9), 1.6)
+	for x in [-3.4, 3.4]:
+		_solid(Vector3(1.15, 1.2, 1.5), Vector3(x, 0.6, 8.9))
+	_solid(Vector3(1.5, 0.55, 0.95), Vector3(0, 0.27, 8.9))
+
+
+## Schreibtischecke im Nordosten
+func _build_corner_office() -> void:
+	_kenney("desk", Vector3(10.6, 0, -10.35), K_SCALE)
+	_kenney("computerScreen", Vector3(10.6, 0.38 * K_SCALE, -10.55), K_SCALE)
+	_kenney("chairDesk", Vector3(10.6, 0, -9.4), K_SCALE, PI)
+	_kenney("plantSmall2", Vector3(11.3, 0.38 * K_SCALE, -10.5), K_SCALE)
+	_solid(Vector3(1.7, 0.9, 1.3), Vector3(10.6, 0.45, -10.35))
+
+
+## Kleinkram: Garderobe an der Tür, Umzugskartons, Teddy auf dem Sessel
+func _build_misc() -> void:
+	_kenney("coatRackStanding", Vector3(-9.4, 0, 10.5), K_SCALE)
+	_solid(Vector3(0.6, 1.8, 0.6), Vector3(-9.4, 0.9, 10.5))
+	_kenney("cardboardBoxClosed", Vector3(-12.6, 0, 8.6), K_SCALE, 0.3)
+	_kenney("cardboardBoxClosed", Vector3(-12.2, 0, 9.3), K_SCALE, -0.2)
+	_kenney("cardboardBoxOpen", Vector3(-11.6, 0, 8.7), K_SCALE, 0.6)
+	_kenney("cardboardBoxClosed", Vector3(-12.4, 0.28 * K_SCALE, 8.95), K_SCALE * 0.9, 0.8)
+	_solid(Vector3(1.8, 1.2, 1.5), Vector3(-12.1, 0.6, 8.9))
+	_kenney("bear", Vector3(3.4, 0.45, 8.75), 1.4)
 
 
 func _build_pictures() -> void:
@@ -247,20 +296,3 @@ func _build_clock() -> void:
 	_box(_clock_hand, Vector3(0.012, 0.18, 0.01), Vector3(0, 0.09, 0), Color(0.85, 0.2, 0.2))
 
 
-func _build_books() -> void:
-	# Bücher an der breiten Seite des Regals (zeigt zum Teppich, +z)
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = 33
-	var colors: Array[Color] = [Color(0.8, 0.25, 0.25), Color(0.25, 0.45, 0.75), Color(0.95, 0.8, 0.3),
-		Color(0.3, 0.6, 0.4), Color(0.6, 0.35, 0.65), Color(0.9, 0.55, 0.25), Color(0.85, 0.85, 0.8)]
-	for row in 4:
-		var y: float = 0.25 + row * 0.48
-		_box(self, Vector3(0.84, 0.03, 0.03), Vector3(-13.58, y - 0.02, -2.285), WOOD_DARK)
-		var x: float = -13.98
-		while x < -13.25:
-			var w: float = rng.randf_range(0.04, 0.08)
-			var h: float = rng.randf_range(0.26, 0.38)
-			if x + w > -13.2:
-				break
-			_box(self, Vector3(w, h, 0.03), Vector3(x + w * 0.5, y + h * 0.5, -2.29), colors[rng.randi() % colors.size()])
-			x += w + 0.005

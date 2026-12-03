@@ -90,7 +90,7 @@ func _start_visit() -> void:
 		Vector3(_rng.randf_range(-6, 6), 0, _rng.randf_range(-4, 4)),
 		Vector3(_rng.randf_range(-1.5, 1.5), 0, -8.6),
 		Vector3(12.6, 0, _rng.randf_range(0.0, 3.0)),
-		Vector3(_rng.randf_range(-1.0, 1.0), 0, 9.4),
+		Vector3(1.6 if _rng.randf() < 0.5 else -1.6, 0, 9.95),
 	]
 	_cat_target = spots[_rng.randi() % spots.size()]
 	_cat_state = "walk_in"

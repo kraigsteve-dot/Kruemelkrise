@@ -79,7 +79,7 @@ func toggle() -> void:
 func open() -> void:
 	Game.ui_open = true
 	_root.visible = true
-	Sfx.click()
+	Sfx.play(Sfx.SHOP_OPEN, -6.0)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	# Gibt es gerade etwas zu kaufen, startet der Shop auf "Jetzt kaufbar".
 	_category = "ready" if _count_ready([]) > 0 else _first_category_with_items()
@@ -89,7 +89,7 @@ func open() -> void:
 func close() -> void:
 	Game.ui_open = false
 	_root.visible = false
-	Sfx.click()
+	Sfx.play(Sfx.SHOP_CLOSE, -6.0)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
