@@ -37,6 +37,12 @@ func _run() -> void:
 	menu.get("_collection").call("_show_find", "remote", 2)
 	await _frames(20)
 	await _shot("01c_collection")
+	for fid in ["bottle", "can", "toy_car", "lego"]:
+		Game.found_items[fid] = 1
+		menu.get("_collection").call("refresh")
+		menu.get("_collection").call("_show_find", fid, 1)
+		await _frames(25)
+		await _shot("01c_find_" + fid)
 	menu.queue_free()
 	await _frames(2)
 
