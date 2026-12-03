@@ -38,6 +38,8 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
   Krümel in Zone n sind 2ⁿ-mal so viel wert.
 - **Shop:** feste Reihenfolge wie in `upgrades.json`, nichts springt; fertige Upgrades bleiben als „Fertig ✓“ stehen, Stufen-Upgrades zeigen „Jetzt → nächste Stufe“.
 - **Saugkreis:** weißer Kreis auf dem Boden zeigt Stelle und Größe des Saugkopfs (rot = gesperrte Zone, orange = Beutel voll).
+- **Saugspuren:** Wo der Saugkreis war, bleibt nur jeder 10. Krümel sichtbar (reine Optik, die Krümelzahl ändert sich nicht; wird nicht gespeichert).
+- **Kaufvorschau:** Unten im Shop steht für die Karte unter der Maus, was sich ändert (z. B. „Saugrate 49,9/s → 69,8/s“).
 - **Grafikstil:** schlichter Low-Poly-Look aus Grundformen, kräftige Farben, keine Texturen auf Objekten.
 - **Tastenbelegung:** E = Ausleeren/Interagieren, T = Turbo, Q = Espresso, Tab = Shop.
 - **Spieltempo-Regel:** Geld darf absurd eskalieren, der Krümel-Durchsatz (Krümel pro Sekunde) bleibt begrenzt.

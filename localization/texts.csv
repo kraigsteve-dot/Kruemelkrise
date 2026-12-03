@@ -29,6 +29,16 @@ SHOP_LEVEL,Stufe %d / %d,Level %d / %d
 SHOP_EFFECT,Jetzt %s  →  nächste Stufe %s,Now %s  →  next level %s
 SHOP_EFFECT_MAX,Gesamt %s,Total %s
 SHOP_MAXED,Fertig ausgebaut ✓,Fully upgraded ✓
+SHOP_PREVIEW_HINT,Mit der Maus auf eine Karte zeigen: hier steht dann, was sich ändert.,Hover over a card to see what changes.
+SHOP_STAT_RATE,Saugrate,Suction
+SHOP_STAT_PER_CLICK,Krümel pro Klick,Crumbs per click
+SHOP_STAT_RADIUS,Saugkreis,Nozzle
+SHOP_STAT_BAG,Beutel,Bag
+SHOP_STAT_SPEED,Tempo,Speed
+SHOP_STAT_HELPERS,Helfer,Helpers
+SHOP_STAT_VALUE,Krümelwert,Crumb value
+SHOP_STAT_REACH,Mülleimer-Reichweite,Bin reach
+SHOP_STAT_DOG,Hund frisst,Dog eats
 SHOP_GOAL,Das große Ziel,The ultimate goal
 SHOP_CLOSE,Schließen (Tab),Close (Tab)
 SHOP_EMPTY,Hier gibt es gerade nichts (mehr) zu kaufen.,Nothing (left) to buy here right now.
@@ -60,28 +70,28 @@ UPG_W2_NAME,Kehrschaufel,Dustpan
 UPG_W2_DESC,3 Krümel pro Zug,3 crumbs per sweep
 UPG_W2_GAG,Die Schaufel zum Feger. Ein Dreamteam.,The pan to the brush. A dream team.
 UPG_W3_NAME,Akku-Handsauger,Cordless Handheld Vac
-UPG_W3_DESC,Automatisches Saugen: 25 Krümel/s,Automatic suction: 25 crumbs/s
+UPG_W3_DESC,Automatisches Saugen: 30 Krümel/s,Automatic suction: 30 crumbs/s
 UPG_W3_GAG,Brummt. Saugt. Akku hält 4 Minuten.,Hums. Sucks. Battery lasts 4 minutes.
 UPG_W4_NAME,Omas Bodenstaubsauger,Grandma's Upright Vac
-UPG_W4_DESC,"Saugrate ×1,25",Suction rate ×1.25
+UPG_W4_DESC,"Saugrate ×1,4",Suction rate ×1.4
 UPG_W4_GAG,"Baujahr 1987. Laut wie ein Düsenjet, unkaputtbar.","Built in 1987. Loud as a jet, indestructible."
 UPG_W4b_NAME,Nass-Trocken-Sauger,Wet & Dry Vac
-UPG_W4b_DESC,"Saugrate ×1,25, saugt auch verschütteten Saft","Suction rate ×1.25, also slurps spilled juice"
+UPG_W4b_DESC,"Saugrate ×1,4, saugt auch verschütteten Saft","Suction rate ×1.4, also slurps spilled juice"
 UPG_W4b_GAG,Aus dem Keller vom Nachbarn. Er weiß es noch nicht.,From the neighbour's basement. He doesn't know yet.
 UPG_W5_NAME,Wirbelsturm 3000,Whirlwind 3000
-UPG_W5_DESC,"Saugrate ×1,25",Suction rate ×1.25
+UPG_W5_DESC,"Saugrate ×1,4",Suction rate ×1.4
 UPG_W5_GAG,Wirbelt die Krümel im Kreis. Hypnotisch. Man vergisst kurz den Ring.,Spins the crumbs in circles. Hypnotic. You briefly forget the ring.
 UPG_W6_NAME,Baustellen-Bernd,Construction Site Bernd
-UPG_W6_DESC,"Saugrate ×1,25",Suction rate ×1.25
+UPG_W6_DESC,"Saugrate ×1,4",Suction rate ×1.4
 UPG_W6_GAG,Vom Bau ausgeliehen. Riecht nach Zement und Leberkäse.,Borrowed from the building site. Smells of cement and sausage.
 UPG_W7_NAME,Laubsauger,Leaf Vacuum
-UPG_W7_DESC,"Saugrate ×1,25",Suction rate ×1.25
+UPG_W7_DESC,"Saugrate ×1,4",Suction rate ×1.4
 UPG_W7_GAG,Nicht für den Innenbereich zugelassen. Egal.,Not approved for indoor use. Whatever.
 UPG_W8_NAME,Straßenkehrmaschine,Street Sweeper
-UPG_W8_DESC,"Saugrate ×1,25",Suction rate ×1.25
+UPG_W8_DESC,"Saugrate ×1,4",Suction rate ×1.4
 UPG_W8_GAG,Passt kaum durch die Tür. Die Tür passt jetzt nicht mehr.,Barely fits through the door. The door no longer fits.
 UPG_W9_NAME,"Flugzeugtriebwerk, rückwärts montiert","Jet Engine, Installed Backwards"
-UPG_W9_DESC,"Saugrate ×1,25",Suction rate ×1.25
+UPG_W9_DESC,"Saugrate ×1,4",Suction rate ×1.4
 UPG_W9_GAG,Die Nachbarn haben angerufen. Und die Flugsicherung.,The neighbours called. So did air traffic control.
 UPG_W10_NAME,Schwarzes Loch in einer Thermoskanne,Black Hole in a Thermos
 UPG_W10_DESC,Saugrate ×2 und saugt alles im Sichtfeld,Suction rate ×2 and sucks up everything in sight

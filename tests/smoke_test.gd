@@ -75,6 +75,11 @@ func _run() -> void:
 		first_button.pressed.emit()
 		await _frames(3)
 		_check(Game.get_level(first_id) == level_before + 1, "Kaufen im Shop klappt nicht")
+		var stats_before: Dictionary = Game.key_stats()
+		var tool_before: String = Game.tool_id
+		shop_early.call("_show_preview", "B2")
+		_check(Game.key_stats() == stats_before and Game.tool_id == tool_before, "Kaufvorschau verändert den Spielstand")
+		_check(String(shop_early.get("_preview").text).length() > 5, "Kaufvorschau bleibt leer")
 		var order_after: Array = (shop_early.get("_cards") as Dictionary).keys()
 		_check(order_before == order_after, "Karten im Shop springen nach dem Kauf herum")
 	for c in shop_early.CATEGORIES:
@@ -331,6 +336,13 @@ func _run() -> void:
 	_check(genders.size() == 2, "Partner: nicht beide Geschlechter")
 	_check(skins.size() >= 5, "Partner: zu wenig Hauttöne")
 	_check(hairs.size() >= 5, "Partner: zu wenig Haarfarben")
+
+	# Saugspuren: Optik dünnt aus, Krümelzahl bleibt
+	var main_field: CrumbField = Game.crumb_field
+	var remaining_before: int = main_field.remaining
+	main_field.comb_at(main_field.to_global(Vector3(1.0, 0, 1.0)), 0.6)
+	var combed: PackedByteArray = main_field.get("_combed")
+	_check(combed.count(1) > 0 and main_field.remaining == remaining_before, "Saugspuren funktionieren nicht")
 
 	# Leihhund Bello und Wurfarm
 	var dog: Node3D = get_tree().get_first_node_in_group("dog") as Node3D

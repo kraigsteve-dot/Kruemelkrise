@@ -38,6 +38,7 @@ var _buy_buttons: Dictionary = {}    # id -> Button
 var _cards: Dictionary = {}          # id -> PanelContainer
 var _category: String = "Werkzeug"
 var _refresh_timer: float = 0.0
+var _preview: Label
 
 
 func _ready() -> void:
@@ -205,6 +206,8 @@ func _build() -> void:
 		b.pressed.connect(func() -> void:
 			Sfx.click()
 			_category = key
+			if _preview != null:
+				_preview.text = tr("SHOP_PREVIEW_HINT")
 			_rebuild_all())
 		_tabs_box.add_child(b)
 		_tab_buttons[key] = b
@@ -225,6 +228,19 @@ func _build() -> void:
 	_empty = UiStyle.label("", 20, Color(0.8, 0.74, 0.66))
 	_empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	scroll_box.add_child(_empty)
+
+	# Kaufvorschau: was sich mit der Karte unter der Maus ändert
+	var preview_panel: PanelContainer = PanelContainer.new()
+	var psb: StyleBoxFlat = StyleBoxFlat.new()
+	psb.bg_color = Color(0.18, 0.13, 0.1)
+	psb.set_corner_radius_all(10)
+	psb.set_content_margin_all(10)
+	preview_panel.add_theme_stylebox_override("panel", psb)
+	outer.add_child(preview_panel)
+	_preview = UiStyle.label("SHOP_PREVIEW_HINT", 18, Color(0.75, 0.95, 0.65))
+	_preview.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	preview_panel.add_child(_preview)
 
 
 func _rebuild_all() -> void:
@@ -294,6 +310,7 @@ func _make_card(id: String) -> PanelContainer:
 	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
 	card.add_child(box)
+	card.mouse_entered.connect(_show_preview.bind(id))
 
 	var path_label: Label = UiStyle.label("PATH_" + String(Game.upgrade_by_id[id]["path"]), 13, Color(1.0, 0.7, 0.4))
 	path_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -354,6 +371,7 @@ func _make_card(id: String) -> PanelContainer:
 	buy.custom_minimum_size = Vector2(0, 42)
 	buy.add_theme_font_size_override("font_size", 19)
 	buy.pressed.connect(_on_buy_pressed.bind(id))
+	buy.mouse_entered.connect(_show_preview.bind(id))
 	box.add_child(buy)
 	_buy_buttons[id] = buy
 	_style_buy_button(id)
@@ -425,3 +443,50 @@ func _style_buy_button(id: String) -> void:
 
 func _on_buy_pressed(id: String) -> void:
 	Game.buy(id)
+	_show_preview(id)
+
+
+## Unten im Shop: "Saugrate 39/s → 55/s · Beutel 700 → 875" für die Karte unter der Maus.
+func _show_preview(id: String) -> void:
+	if _preview == null:
+		return
+	var name: String = Game.upgrade_name(id)
+	if Game.is_maxed(id):
+		_preview.text = "%s: %s" % [name, tr("SHOP_MAXED")]
+		return
+	var r: Array = Game.preview_stats(id)
+	var a: Dictionary = r[0]
+	var b: Dictionary = r[1]
+	var parts: Array[String] = []
+	for key in ["rate", "per_click", "radius", "bag", "speed", "helpers", "value", "reach", "dog"]:
+		var va: float = float(a[key])
+		var vb: float = float(b[key])
+		if is_equal_approx(va, vb):
+			continue
+		parts.append("%s %s → %s" % [tr("SHOP_STAT_" + key.to_upper()), _stat_value(key, va), _stat_value(key, vb)])
+	if parts.is_empty():
+		_preview.text = "%s: %s" % [name, Game.upgrade_desc(id)]
+	else:
+		_preview.text = "%s:  %s" % [name, "   ·   ".join(parts)]
+
+
+func _stat_value(key: String, v: float) -> String:
+	match key:
+		"rate", "helpers", "dog":
+			return "%s/s" % _small(v, 1)
+		"radius":
+			return "%s m" % _small(v, 2)
+		"speed", "reach":
+			return "%d %%" % int(round(v * 100.0))
+		"value":
+			return "×%s" % _small(v, 2)
+		_:
+			return NumberFormat.format(v)
+
+
+## Kleine Zahlen mit Nachkommastellen (sonst würde 1,6 als 1 angezeigt).
+func _small(v: float, decimals: int) -> String:
+	if v >= 100.0:
+		return NumberFormat.format(v)
+	var text: String = String.num(v, decimals)
+	return text.replace(".", ",") if NumberFormat.is_german() else text

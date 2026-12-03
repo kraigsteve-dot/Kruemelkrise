@@ -71,7 +71,8 @@ var tool_id: String = "W0"
 var dev_mode: bool = false         # Dev-Modus aus dem Hauptmenü: speichert nichts
 var dev_infinite_money: bool = false
 var dev_tool_override: String = "" # Dev-Modus: gezeigtes Werkzeug ("" = nach Käufen)
-var dev_speed: float = 1.0          # Dev-Modus: schneller laufen
+var dev_speed: float = 1.0
+var _silent_recompute: bool = false          # Dev-Modus: schneller laufen
 var tool_mode: String = "click"   # "click" oder "vacuum"
 var per_action: int = 1
 var tool_radius: float = 0.25
@@ -435,8 +436,46 @@ func _recompute() -> void:
 	move_speed_mult = 1.0 + move_pct
 	helper_rate = (people + (robots * robot_mult + drones) * machine_mult) * all_helper_mult
 
+	if _silent_recompute:
+		return
 	stats_changed.emit()
 	bag_changed.emit(bag, bag_capacity)
+
+
+## Kennzahlen für die Kaufvorschau im Shop.
+func key_stats() -> Dictionary:
+	return {
+		"rate": vacuum_rate if tool_mode == "vacuum" else 0.0,
+		"per_click": float(per_action) if tool_mode == "click" else 0.0,
+		"radius": tool_radius,
+		"bag": float(bag_capacity),
+		"speed": move_speed_mult,
+		"helpers": helper_rate,
+		"value": crumb_value,
+		"reach": bin_reach_mult,
+		"dog": dog_rate,
+	}
+
+
+## Was ändert sich, wenn man `id` eine Stufe weiter kauft? [vorher, nachher] als Kennzahlen.
+## Rechnet nur durch, ändert nichts am Spielstand und sendet keine Signale.
+func preview_stats(id: String) -> Array:
+	var before: Dictionary = key_stats()
+	if not upgrade_by_id.has(id) or is_maxed(id):
+		return [before, before]
+	var keep_levels: Dictionary = levels.duplicate()
+	var keep_bag: int = bag
+	var keep_tool: String = tool_id
+	levels[id] = get_level(id) + 1
+	_silent_recompute = true
+	_recompute()
+	var after: Dictionary = key_stats()
+	levels = keep_levels
+	_recompute()
+	_silent_recompute = false
+	bag = keep_bag
+	tool_id = keep_tool
+	return [before, after]
 
 
 ## Aktueller Geldwert pro Krümel inkl. Event-Boni.
@@ -951,6 +990,12 @@ func collect_at(world_pos: Vector3, radius: float, amount: int) -> int:
 			add_crumbs(taken, f.zone)
 			total += taken
 	return total
+
+
+## Saugspuren: Krümel-Optik unter dem Saugkreis ausdünnen (nur Optik, Zahlen bleiben).
+func comb_at(world_pos: Vector3, radius: float) -> void:
+	for id in fields:
+		(fields[id] as CrumbField).comb_at(world_pos, radius)
 
 
 ## Leihhund Bello frisst Krümel: zählt für die Sauberkeit (Zonen), bringt aber kein Geld.
