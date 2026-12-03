@@ -30,6 +30,7 @@ const MAIN_SCENE: String = "res://scenes/main.tscn"
 const MENU_SCENE: String = "res://ui/main_menu.tscn"
 const PROPOSAL_SCENE: String = "res://scenes/proposal.tscn"
 ## Ring gilt als freigelegt, wenn sein Feld auf diesen Anteil leer gesaugt ist.
+const DEV_MONEY: float = 1.0e15
 const RING_REVEAL_FILL: float = 0.35
 ## ... oder wenn die Spielfigur gezielt so viele Krümel genau aus diesem Feld saugt.
 ## So lohnt sich die Suche: Wer die richtige Stelle findet, hat den Ring in ca. 1 Minute.
@@ -66,6 +67,10 @@ var ring_player_taken: int = 0     # von der Spielfigur gezielt aus dem Ring-Fel
 
 # --- Abgeleitete Werte (werden in _recompute() gesetzt) ---
 var tool_id: String = "W0"
+var dev_mode: bool = false         # Dev-Modus aus dem Hauptmenü: speichert nichts
+var dev_infinite_money: bool = false
+var dev_tool_override: String = "" # Dev-Modus: gezeigtes Werkzeug ("" = nach Käufen)
+var dev_speed: float = 1.0          # Dev-Modus: schneller laufen
 var tool_mode: String = "click"   # "click" oder "vacuum"
 var per_action: int = 1
 var tool_radius: float = 0.25
@@ -251,6 +256,7 @@ func upgrade_gag(id: String) -> String:
 func _recompute() -> void:
 	var best_tier: int = -1
 	var best_click_tier: int = -1
+	tool_id = "W0"
 	tool_mode = "click"
 	per_action = 1
 	tool_radius = 0.25
@@ -291,12 +297,20 @@ func _recompute() -> void:
 	has_sniffer = false
 	xray_range = 0.0
 
+	var override_tier: int = -2
+	if dev_tool_override != "":
+		override_tier = -1
+		if upgrade_by_id.has(dev_tool_override):
+			override_tier = int(upgrade_by_id[dev_tool_override]["effect"].get("tier", -1))
 	for u in upgrades:
 		var id: String = String(u["id"])
 		var lvl: int = get_level(id)
+		var e: Dictionary = u["effect"]
+		# Dev-Modus: Werkzeug direkt wählen (alle Werkzeuge bis zu dieser Stufe gelten als gekauft).
+		if override_tier > -2 and String(e["type"]) == "tool":
+			lvl = 1 if int(e["tier"]) <= override_tier else 0
 		if lvl <= 0:
 			continue
-		var e: Dictionary = u["effect"]
 		match String(e["type"]):
 			"tool":
 				var tier: int = int(e["tier"])
@@ -430,7 +444,7 @@ func current_vacuum_rate() -> float:
 
 
 func current_move_mult() -> float:
-	var m: float = move_speed_mult
+	var m: float = move_speed_mult * dev_speed
 	if espresso_time_left > 0.0:
 		m *= 1.5
 	return m
@@ -672,6 +686,10 @@ func _process(delta: float) -> void:
 					crumbs_collected_changed.emit(crumbs_collected)
 					_pay(taken * zone_factor(field.zone))
 
+	if dev_mode and dev_infinite_money and money < DEV_MONEY * 0.5:
+		money = DEV_MONEY
+		money_changed.emit(money)
+
 	_autosave_timer += delta
 	if _autosave_timer >= AUTOSAVE_INTERVAL:
 		_autosave_timer = 0.0
@@ -742,6 +760,8 @@ func _reset_state() -> void:
 
 
 func save_game() -> void:
+	if dev_mode:
+		return   # Dev-Modus fasst den echten Spielstand nicht an
 	var data: Dictionary = {
 		"version": SAVE_VERSION,
 		"money": money,
@@ -1028,7 +1048,93 @@ func continue_after_proposal() -> void:
 func go_to_menu() -> void:
 	if playing:
 		save_game()
+	if dev_mode:
+		_leave_dev_mode()
 	playing = false
 	ui_open = false
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MENU_SCENE)
+
+
+# ---------------------------------------------------------------------------
+# Dev-Modus (Testen: unendlich Geld, alles freischalten; speichert nichts)
+# ---------------------------------------------------------------------------
+
+## Startet ein frisches Wohnzimmer im Dev-Modus. Der echte Spielstand bleibt unberührt.
+func start_dev_mode() -> void:
+	var keep_locale: String = locale
+	_reset_state()
+	set_locale(keep_locale)
+	dev_mode = true
+	dev_infinite_money = true
+	dev_tool_override = ""
+	dev_speed = 1.0
+	money = DEV_MONEY
+	pending_field_state = {}
+	_recompute()
+	money_changed.emit(money)
+	get_tree().change_scene_to_file(MAIN_SCENE)
+
+
+## Zurück zum echten Spielstand.
+func _leave_dev_mode() -> void:
+	dev_mode = false
+	dev_infinite_money = false
+	dev_tool_override = ""
+	dev_speed = 1.0
+	var keep_locale: String = locale
+	_reset_state()
+	pending_field_state = {}
+	if not load_game():
+		set_locale(keep_locale)
+	_recompute()
+	money_changed.emit(money)
+
+
+## Kauft ein Upgrade ohne Kosten und ohne Sperren (eine Stufe).
+func dev_buy(id: String) -> void:
+	if not upgrade_by_id.has(id) or is_maxed(id):
+		return
+	levels[id] = get_level(id) + 1
+	_recompute()
+	upgrade_bought.emit(id, get_level(id))
+	stats_changed.emit()
+
+
+## Alle Upgrades (oder nur die Zonen) auf Maximum. Gibt die Anzahl geänderter Upgrades zurück.
+func dev_unlock_all(zones_only: bool) -> int:
+	var changed: int = 0
+	for u in upgrades:
+		var id: String = String(u["id"])
+		if zones_only and not (id.begins_with("Z") and id.length() == 2):
+			continue
+		if not is_implemented(id) or is_maxed(id):
+			continue
+		levels[id] = get_max_level(id)
+		changed += 1
+	_recompute()
+	for id in levels:
+		upgrade_bought.emit(String(id), get_level(String(id)))
+	stats_changed.emit()
+	money_changed.emit(money)
+	return changed
+
+
+## Legt den Ring frei (öffnet dafür seine Zone). Gibt eine Statusmeldung zurück.
+func dev_reveal_ring() -> String:
+	if ring_state == "found":
+		return "Ring wurde schon gefunden."
+	if ring_state == "visible":
+		return "Ring liegt schon frei."
+	var zone_id: String = "Z%d" % ring_zone
+	if upgrade_by_id.has(zone_id) and get_level(zone_id) <= 0:
+		dev_buy(zone_id)
+	var field: CrumbField = ring_field()
+	if field == null:
+		return "Ring-Zone nicht gefunden."
+	if ring_cell < 0:
+		ring_cell = randi() % field.counts.size()
+	ring_state = "visible"
+	ring_position = field.cell_world_position(ring_cell)
+	ring_revealed.emit(ring_position)
+	return "Ring liegt frei (Zone %d)." % ring_zone

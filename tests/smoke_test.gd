@@ -325,6 +325,50 @@ func _run() -> void:
 	_check(skins.size() >= 5, "Partner: zu wenig Hauttöne")
 	_check(hairs.size() >= 5, "Partner: zu wenig Haarfarben")
 
+	# Dev-Modus: speichert nichts, Werkzeug wählbar, Zonen und Ring per Knopf
+	var had_save: bool = Game.has_save()
+	if had_save:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(Game.SAVE_PATH))
+	Game.dev_mode = true
+	Game.save_game()
+	_check(not Game.has_save(), "Dev-Modus überschreibt den Spielstand")
+	Game.dev_tool_override = "W5"
+	Game._recompute()
+	_check(Game.tool_id == "W5" and Game.tool_mode == "vacuum", "Dev-Werkzeugwahl greift nicht")
+	Game.dev_tool_override = "W0"
+	Game._recompute()
+	_check(Game.tool_id == "W0" and Game.tool_mode == "click", "Dev: bloße Hände nicht wählbar")
+	Game.dev_tool_override = ""
+	Game._recompute()
+	Game.dev_unlock_all(true)
+	_check(Game.is_zone_unlocked(5), "Dev: Zonen öffnen nicht")
+	var dev_panel: DevPanel = DevPanel.new()
+	main.add_child(dev_panel)
+	await _frames(3)
+	dev_panel.toggle()
+	_check(dev_panel.is_open() and Game.ui_open, "Dev-Panel öffnet nicht")
+	dev_panel.call("_cat")
+	dev_panel.call("_step_tool", 1)
+	dev_panel.toggle()
+	_check(not Game.ui_open, "Dev-Panel schließt nicht")
+	dev_panel.queue_free()
+	Game.dev_tool_override = ""
+	Game.dev_mode = false
+	Game._recompute()
+	var gallery: Node = load("res://scenes/dev/asset_gallery.tscn").instantiate()
+	add_child(gallery)
+	await _frames(3)
+	var entries: Array = gallery.get("_entries")
+	_check(entries.size() > 60, "Asset-Galerie findet zu wenig Modelle (%d)" % entries.size())
+	for k in 4:
+		gallery.call("_show", k * 20)
+		await _frames(2)
+		_check(gallery.get("_current") != null, "Asset-Galerie: Modell %d lädt nicht" % (k * 20))
+	gallery.call("_next_sound")
+	gallery.queue_free()
+	Game.ui_open = false
+	await _frames(3)
+
 	# Hauptszene schließen, Antrags-Szene komplett durchklicken
 	main.queue_free()
 	await _frames(5)

@@ -65,6 +65,8 @@ Neue Dateien kommen immer in den passenden Ordner. Keine Dateien im Projekt-Root
 - **Zonen:** eigene `CrumbField`-Knoten unter `Zones` in `main.tscn` (`zone`, `vertical_tolerance`, `extra_reach`). Sammeln läuft immer über `Game.collect_at()`, das alle Felder abfragt.
 - **Audio-Busse:** `Music` und `SFX` (`default_bus_layout.tres`), Lautstärken aus `Settings`.
 - **Vorschaubilder:** `xvfb-run godot --rendering-driver opengl3 res://tests/screenshots.tscn` rendert Menü, Zonen und Antrags-Szene nach `user://shots/`.
+- **Werkzeug in der Hand prüfen:** `xvfb-run godot --rendering-driver opengl3 res://tests/tool_shots.tscn` rendert jedes Werkzeug aus der Ich-Perspektive nach `user://tools/` (Lage einstellen in `TOOL_OFFSETS`, `scripts/player/tool_holder.gd`).
+- **Dev-Modus:** Knopf im Hauptmenü, im Spiel F1 (`scripts/ui/dev_panel.gd`). Speichert nie (`Game.dev_mode`), Texte dort bewusst nur Deutsch. Asset-Galerie: `scenes/dev/asset_gallery.tscn`.
 - **Balancing-Simulation:** `godot --headless res://tests/balance_sim.tscn -- <Ring-Zone 3|4|5> [Seed] [full]` spielt mit dem echten Code im Zeitraffer durch.
 - **Export (später):** `*.json` und `*.csv` müssen im Export enthalten sein (Export-Filter prüfen).
 
