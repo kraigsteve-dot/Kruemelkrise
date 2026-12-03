@@ -84,10 +84,10 @@ UPG_W10_NAME,Schwarzes Loch in einer Thermoskanne,Black Hole in a Thermos
 UPG_W10_DESC,Saugrate ×2 und saugt alles im Sichtfeld,Suction rate ×2 and sucks up everything in sight
 UPG_W10_GAG,Bitte nicht schütteln.,Please do not shake.
 UPG_S1_NAME,Turbo-Lunge,Turbo Lungs
-UPG_S1_DESC,"Saugrate +2,5 %",Suction rate +2.5%
+UPG_S1_DESC,Saugrate +6 %,Suction rate +6%
 UPG_S1_GAG,Ab Stufe 8 saugt er auch die Gardinen an.,From level 8 it sucks in the curtains too.
 UPG_S2_NAME,XXL-Düse,XXL Nozzle
-UPG_S2_DESC,"Saugradius +2,5 %",Suction radius +2.5%
+UPG_S2_DESC,Saugradius +5 %,Suction radius +5%
 UPG_S2_GAG,Jetzt mit 20 % mehr Düse. Wissenschaftlich nicht belegt.,Now with 20% more nozzle. Not scientifically proven.
 UPG_S3_NAME,Hausschuhe mit Rennstreifen,Racing-Stripe Slippers
 UPG_S3_DESC,Laufgeschwindigkeit +5 %,Movement speed +5%
@@ -114,13 +114,13 @@ UPG_B5_NAME,Schnellverschluss,Quick Release
 UPG_B5_DESC,Ausleeren dauert nur noch halb so lang,Emptying takes half as long
 UPG_B5_GAG,"Klick, zack, leer.","Click, zap, empty."
 UPG_B6_NAME,Müllrutsche,Trash Chute
-UPG_B6_DESC,Ausleeren von überall per Knopfdruck,Empty from anywhere at the push of a button
+UPG_B6_DESC,"Ausleeren von überall – die Rutsche behält aber 30 %. Am Mülleimer gibt es alles.","Empty from anywhere – but the chute keeps 30%. The bin pays in full."
 UPG_B6_GAG,Direkt durch die Wand. Der Vermieter weiß nichts.,Straight through the wall. The landlord doesn't know.
 UPG_B7_NAME,Pressbeutel,Compactor Bag
 UPG_B7_DESC,Beutel ×10,Bag ×10
 UPG_B7_GAG,Presst Krümel zu Krümelbriketts.,Presses crumbs into crumb briquettes.
 UPG_B8_NAME,Robbie leert automatisch,Robbie Empties For You
-UPG_B8_DESC,Beutel wird nebenbei geleert,Bag gets emptied automatically
+UPG_B8_DESC,"Beutel wird nebenbei geleert (über die Rutsche, also 30 % weniger)","Bag gets emptied automatically (through the chute, so 30% less)"
 UPG_B8_GAG,Robbie hat einen neuen Lieblingsjob.,Robbie has a new favourite job.
 UPG_B9_NAME,Portal-Beutel,Portal Bag
 UPG_B9_DESC,Unendlicher Beutel: direkte Auszahlung,Infinite bag: instant payout
@@ -204,13 +204,13 @@ UPG_Z2_NAME,Kissen-Ausklopfer,Cushion Beater
 UPG_Z2_DESC,Zone frei: zwischen den Sofakissen (ab 600.000 gesaugten Krümeln),"Zone unlocked: between the sofa cushions (from 600,000 crumbs collected)"
 UPG_Z2_GAG,Die Schatzkammer jeder Wohnung.,Every home's treasure chamber.
 UPG_Z3_NAME,Heizkörperbürste,Radiator Brush
-UPG_Z3_DESC,"Zone frei: hinter der Heizung (ab 1,1 Mio. gesaugten Krümeln)",Zone unlocked: behind the radiator (from 1.1M crumbs collected)
+UPG_Z3_DESC,"Zone frei: hinter der Heizung (ab 1,5 Mio. gesaugten Krümeln)",Zone unlocked: behind the radiator (from 1.5M crumbs collected)
 UPG_Z3_GAG,Seit dem Einzug nicht mehr betreten.,Nobody has been back there since moving in.
 UPG_Z4_NAME,Opas Klappleiter,Grandpa's Stepladder
-UPG_Z4_DESC,"Zone frei: auf dem Bücherregal (ab 1,6 Mio. gesaugten Krümeln)",Zone unlocked: on top of the bookshelf (from 1.6M crumbs collected)
+UPG_Z4_DESC,"Zone frei: auf dem Bücherregal (ab 2,2 Mio. gesaugten Krümeln)",Zone unlocked: on top of the bookshelf (from 2.2M crumbs collected)
 UPG_Z4_GAG,Krümel auf dem Regal? Fragen Sie nicht.,Crumbs on the shelf? Don't ask.
 UPG_Z5_NAME,Fitnessstudio-Abo,Gym Membership
-UPG_Z5_DESC,Zone frei: unter dem Teppichrand (ab 2 Mio. gesaugten Krümeln),Zone unlocked: under the carpet edge (from 2M crumbs collected)
+UPG_Z5_DESC,"Zone frei: unter dem Teppichrand (ab 2,8 Mio. gesaugten Krümeln)",Zone unlocked: under the carpet edge (from 2.8M crumbs collected)
 UPG_Z5_GAG,Man muss den Teppich anheben können. Leg Day.,You have to be able to lift the carpet. Leg day.
 UPG_E1_NAME,Pfand-Profi,Deposit Pro
 UPG_E1_DESC,Fundstücke bringen +25 % pro Stufe,Finds earn +25% per level

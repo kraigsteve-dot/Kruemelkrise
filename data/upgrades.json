@@ -65,7 +65,7 @@
     "type": "tool",
     "tier": 3,
     "mode": "vacuum",
-    "rate": 25,
+    "rate": 30,
     "radius": 0.5
    }
   },
@@ -82,7 +82,7 @@
     "type": "tool",
     "tier": 4,
     "mode": "vacuum",
-    "rate_mult": 1.25
+    "rate_mult": 1.4
    }
   },
   {
@@ -98,7 +98,7 @@
     "type": "tool",
     "tier": 5,
     "mode": "vacuum",
-    "rate_mult": 1.25
+    "rate_mult": 1.4
    }
   },
   {
@@ -114,7 +114,7 @@
     "type": "tool",
     "tier": 6,
     "mode": "vacuum",
-    "rate_mult": 1.25
+    "rate_mult": 1.4
    }
   },
   {
@@ -130,7 +130,7 @@
     "type": "tool",
     "tier": 7,
     "mode": "vacuum",
-    "rate_mult": 1.25
+    "rate_mult": 1.4
    }
   },
   {
@@ -146,7 +146,7 @@
     "type": "tool",
     "tier": 8,
     "mode": "vacuum",
-    "rate_mult": 1.25
+    "rate_mult": 1.4
    }
   },
   {
@@ -162,7 +162,7 @@
     "type": "tool",
     "tier": 9,
     "mode": "vacuum",
-    "rate_mult": 1.25
+    "rate_mult": 1.4
    }
   },
   {
@@ -178,7 +178,7 @@
     "type": "tool",
     "tier": 10,
     "mode": "vacuum",
-    "rate_mult": 1.25
+    "rate_mult": 1.4
    }
   },
   {
@@ -200,15 +200,15 @@
   {
    "id": "S1",
    "path": "Saugkraft",
-   "max_level": 10,
+   "max_level": 20,
    "base_cost": 23,
-   "cost_factor": 1.35,
+   "cost_factor": 1.4,
    "phase": "Früh",
    "requires": "W3",
    "implemented": true,
    "effect": {
     "type": "suction_rate_pct",
-    "value": 0.025
+    "value": 0.06
    }
   },
   {
@@ -222,7 +222,7 @@
    "implemented": true,
    "effect": {
     "type": "suction_radius_pct",
-    "value": 0.025
+    "value": 0.05
    }
   },
   {
@@ -773,7 +773,7 @@
    "effect": {
     "type": "zone",
     "zone": 3,
-    "gate": 1100000
+    "gate": 1500000
    }
   },
   {
@@ -788,7 +788,7 @@
    "effect": {
     "type": "zone",
     "zone": 4,
-    "gate": 1600000
+    "gate": 2200000
    }
   },
   {
@@ -803,7 +803,7 @@
    "effect": {
     "type": "zone",
     "zone": 5,
-    "gate": 2000000
+    "gate": 2800000
    }
   },
   {
