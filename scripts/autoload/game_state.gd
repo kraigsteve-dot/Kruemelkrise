@@ -83,6 +83,9 @@ var auto_empty: bool = false
 var has_chute: bool = false
 var has_second_bin: bool = false
 var bin_closer: bool = false
+var bin_reach_mult: float = 1.0     # Wurfarm: Mülleimer-Reichweite
+var dog_rate: float = 0.0           # Leihhund Bello: frisst so viele Krümel pro Sekunde (kein Geld)
+var dog_radius: float = 0.0
 var crumb_value: float = 1.0
 var payout_bonus: float = 1.0
 var move_speed_mult: float = 1.0
@@ -273,6 +276,9 @@ func _recompute() -> void:
 	has_chute = false
 	has_second_bin = false
 	bin_closer = false
+	bin_reach_mult = 1.0
+	dog_rate = 0.0
+	dog_radius = 0.0
 	var value_mult: float = 1.0
 	var value_pct: float = 0.0
 	var income_pct: float = 0.0
@@ -330,6 +336,11 @@ func _recompute() -> void:
 				suction_pct += float(e["value"]) * lvl
 			"suction_radius_pct":
 				radius_pct += float(e["value"]) * lvl
+			"bin_reach":
+				bin_reach_mult += float(e["value"]) * lvl
+			"dog":
+				dog_rate = float(e["rate"])
+				dog_radius = float(e["radius"])
 			"move_speed_pct", "speed_pct":
 				move_pct += float(e["value"]) * lvl
 			"turbo":
@@ -938,6 +949,21 @@ func collect_at(world_pos: Vector3, radius: float, amount: int) -> int:
 		if taken > 0:
 			add_crumbs(taken, f.zone)
 			total += taken
+	return total
+
+
+## Leihhund Bello frisst Krümel: zählt für die Sauberkeit (Zonen), bringt aber kein Geld.
+func dog_eat(world_pos: Vector3, amount: int) -> int:
+	var total: int = 0
+	for id in fields:
+		if total >= amount:
+			break
+		var f: CrumbField = fields[id]
+		total += f.take_at(world_pos, dog_radius, amount - total)
+	if total > 0:
+		crumbs_collected += total
+		_add_stat("dog_eaten", total)
+		crumbs_collected_changed.emit(crumbs_collected)
 	return total
 
 
