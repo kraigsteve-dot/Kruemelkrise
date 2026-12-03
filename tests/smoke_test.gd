@@ -53,6 +53,30 @@ func _run() -> void:
 	Game.near_bins = 0
 	_check(Game.money > before, "Ausleeren bringt kein Geld")
 
+	# Shop: Kategorien, Karten, Kaufen per Knopf
+	var shop_early: Node = main.get_node("Shop")
+	var money_backup: float = Game.money
+	Game.money = 500.0
+	shop_early.open()
+	await _frames(5)
+	_check(shop_early.get("_category") == "ready", "Shop startet nicht auf 'Jetzt kaufbar'")
+	var buy_buttons: Dictionary = shop_early.get("_buy_buttons")
+	_check(not buy_buttons.is_empty(), "Shop zeigt keine kaufbaren Karten")
+	if not buy_buttons.is_empty():
+		var first_id: String = buy_buttons.keys()[0]
+		var level_before: int = Game.get_level(first_id)
+		var first_button: Button = buy_buttons[first_id]
+		_check(_click_blocker(shop_early, first_button) == null, "Klicks im Shop werden geschluckt")
+		first_button.pressed.emit()
+		await _frames(3)
+		_check(Game.get_level(first_id) == level_before + 1, "Kaufen im Shop klappt nicht")
+	for c in shop_early.CATEGORIES:
+		shop_early.set("_category", c["key"])
+		shop_early.call("_rebuild_all")
+		await _frames(2)
+	shop_early.close()
+	Game.money = money_backup
+
 	# Jeder Fund bringt Geld (auch Trödel, ohne Upgrade)
 	var chance_before: float = Game.find_chance_per_crumb
 	Game.find_chance_per_crumb = 1.0

@@ -70,6 +70,16 @@ func _run() -> void:
 	Game.item_found.emit("remote", 1234.0)
 	await _frames(8)
 	await _shot("02b_find_card")
+	Game.money = 2500.0
+	main.get_node("Shop").open()
+	await _frames(15)
+	await _shot("02c_shop")
+	main.get_node("Shop").set("_category", "Werkzeug")
+	main.get_node("Shop").call("_rebuild_all")
+	await _frames(10)
+	await _shot("02d_shop_helpers")
+	main.get_node("Shop").close()
+	Game.money = 0.0
 	main.get_node("HUD").hide()
 	Game.crumbs_collected = 4.0e6
 	Game.money = 1.0e15

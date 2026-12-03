@@ -9,6 +9,7 @@ Schauplatz ist ein riesiger Teppich, auf dem überall bunte Krümel liegen – u
 
 ## Was ist bisher drin?
 
+- **Shop mit Kategorien:** links Kategorien mit Zähler („Jetzt kaufbar (8)“), rechts Karten mit Stufe, Wirkung und grünem Kaufen-Knopf; gesperrte Werkzeuge bis zum Schwarzen Loch als Vorschau
 - **Zielanzeige oben rechts:** nächstes Werkzeug mit Fortschrittsbalken, nächste Zone mit Schwelle, wie sauber der Raum ist
 - **Riesiges Wohnzimmer (28 × 22 m, Teppich 18 × 14 m),** Mülleimer weit weg in der Ecke
 - **Gemütliches Wohnzimmer:** Decke mit Hängelampe, Fenster mit Vorhängen, Fernseher auf Lowboard, Beistelltisch mit Lampe, Pflanzen, Bilder, Wanduhr, Bücher im Regal

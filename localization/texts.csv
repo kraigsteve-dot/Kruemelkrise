@@ -28,7 +28,7 @@ SHOP_SOON,Kommt bald,Coming soon
 SHOP_LEVEL,Stufe %d / %d,Level %d / %d
 SHOP_GOAL,Das große Ziel,The ultimate goal
 SHOP_CLOSE,Schließen (Tab),Close (Tab)
-SHOP_EMPTY,Gerade nichts im Angebot. Weitersammeln!,Nothing on offer right now. Keep collecting!
+SHOP_EMPTY,Hier gibt es gerade nichts (mehr) zu kaufen.,Nothing (left) to buy here right now.
 SHOP_LANGUAGE,Sprache: Deutsch,Language: English
 SHOP_RESET,Spielstand zurücksetzen,Reset save game
 SHOP_RESET_CONFIRM,Wirklich? Nochmal klicken,Really? Click again
@@ -420,3 +420,14 @@ GOAL_DONE,Das Schwarze Loch gehört dir.,The black hole is yours.
 GOAL_ZONE,Nächste Zone: %s – ab %s gesaugten Krümeln (%d %%),Next zone: %s – from %s crumbs collected (%d%%)
 GOAL_RING,Der Ring liegt irgendwo in den Zonen 3–5.,The ring is somewhere in zones 3–5.
 GOAL_CLEAN,Raum sauber: %s %%,Room clean: %s%%
+SHOP_TAB_READY,Jetzt kaufbar,Buy now
+SHOP_TAB_WERKZEUG,Werkzeuge,Tools
+SHOP_TAB_SAUGKRAFT,Saugkraft & Tempo,Suction & speed
+SHOP_TAB_BEUTEL,Beutel & Mülleimer,Bag & bin
+SHOP_TAB_HELFER,Helfer,Helpers
+SHOP_TAB_KRUEMELWERT,Krümel-Karriere,Crumb career
+SHOP_TAB_ZONE,Zonen,Zones
+SHOP_TAB_SUCHE,Ringsuche,Ring search
+SHOP_TAB_EXTRAS,Funde & Boosts,Finds & boosts
+SHOP_EMPTY_READY,"Gerade reicht das Geld für nichts. Weitersammeln – oder schau in die Kategorien, worauf du sparst.",Nothing affordable right now. Keep collecting – or browse the categories to see what you're saving for.
+SHOP_NEEDS,Braucht zuerst: %s,Requires: %s
