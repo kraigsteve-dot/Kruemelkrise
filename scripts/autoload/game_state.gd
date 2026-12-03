@@ -30,6 +30,7 @@ const MAIN_SCENE: String = "res://scenes/main.tscn"
 const MENU_SCENE: String = "res://ui/main_menu.tscn"
 const PROPOSAL_SCENE: String = "res://scenes/proposal.tscn"
 ## Ring gilt als freigelegt, wenn sein Feld auf diesen Anteil leer gesaugt ist.
+const CHUTE_KEEP: float = 0.7   # Müllrutsche/automatisch leeren: 30 % gehen verloren
 const DEV_MONEY: float = 1.0e15
 const RING_REVEAL_FILL: float = 0.35
 ## ... oder wenn die Spielfigur gezielt so viele Krümel genau aus diesem Feld saugt.
@@ -512,6 +513,9 @@ func empty_bag() -> void:
 	if bag <= 0:
 		return
 	var units: float = bag_units if bag_units > 0.0 else float(bag)
+	# Fern vom Mülleimer (Rutsche oder automatisch) gibt es nur einen Teil.
+	if near_bins <= 0:
+		units *= CHUTE_KEEP
 	bag = 0
 	bag_units = 0.0
 	var earned: float = _pay(units)

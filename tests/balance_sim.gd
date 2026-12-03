@@ -14,6 +14,7 @@ const SEARCH_TIME_SNIFFER: float = 90.0
 
 var _t: float = 0.0
 var _trip_left: float = 0.0
+var _trip_chute: bool = false
 var _events: Array[String] = []
 var _last_buy: float = 0.0
 var _longest_gap: float = 0.0
@@ -80,7 +81,7 @@ func _run() -> void:
 		if _trip_left > 0.0:
 			_trip_left -= DT
 			if _trip_left <= 0.0:
-				Game.near_bins = 1
+				Game.near_bins = 0 if _trip_chute else 1
 				Game.empty_bag()
 				Game.near_bins = 0
 			continue
@@ -107,7 +108,9 @@ func _run() -> void:
 				Game.empty_bag()
 			elif Game.has_chute:
 				_trip_left = 1.5
+				_trip_chute = true
 			else:
+				_trip_chute = false
 				var dist: float = 26.0   # Hin- und Rückweg zum Mülleimer in der Ecke (großer Raum)
 				if Game.bin_closer:
 					dist *= 0.7

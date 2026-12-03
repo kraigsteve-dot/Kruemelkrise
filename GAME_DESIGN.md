@@ -32,7 +32,7 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
   Erstes Upgrade nach 30–60 s, Handsauger nach ca. 5 min.
 - **Beutel:** Geld gibt es erst beim Ausleeren am Mülleimer.
 - **Teuerster Sauger** ist von Anfang an ausgegraut mit Preis sichtbar.
-- **Zonen öffnen sich durch Sauberkeit UND Geld:** ab 0,25 / 0,6 / 1,1 / 1,6 / 2,0 Mio. gesaugten Krümeln.
+- **Zonen öffnen sich durch Sauberkeit UND Geld:** ab 0,25 / 0,6 / 1,5 / 2,2 / 2,8 Mio. gesaugten Krümeln.
   Zonen: unter dem Sofa (600 Tsd.), zwischen den Kissen (300 Tsd.), hinter der Heizung (400 Tsd.),
   oben auf dem Regal (300 Tsd.), unter dem Teppichrand (400 Tsd.). Zusammen mit dem Teppich 5 Mio. Krümel.
   Krümel in Zone n sind 2ⁿ-mal so viel wert.
@@ -40,15 +40,17 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
 - **Tastenbelegung:** E = Ausleeren/Interagieren, T = Turbo, Q = Espresso, Tab = Shop.
 - **Spieltempo-Regel:** Geld darf absurd eskalieren, der Krümel-Durchsatz (Krümel pro Sekunde) bleibt begrenzt.
   Sonst ist der Raum in Minuten leer (Ergebnis der Balancing-Simulation vom 01.12.2026).
-- **Balancing-Stand (Simulation 02.12.2026 abends, großer Raum, `tests/balance_sim.tscn`):**
+- **Balancing-Stand (Simulation 03.12.2026, nach Feedback „Mitte zu zäh, Rutsche zu stark“):**
   Bot klickt 4×/s, sammelt 75 % der Zeit, kauft immer das günstigste Upgrade, läuft 26 m zum Mülleimer und zurück.
-  Handsauger nach ca. 5,5 min, Nass-Trocken-Sauger ca. 35 min, Wagenheber ca. 1:15 h,
-  Ring nach ca. 2:20 h (Zone 3), 2:40 h (Zone 4), 3:00 h (Zone 5),
-  Schwarzes Loch ca. 3:15 h, Raum komplett leer ca. 3:45 h, insgesamt ca. 37 Bio. Münzen verdient.
+  Jeder Sauger ab Omas Bodenstaubsauger saugt ×1,4 schneller als der vorige (vorher ×1,25), Turbo-Lunge +6 % je Stufe (max. 20).
+  Müllrutsche und automatisches Leeren behalten 30 % – am Mülleimer gibt es alles.
+  Nass-Trocken-Sauger ca. 26 min, Wagenheber ca. 48 min,
+  Ring nach ca. 1:33 h (Zone 3), 1:44 h (Zone 4), 1:52 h (Zone 5),
+  Schwarzes Loch ca. 1:55 h, Raum komplett leer ca. 2:05 h, insgesamt ca. 33 Bio. Münzen verdient.
 - **Raum:** 28 × 22 m, Teppich 18 × 14 m, Mülleimer in der Ecke gut 4 m vom Teppich entfernt
   (vom Mülleimer aus erreicht man den Teppich nicht – erst nach "Mülleimer rückt näher").
 - **Werkzeuge:** Hände 1, Handfeger 2, Kehrschaufel 3 Krümel pro Klick (max. ca. 5,5 Klicks/s);
-  Akku-Handsauger 25 Krümel/s – Saugen ist immer klar besser als Klicken.
+  Akku-Handsauger 30 Krümel/s – Saugen ist immer klar besser als Klicken.
 - **Wichtig:** Krümel sind endlich (5 Mio.), also ist auch das Geld endlich. Späte Preise müssen zur
   erreichbaren Geldmenge passen – nach Änderungen an Preisen/Werten immer die Simulation laufen lassen.
 - **Zielspielzeit:** 3–5 Stunden bis zum Ring.
