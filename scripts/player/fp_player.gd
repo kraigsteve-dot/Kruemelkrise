@@ -121,6 +121,7 @@ func _collect(amount: int) -> void:
 	_last_collect_point = point
 	var taken: int = Game.collect_at(point, Game.tool_radius, mini(amount, space))
 	if taken > 0:
+		Game.comb_at(point, Game.tool_radius)
 		Game.player_collected.emit(taken)
 		_show_crumb_fx(point)
 

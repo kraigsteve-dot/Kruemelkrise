@@ -45,6 +45,10 @@ var _multimesh: MultiMesh
 var _base_transforms: Array[Transform3D] = []
 var _visible_per_cell: PackedInt32Array = PackedInt32Array()
 var _instance_visible: PackedByteArray = PackedByteArray()
+var _combed: PackedByteArray = PackedByteArray()   # Saugspur: von hier ist die oberste Schicht weg
+
+## In einer Saugspur bleibt nur jeder n-te Krümel sichtbar (der Rest steckt tiefer im Teppich).
+const COMB_KEEP_EVERY: int = 10
 
 const HIDDEN_OFFSET: Vector3 = Vector3(0.0, -50.0, 0.0)
 
@@ -133,6 +137,8 @@ func _build_multimesh() -> void:
 	_multimesh.instance_count = cols * rows * visual_per_cell
 	_instance_visible.resize(_multimesh.instance_count)
 	_instance_visible.fill(1)
+	_combed.resize(_multimesh.instance_count)
+	_combed.fill(0)
 
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = random_seed
@@ -212,9 +218,45 @@ func _update_cell_visual(cell: int, near: Vector3 = Vector3.INF) -> void:
 func _set_instance(index: int, visible_now: bool) -> void:
 	_instance_visible[index] = 1 if visible_now else 0
 	var t: Transform3D = _base_transforms[index]
-	if not visible_now:
+	if not visible_now or _combed_hidden(index):
 		t.origin += HIDDEN_OFFSET
 	_multimesh.set_instance_transform(index, t)
+
+
+func _combed_hidden(index: int) -> bool:
+	return _combed[index] == 1 and index % COMB_KEEP_EVERY != 0
+
+
+## Saugspur: Alle Krümel-Modelle im Kreis werden ausgedünnt – man sieht sofort,
+## wo man gesaugt hat. Reine Optik, die Krümelzahl ändert sich dadurch nicht.
+func comb_at(world_pos: Vector3, radius: float) -> void:
+	if _multimesh == null or not is_unlocked() or remaining <= 0:
+		return
+	var local: Vector3 = to_local(world_pos)
+	if absf(local.y) > vertical_tolerance:
+		return
+	radius += extra_reach
+	var half: Vector2 = size * 0.5
+	if local.x < -half.x - radius or local.x > half.x + radius or local.z < -half.y - radius or local.z > half.y + radius:
+		return
+	var min_cx: int = clampi(int(floor((local.x - radius + half.x) / cell_size)), 0, cols - 1)
+	var max_cx: int = clampi(int(floor((local.x + radius + half.x) / cell_size)), 0, cols - 1)
+	var min_cz: int = clampi(int(floor((local.z - radius + half.y) / cell_size)), 0, rows - 1)
+	var max_cz: int = clampi(int(floor((local.z + radius + half.y) / cell_size)), 0, rows - 1)
+	var r2: float = radius * radius
+	for cz in range(min_cz, max_cz + 1):
+		for cx in range(min_cx, max_cx + 1):
+			var base: int = (cz * cols + cx) * visual_per_cell
+			for k in visual_per_cell:
+				var index: int = base + k
+				if _combed[index] == 1:
+					continue
+				var o: Vector3 = _base_transforms[index].origin
+				if (o.x - local.x) * (o.x - local.x) + (o.z - local.z) * (o.z - local.z) > r2:
+					continue
+				_combed[index] = 1
+				if _instance_visible[index] == 1 and _combed_hidden(index):
+					_set_instance(index, true)
 
 
 func _recount() -> void:
