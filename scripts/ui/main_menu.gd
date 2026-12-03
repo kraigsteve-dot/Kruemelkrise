@@ -84,7 +84,7 @@ func _ready() -> void:
 	_collection.closed.connect(func() -> void: _outer.show())
 	coll_center.add_child(_collection)
 
-	var version: Label = UiStyle.label("v" + str(ProjectSettings.get_setting("application/config/version", "")), 16, UiStyle.BROWN)
+	var version: Label = UiStyle.label(_version_text(), 16, UiStyle.BROWN)
 	version.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	version.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	version.position -= Vector2(16, 12)
@@ -96,6 +96,16 @@ func _ready() -> void:
 		_continue.grab_focus()
 	else:
 		_new_game.grab_focus()
+
+
+## Version + Build-Kennung (Commit), damit man sieht, welcher Build läuft.
+func _version_text() -> String:
+	var text: String = "v" + str(ProjectSettings.get_setting("application/config/version", ""))
+	if FileAccess.file_exists("res://data/build_info.json"):
+		var info: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/build_info.json"))
+		if info is Dictionary:
+			text += "  ·  Build %s (%s)" % [info.get("commit", "?"), info.get("date", "?")]
+	return text
 
 
 func _refresh() -> void:
