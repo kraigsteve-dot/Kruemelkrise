@@ -72,6 +72,11 @@ func _run() -> void:
 		if steps % 2000 == 0:
 			await get_tree().process_frame   # Engine kurz arbeiten lassen (Speicher, Tweens)
 		Game._process(DT)   # Helfer, Boost-Zeiten, Schwiegermutter
+		if Game.dog_rate > 0.0:   # Leihhund: frisst irgendwo in der Nähe, zählt nur für Zonen
+			var dog_field: CrumbField = Game._pick_helper_field()
+			if dog_field != null:
+				var eaten: int = dog_field.take_random(int(Game.dog_rate * DT))
+				Game.crumbs_collected += eaten
 		_buy_upgrades()
 		if Game.has_turbo and Game.turbo_cooldown_left <= 0.0 and Game.tool_mode == "vacuum":
 			Game.activate_turbo()

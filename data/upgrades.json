@@ -236,7 +236,7 @@
    "implemented": true,
    "effect": {
     "type": "move_speed_pct",
-    "value": 0.05
+    "value": 0.1
    }
   },
   {
@@ -332,9 +332,8 @@
    "cost_factor": 1.8,
    "phase": "Früh",
    "requires": "B3",
-   "implemented": false,
    "effect": {
-    "type": "empty_speed",
+    "type": "bin_reach",
     "value": 0.5
    }
   },
@@ -444,10 +443,10 @@
    "cost_factor": 1,
    "phase": "Früh",
    "requires": null,
-   "implemented": false,
    "effect": {
     "type": "dog",
-    "radius": 2.0
+    "radius": 1.0,
+    "rate": 50
    }
   },
   {
@@ -743,7 +742,7 @@
    "effect": {
     "type": "zone",
     "zone": 1,
-    "gate": 250000
+    "gate": 60000
    }
   },
   {
@@ -758,7 +757,7 @@
    "effect": {
     "type": "zone",
     "zone": 2,
-    "gate": 600000
+    "gate": 450000
    }
   },
   {
@@ -890,7 +889,7 @@
    "implemented": true,
    "effect": {
     "type": "speed_pct",
-    "value": 0.05
+    "value": 0.1
    }
   },
   {

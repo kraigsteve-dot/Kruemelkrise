@@ -325,6 +325,27 @@ func _run() -> void:
 	_check(skins.size() >= 5, "Partner: zu wenig Hauttöne")
 	_check(hairs.size() >= 5, "Partner: zu wenig Haarfarben")
 
+	# Leihhund Bello und Wurfarm
+	var dog: Node3D = get_tree().get_first_node_in_group("dog") as Node3D
+	_check(dog != null and dog.visible == (Game.dog_rate > 0.0), "Hund fehlt oder ist ohne Upgrade sichtbar")
+	Game.levels["H4"] = 1
+	Game.levels["B5"] = 2
+	Game._recompute()
+	Game.stats_changed.emit()
+	await _frames(2)
+	_check(dog.visible and Game.dog_rate > 0.0, "Hund erscheint nicht")
+	var before_dog: float = Game.crumbs_collected
+	var money_dog: float = Game.money
+	dog.global_position = Vector3(0, 0, 2)
+	Game.dog_radius = 1.0
+	var eaten: int = Game.dog_eat(Vector3(0, 0, 2), 200)
+	_check(eaten > 0 and Game.crumbs_collected > before_dog and is_equal_approx(Game.money, money_dog), "Hund frisst nicht richtig (zählt, aber kein Geld)")
+	_check(is_equal_approx(Game.bin_reach_mult, 2.0), "Wurfarm wirkt nicht")
+	Game.levels.erase("H4")
+	Game.levels.erase("B5")
+	Game._recompute()
+	Game.stats_changed.emit()
+
 	# Dev-Modus: speichert nichts, Werkzeug wählbar, Zonen und Ring per Knopf
 	var had_save: bool = Game.has_save()
 	if had_save:

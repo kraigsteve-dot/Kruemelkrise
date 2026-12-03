@@ -90,7 +90,7 @@ UPG_S2_NAME,XXL-Düse,XXL Nozzle
 UPG_S2_DESC,Saugradius +5 %,Suction radius +5%
 UPG_S2_GAG,Jetzt mit 20 % mehr Düse. Wissenschaftlich nicht belegt.,Now with 20% more nozzle. Not scientifically proven.
 UPG_S3_NAME,Hausschuhe mit Rennstreifen,Racing-Stripe Slippers
-UPG_S3_DESC,Laufgeschwindigkeit +5 %,Movement speed +5%
+UPG_S3_DESC,Laufgeschwindigkeit +10 %,Movement speed +10%
 UPG_S3_GAG,Drei Streifen = dreimal schneller. Fast.,Three stripes = three times faster. Almost.
 UPG_S4_NAME,Turbo-Knopf,Turbo Button
 UPG_S4_DESC,"Taste T: 5 s Saugrate ×5, Abklingzeit 60 s (−5 s pro Stufe)","Key T: 5 s suction ×5, cooldown 60 s (−5 s per level)"
@@ -110,9 +110,9 @@ UPG_B3_GAG,Ästhetik? Egal. Effizienz!,Aesthetics? Who cares. Efficiency!
 UPG_B4_NAME,Mülleimer-Filiale,Bin Franchise
 UPG_B4_DESC,Zweiter Ausleerpunkt im Raum,Second emptying point in the room
 UPG_B4_GAG,Expansion! Jetzt auch in der Sofaecke.,Expansion! Now also in the sofa corner.
-UPG_B5_NAME,Schnellverschluss,Quick Release
-UPG_B5_DESC,Ausleeren dauert nur noch halb so lang,Emptying takes half as long
-UPG_B5_GAG,"Klick, zack, leer.","Click, zap, empty."
+UPG_B5_NAME,Wurfarm,Throwing Arm
+UPG_B5_DESC,"Mülleimer-Reichweite +50 %: du leerst aus größerer Entfernung","Bin reach +50%: empty from further away"
+UPG_B5_GAG,"Drei Punkte. Meistens.","Three points. Mostly."
 UPG_B6_NAME,Müllrutsche,Trash Chute
 UPG_B6_DESC,"Ausleeren von überall – die Rutsche behält aber 30 %. Am Mülleimer gibt es alles.","Empty from anywhere – but the chute keeps 30%. The bin pays in full."
 UPG_B6_GAG,Direkt durch die Wand. Der Vermieter weiß nichts.,Straight through the wall. The landlord doesn't know.
@@ -135,7 +135,7 @@ UPG_H3_NAME,Kartiermodus,Mapping Mode
 UPG_H3_DESC,Roboter fahren in Bahnen: +50 %,Robots drive in lanes: +50%
 UPG_H3_GAG,Robbie hat jetzt einen Plan. Und WLAN.,Robbie has a plan now. And Wi-Fi.
 UPG_H4_NAME,Leihhund Bello,Bello the Borrowed Dog
-UPG_H4_DESC,"Frisst Krümel im Umkreis von 2 m (kein Geld!), legt Fläche frei: hilft bei der Ringsuche","Eats crumbs within 2 m (no money!), clears space: helps find the ring"
+UPG_H4_DESC,"Läuft mit und frisst 50 Krümel/s (kein Geld, zählt aber für neue Zonen), legt Fläche frei","Follows you and eats 50 crumbs/s (no money, but counts towards new zones), clears space"
 UPG_H4_GAG,"Frisst nur die leckeren. Chips ja, Brokkoli nein.","Only eats the tasty ones. Crisps yes, broccoli no."
 UPG_H5_NAME,Hausmeister Horst,Horst the Caretaker
 UPG_H5_DESC,+1 Horst: 6 Krümel/s,+1 Horst: 6 crumbs/s
@@ -198,10 +198,10 @@ UPG_F7_NAME,Röntgenbrille aus dem Comicheft,Comic Book X-Ray Specs
 UPG_F7_DESC,Im Umkreis von 5 m leuchtet ein Kreis auf: Irgendwo darin liegt der Ring,Within 5 m a circle lights up: the ring is somewhere inside
 UPG_F7_GAG,Hat 1 Dollar gekostet. Funktioniert trotzdem.,Cost 1 dollar. Works anyway.
 UPG_Z1_NAME,Wagenheber,Car Jack
-UPG_Z1_DESC,Zone frei: unter dem Sofa (ab 250.000 gesaugten Krümeln),"Zone unlocked: under the sofa (from 250,000 crumbs collected)"
+UPG_Z1_DESC,Zone frei: unter dem Sofa (ab 60.000 gesaugten Krümeln),"Zone unlocked: under the sofa (from 60,000 crumbs collected)"
 UPG_Z1_GAG,"Was da unten liegt, bleibt unter uns.",What lies down there stays between us.
 UPG_Z2_NAME,Kissen-Ausklopfer,Cushion Beater
-UPG_Z2_DESC,Zone frei: zwischen den Sofakissen (ab 600.000 gesaugten Krümeln),"Zone unlocked: between the sofa cushions (from 600,000 crumbs collected)"
+UPG_Z2_DESC,Zone frei: zwischen den Sofakissen (ab 450.000 gesaugten Krümeln),"Zone unlocked: between the sofa cushions (from 450,000 crumbs collected)"
 UPG_Z2_GAG,Die Schatzkammer jeder Wohnung.,Every home's treasure chamber.
 UPG_Z3_NAME,Heizkörperbürste,Radiator Brush
 UPG_Z3_DESC,"Zone frei: hinter der Heizung (ab 1,5 Mio. gesaugten Krümeln)",Zone unlocked: behind the radiator (from 1.5M crumbs collected)
@@ -228,7 +228,7 @@ UPG_X1_NAME,Doppelter Espresso,Double Espresso
 UPG_X1_DESC,"Taste Q: 30 s Tempo +50 %, Abklingzeit 3 min; +10 s Dauer pro Stufe","Key Q: 30 s speed +50%, cooldown 3 min; +10 s duration per level"
 UPG_X1_GAG,"Hände zittern, Teppich glänzt.","Hands shaking, carpet shining."
 UPG_X2_NAME,Putz-Playlist,Cleaning Playlist
-UPG_X2_DESC,Dauerhaft +5 % Tempo,Permanently +5% speed
+UPG_X2_DESC,Dauerhaft +10 % Tempo,Permanently +10% speed
 UPG_X2_GAG,Mit dem richtigen Beat saugt es sich wie von selbst.,With the right beat it practically vacuums itself.
 UPG_X3_NAME,Schwiegermutter-Besuch,Mother-in-Law Visit
 UPG_X3_DESC,Event alle 10 min: 60 s doppeltes Geld,Event every 10 min: 60 s double money

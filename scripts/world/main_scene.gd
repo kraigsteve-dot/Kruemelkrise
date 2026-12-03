@@ -8,6 +8,7 @@ func _ready() -> void:
 	Game.ui_open = false
 	get_tree().paused = false
 	Sfx.play_music("game")
+	add_child(load("res://scripts/world/dog.gd").new())
 	if Game.dev_mode:
 		add_child(DevPanel.new())
 

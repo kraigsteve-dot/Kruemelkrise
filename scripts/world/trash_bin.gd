@@ -9,6 +9,8 @@ extends Area3D
 @export var move_upgrade: String = ""
 @export var closer_position: Vector3 = Vector3.ZERO
 
+const BASE_RANGE: float = 1.2
+
 var _player_inside: bool = false
 
 
@@ -28,6 +30,11 @@ func _refresh() -> void:
 		_set_inside(false)
 	if move_upgrade != "" and Game.get_level(move_upgrade) > 0:
 		position = closer_position
+	# Wurfarm (B5): größere Reichweite
+	var range_shape: CollisionShape3D = get_node_or_null("Range")
+	if range_shape != null and range_shape.shape is SphereShape3D:
+		var sphere: SphereShape3D = range_shape.shape
+		sphere.radius = BASE_RANGE * Game.bin_reach_mult
 
 
 func _on_body_entered(body: Node3D) -> void:

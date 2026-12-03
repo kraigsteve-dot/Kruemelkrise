@@ -32,7 +32,7 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
   Erstes Upgrade nach 30–60 s, Handsauger nach ca. 5 min.
 - **Beutel:** Geld gibt es erst beim Ausleeren am Mülleimer.
 - **Teuerster Sauger** ist von Anfang an ausgegraut mit Preis sichtbar.
-- **Zonen öffnen sich durch Sauberkeit UND Geld:** ab 0,25 / 0,6 / 1,5 / 2,2 / 2,8 Mio. gesaugten Krümeln.
+- **Zonen öffnen sich durch Sauberkeit UND Geld:** ab 0,06 / 0,45 / 1,5 / 2,2 / 2,8 Mio. gesaugten Krümeln.
   Zonen: unter dem Sofa (600 Tsd.), zwischen den Kissen (300 Tsd.), hinter der Heizung (400 Tsd.),
   oben auf dem Regal (300 Tsd.), unter dem Teppichrand (400 Tsd.). Zusammen mit dem Teppich 5 Mio. Krümel.
   Krümel in Zone n sind 2ⁿ-mal so viel wert.
@@ -44,9 +44,11 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
   Bot klickt 4×/s, sammelt 75 % der Zeit, kauft immer das günstigste Upgrade, läuft 26 m zum Mülleimer und zurück.
   Jeder Sauger ab Omas Bodenstaubsauger saugt ×1,4 schneller als der vorige (vorher ×1,25), Turbo-Lunge +6 % je Stufe (max. 20).
   Müllrutsche und automatisches Leeren behalten 30 % – am Mülleimer gibt es alles.
-  Nass-Trocken-Sauger ca. 26 min, Wagenheber ca. 48 min,
-  Ring nach ca. 1:33 h (Zone 3), 1:44 h (Zone 4), 1:52 h (Zone 5),
-  Schwarzes Loch ca. 1:55 h, Raum komplett leer ca. 2:05 h, insgesamt ca. 33 Bio. Münzen verdient.
+  Laufen +10 % je Stufe (Hausschuhe, Tempo-Upgrade). Wurfarm: Mülleimer-Reichweite +50 % je Stufe.
+  Leihhund Bello frisst 50 Krümel/s neben dir: kein Geld, zählt aber für die Zonen-Schwellen.
+  Handsauger ca. 5 min, Nass-Trocken-Sauger ca. 26 min, Wagenheber ca. 23 min, Kissen ca. 51 min,
+  Ring nach ca. 1:25 h (Zone 3), 1:30 h (Zone 4), 1:40 h (Zone 5),
+  Schwarzes Loch ca. 1:50 h, Raum komplett leer ca. 1:55 h.
 - **Raum:** 28 × 22 m, Teppich 18 × 14 m, Mülleimer in der Ecke gut 4 m vom Teppich entfernt
   (vom Mülleimer aus erreicht man den Teppich nicht – erst nach "Mülleimer rückt näher").
 - **Werkzeuge:** Hände 1, Handfeger 2, Kehrschaufel 3 Krümel pro Klick (max. ca. 5,5 Klicks/s);
