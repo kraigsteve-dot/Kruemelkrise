@@ -7,6 +7,9 @@ Vorschau: tools/assetgen/previews/*.png
 """
 import os
 from modelkit import write_tscn, render
+
+# Fundstücke mit Kenney-Modell (CC0): scenes/items/finds/<id>.tscn instanziert die .glb
+KENNEY_FINDS = {"bottle", "can", "toy_car", "lego"}
 from models_finds import finds
 from models_tools import tools, robbie
 
@@ -22,6 +25,8 @@ def main():
         os.makedirs(d, exist_ok=True)
     f, t, r = finds(), tools(), robbie()
     for m in f:
+        if m.name in KENNEY_FINDS:
+            continue   # diese Fundstücke nutzen Kenney-Modelle (Szene von Hand, nicht überschreiben)
         write_tscn(m, os.path.join(out_finds, f"{m.name}.tscn"))
     for m in t:
         write_tscn(m, os.path.join(out_tools, f"{m.name.lower()}.tscn"))

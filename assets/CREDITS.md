@@ -22,6 +22,9 @@ python tools/assetgen/models_build.py   # Modelle + Vorschaubilder (zusätzlich 
 | Ordner | Inhalt | Quelle | Lizenz |
 |---|---|---|---|
 | `assets/models/kenney/` | Möbel: Sofa, Regal, Fernseher, Sessel, Lampen, Pflanzen, Schreibtisch, Kartons, Teddy … (Furniture Kit 2.0) | Kenney, https://kenney.nl/assets/furniture-kit | CC0 1.0 (Lizenztext liegt im Ordner) |
+| `assets/models/kenney_food/` | Fundstücke Pfandflasche und Pfanddose (Food Kit) | Kenney, https://kenney.nl/assets/food-kit | CC0 1.0 |
+| `assets/models/kenney_car/` | Fundstück Spielzeugauto (Toy Car Kit) | Kenney, https://kenney.nl/assets/toy-car-kit | CC0 1.0 |
+| `assets/models/kenney_brick/` | Fundstück Lego-Stein (Brick Kit) | Kenney, https://kenney.nl/assets/brick-kit | CC0 1.0 |
 | `assets/audio/kenney/` | UI-Sounds: Klick, Kaufen, Erfolg, Shop auf/zu (Interface Sounds) | Kenney, https://kenney.nl/assets/interface-sounds | CC0 1.0 (Lizenztext liegt im Ordner) |
 
-Kenney-Credits sind nicht vorgeschrieben, stehen aber im Abspann bzw. auf der Store-Seite: „Möbel und UI-Sounds: Kenney (www.kenney.nl)“.
+Kenney-Credits sind nicht vorgeschrieben, stehen aber im Abspann bzw. auf der Store-Seite: „Möbel, einige Fundstücke und UI-Sounds: Kenney (www.kenney.nl)“.
