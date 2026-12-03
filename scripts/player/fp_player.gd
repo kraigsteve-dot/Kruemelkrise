@@ -16,6 +16,8 @@ var _wind_fx: CPUParticles3D
 var _wind_mat: StandardMaterial3D
 var _camera: Camera3D
 var _fx_time: float = 0.0
+var _aim_ring: MeshInstance3D
+var _aim_mat: StandardMaterial3D
 
 @onready var _head: Node3D = $Head
 @onready var _ray: RayCast3D = $Head/Camera3D/RayCast3D
@@ -28,6 +30,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_build_crumb_fx()
 	_build_wind_fx()
+	_build_aim_ring()
 	_camera = $Head/Camera3D
 	_camera.fov = Settings.fov
 	Settings.changed.connect(func() -> void: _camera.fov = Settings.fov)
@@ -77,6 +80,7 @@ func _physics_process(delta: float) -> void:
 	_fx_time = maxf(0.0, _fx_time - delta)
 	_crumb_fx.emitting = _fx_time > 0.0
 	_update_aim_hint()
+	_update_aim_ring()
 	Game.player_sucking = false
 	if Game.ui_open or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		_vacuum_accum = 0.0
@@ -119,6 +123,48 @@ func _collect(amount: int) -> void:
 	if taken > 0:
 		Game.player_collected.emit(taken)
 		_show_crumb_fx(point)
+
+
+## Kreis auf dem Boden: genau dort und so groß wird gesaugt bzw. gefegt.
+func _build_aim_ring() -> void:
+	_aim_ring = MeshInstance3D.new()
+	_aim_ring.top_level = true
+	var torus: TorusMesh = TorusMesh.new()
+	torus.inner_radius = 0.93
+	torus.outer_radius = 1.0
+	torus.rings = 48
+	torus.ring_segments = 4
+	_aim_ring.mesh = torus
+	_aim_mat = StandardMaterial3D.new()
+	_aim_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_aim_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_aim_mat.no_depth_test = false
+	_aim_mat.albedo_color = Color(1, 1, 1, 0.45)
+	_aim_ring.material_override = _aim_mat
+	_aim_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_aim_ring)
+
+
+func _update_aim_ring() -> void:
+	if Game.ui_open or not _ray.is_colliding() or Game.fields.is_empty():
+		_aim_ring.visible = false
+		return
+	var point: Vector3 = _ray.get_collision_point()
+	var normal: Vector3 = _ray.get_collision_normal()
+	_aim_ring.visible = true
+	var r: float = Game.tool_radius
+	var basis: Basis = Basis.IDENTITY
+	if absf(normal.dot(Vector3.UP)) < 0.999:
+		basis = Basis(Quaternion(Vector3.UP, normal.normalized()))
+	_aim_ring.global_transform = Transform3D(basis.scaled(Vector3(r, 0.02, r)), point + normal * 0.02)
+	var locked: bool = Game.aim_hint != ""
+	var active: bool = Input.is_action_pressed("collect") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	if locked:
+		_aim_mat.albedo_color = Color(1.0, 0.35, 0.3, 0.5)
+	elif Game.is_bag_full():
+		_aim_mat.albedo_color = Color(1.0, 0.7, 0.2, 0.55)
+	else:
+		_aim_mat.albedo_color = Color(1, 1, 1, 0.75 if active else 0.4)
 
 
 ## Zeigt im HUD, welches Upgrade eine gesperrte Zone öffnet.

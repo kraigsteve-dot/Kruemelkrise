@@ -208,7 +208,7 @@
    "implemented": true,
    "effect": {
     "type": "suction_rate_pct",
-    "value": 0.06
+    "value": 0.04
    }
   },
   {
@@ -222,7 +222,7 @@
    "implemented": true,
    "effect": {
     "type": "suction_radius_pct",
-    "value": 0.05
+    "value": 0.03
    }
   },
   {
