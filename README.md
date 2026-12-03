@@ -10,6 +10,10 @@ Schauplatz ist ein riesiger Teppich, auf dem überall bunte Krümel liegen – u
 ## Was ist bisher drin?
 
 - **Saug-Gefühl:** Krümel fliegen sichtbar zur Düse, der Sauger klingt angestrengter, je voller der Beutel ist; beim Ausleeren klappt der Deckel auf, es macht „Plopp“ und Münzen sprudeln heraus
+- **Große Sauger fühlen sich groß an:** ab dem Laubsauger Luftwirbel, ab dem Triebwerk wackelt das Bild und Pflanzen/Vorhänge flattern, das Schwarze Loch zieht Krümel aus 5 m Umkreis an
+- **Goldener Keks:** alle 3–6 Minuten rollt einer über den Teppich – 15 s Zeit zum Einsaugen, Belohnung: 30 s doppeltes Geld oder eine Geldspritze
+- **Robbie steckt fest:** ab und zu bleibt ein Saugroboter am Sofa hängen und piept – mit E befreien gibt einen kleinen Bonus
+- **Optionen:** Musik, Effekte, Mausempfindlichkeit, Maus invertieren, Sichtfeld, Krümel-Details, Vollbild, Sprache, Tastenbelegung; **Statistik** im Pausenmenü
 - **Leben im Raum:** eine Katze kommt alle paar Minuten durch die Tür, setzt sich hin, putzt sich und miaut leise; die Schwiegermutter steht beim Besuch (Upgrade) wirklich in der Tür
 - **Shop mit Kategorien:** links Kategorien mit Zähler („Jetzt kaufbar (8)“), rechts Karten mit Stufe, Wirkung und grünem Kaufen-Knopf; gesperrte Werkzeuge bis zum Schwarzen Loch als Vorschau
 - **Zielanzeige oben rechts:** nächstes Werkzeug mit Fortschrittsbalken, nächste Zone mit Schwelle, wie sauber der Raum ist
@@ -132,3 +136,17 @@ Kruemelkrise/
 ## Lizenz der Inhalte
 
 Alle Inhalte in diesem Repository wurden für dieses Projekt erstellt. Neue Assets dürfen nur hinzugefügt werden, wenn sie kostenlos und frei nutzbar sind (z. B. CC0); die Quelle wird in `assets/CREDITS.md` vermerkt.
+
+## itch.io (automatischer Upload)
+
+Jeder Merge nach `main` kann automatisch auf itch.io landen. Einmalig einrichten:
+
+1. Auf https://itch.io kostenlos registrieren und unter **Dashboard → Create new project** ein Projekt anlegen
+   (Titel *Crumble Crisis*, Art: *Downloadable* bzw. für die Browser-Version *HTML*, Sichtbarkeit zuerst **Draft/Restricted**).
+   Der Link sieht dann so aus: `https://DEINNAME.itch.io/crumble-crisis` → das Ziel heißt `DEINNAME/crumble-crisis`.
+2. Unter **Settings → API keys** einen Schlüssel erzeugen.
+3. Im GitHub-Repo unter **Settings → Secrets and variables → Actions**:
+   - **Secrets → New repository secret:** Name `BUTLER_API_KEY`, Wert = der Schlüssel
+   - **Variables → New repository variable:** Name `ITCH_GAME`, Wert = `DEINNAME/crumble-crisis`
+4. Fertig. Ab dem nächsten Merge lädt der Job „Auf itch.io hochladen“ die Windows- und Web-Version hoch
+   (Kanäle `windows` und `html5`). Ohne Schlüssel wird der Schritt einfach übersprungen.

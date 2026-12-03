@@ -5,6 +5,8 @@ extends CanvasLayer
 var _root: Control
 var _main_box: Control
 var _options: OptionsPanel
+var _stats: PanelContainer
+var _stats_rows: VBoxContainer
 
 
 func _ready() -> void:
@@ -31,12 +33,26 @@ func _ready() -> void:
 	box.add_child(UiStyle.label("MENU_PAUSED", 40, UiStyle.ACCENT))
 	box.add_child(UiStyle.button("MENU_RESUME", close))
 	box.add_child(UiStyle.button("MENU_OPTIONS", _show_options))
+	box.add_child(UiStyle.button("MENU_STATS", _show_stats))
 	box.add_child(UiStyle.button("MENU_TO_MAIN", func() -> void: Game.go_to_menu()))
 
 	_options = OptionsPanel.new()
 	_options.hide()
 	_options.closed.connect(func() -> void: _main_box.show())
 	center.add_child(_options)
+
+	_stats = UiStyle.panel()
+	_stats.hide()
+	center.add_child(_stats)
+	var sbox: VBoxContainer = VBoxContainer.new()
+	sbox.add_theme_constant_override("separation", 10)
+	_stats.add_child(sbox)
+	sbox.add_child(UiStyle.label("MENU_STATS", 36, UiStyle.ACCENT))
+	_stats_rows = VBoxContainer.new()
+	sbox.add_child(_stats_rows)
+	sbox.add_child(UiStyle.button("MENU_BACK", func() -> void:
+		_stats.hide()
+		_main_box.show()))
 	_root.hide()
 
 
@@ -57,6 +73,7 @@ func open() -> void:
 	_root.show()
 	_main_box.show()
 	_options.hide()
+	_stats.hide()
 	Game.ui_open = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -67,6 +84,17 @@ func close() -> void:
 	Game.ui_open = false
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _show_stats() -> void:
+	for c in _stats_rows.get_children():
+		c.queue_free()
+	for line in StatsText.lines():
+		var l: Label = UiStyle.label(line, 22)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_stats_rows.add_child(l)
+	_main_box.hide()
+	_stats.show()
 
 
 func _show_options() -> void:

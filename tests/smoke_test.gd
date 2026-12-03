@@ -204,6 +204,52 @@ func _run() -> void:
 	main.get_node("TrashBin").set("_player_inside", false)
 	Game.near_bins = 0
 
+	# Goldener Keks
+	var cookie: Node = main.get_node("GoldenCookie")
+	cookie.spawn_now(Vector3(0, 0, 0))
+	await _frames(2)
+	_check(cookie.is_active(), "Goldener Keks erscheint nicht")
+	var money_before_cookie: float = Game.money
+	cookie.collect()
+	_check(not cookie.is_active(), "Goldener Keks verschwindet nicht")
+	_check(Game.cookie_time_left > 0.0 or Game.money > money_before_cookie, "Goldener Keks belohnt nicht")
+	_check(Game.get_stat("golden_cookies") >= 1.0, "Keks-Zähler fehlt")
+
+	# Robbie steckt fest und wird befreit
+	var swarm: Node = main.get_node("Robbies")
+	if Game.get_level("H2") <= 0:
+		Game.levels["H2"] = 1
+		Game._recompute()
+		Game.stats_changed.emit()
+		await _frames(2)
+	swarm.call("send_robbie_to_sofa")
+	var robbie_start: int = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - robbie_start < 20000:
+		await get_tree().process_frame
+		if swarm.call("is_robbie_stuck"):
+			break
+	_check(swarm.call("is_robbie_stuck"), "Robbie kommt nicht am Sofa an")
+	swarm.call("free_robbie")
+	_check(not swarm.call("is_robbie_stuck") and Game.get_stat("robbies_freed") >= 1.0, "Robbie lässt sich nicht befreien")
+
+	# Große Sauger: Effekte laufen ohne Fehler
+	Game.player_sucking = true
+	await _frames(5)
+	Game.player_sucking = false
+
+	# Einstellungen: Sichtfeld und Tastenbelegung
+	Settings.set_value("fov", 90.0)
+	await _frames(2)
+	var cam: Camera3D = main.get_node("Player/Head/Camera3D")
+	_check(is_equal_approx(cam.fov, 90.0), "Sichtfeld wird nicht übernommen")
+	var key_event: InputEventKey = InputEventKey.new()
+	key_event.physical_keycode = KEY_F
+	Settings.rebind("interact", key_event)
+	_check(Settings.action_label("interact") == "F", "Tastenbelegung greift nicht: " + Settings.action_label("interact"))
+	Settings.reset_bindings()
+	_check(Settings.action_label("interact") == "E", "Standardbelegung kommt nicht zurück")
+	Settings.set_value("fov", 75.0)
+
 	# Pausenmenü
 	var pause: Node = main.get_node("PauseMenu")
 	pause.open()
@@ -211,6 +257,9 @@ func _run() -> void:
 	_check(get_tree().paused, "Pause hält das Spiel nicht an")
 	pause.call("_show_options")
 	await _frames(3)
+	pause.call("_show_stats")
+	await _frames(3)
+	_check(pause.get("_stats_rows").get_child_count() >= 8, "Statistik im Pausenmenü fehlt")
 	pause.close()
 	_check(not get_tree().paused, "Pause lässt sich nicht beenden")
 

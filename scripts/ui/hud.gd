@@ -26,6 +26,8 @@ var _find_card: FindCard
 
 
 func _ready() -> void:
+	Game.event_toast.connect(func(title: String, text: String) -> void:
+		_queue_toast(title, text, Color(1.0, 0.85, 0.4)))
 	_find_card = FindCard.new()
 	add_child(_find_card)
 	var goal: GoalPanel = GoalPanel.new()
@@ -147,6 +149,8 @@ func _process(delta: float) -> void:
 	# Hinweis unter dem Fadenkreuz
 	if Game.ring_nearby:
 		_prompt.text = tr("HUD_RING_PROMPT")
+	elif Game.stuck_robbie_nearby:
+		_prompt.text = tr("HUD_ROBBIE_PROMPT")
 	elif Game.is_bag_full():
 		_prompt.text = tr("HUD_BAG_FULL")
 		if Game.can_empty_here():
@@ -159,7 +163,12 @@ func _process(delta: float) -> void:
 		_prompt.text = ""
 
 	# Schwiegermutter-Event
-	_event.text = tr("HUD_MOTHER_IN_LAW") if Game.mother_time_left > 0.0 else ""
+	var events: Array[String] = []
+	if Game.mother_time_left > 0.0:
+		events.append(tr("HUD_MOTHER_IN_LAW"))
+	if Game.cookie_time_left > 0.0:
+		events.append(tr("HUD_COOKIE") % int(ceil(Game.cookie_time_left)))
+	_event.text = "\n".join(PackedStringArray(events))
 
 	# Boosts
 	var parts: Array[String] = []

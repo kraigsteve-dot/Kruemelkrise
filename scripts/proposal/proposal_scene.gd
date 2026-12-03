@@ -186,19 +186,7 @@ func _show_stats() -> void:
 	var rows: VBoxContainer = _rows
 	for c in rows.get_children():
 		c.queue_free()
-	var minutes: int = int(Game.play_time / 60.0)
-	var finds: int = 0
-	for id in Game.found_items:
-		finds += int(Game.found_items[id])
-	var lines: Array[String] = [
-		tr("STATS_TIME") % ("%d:%02d h" % [minutes / 60, minutes % 60]),
-		tr("STATS_CRUMBS") % NumberFormat.format(Game.crumbs_collected),
-		tr("STATS_EARNED") % NumberFormat.format(Game.get_stat("total_earned")),
-		tr("STATS_PAYOUTS") % NumberFormat.format(Game.get_stat("bag_emptied")),
-		tr("STATS_FINDS") % NumberFormat.format(finds),
-		tr("STATS_UPGRADES") % NumberFormat.format(Game.get_stat("upgrades_bought")),
-		tr("STATS_ACHIEVEMENTS") % [Achievements.unlocked_count(), Achievements.total_count()],
-	]
+	var lines: Array[String] = StatsText.lines()
 	for line in lines:
 		var l: Label = UiStyle.label(line, 24)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT

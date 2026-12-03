@@ -20,6 +20,7 @@ signal locale_changed
 signal game_saved
 signal ring_revealed(world_pos: Vector3)
 signal ring_found
+signal event_toast(title: String, text: String)   # kurze Meldung oben (Keks, Robbie …)
 
 const UPGRADES_PATH: String = "res://data/upgrades.json"
 const FINDS_PATH: String = "res://data/finds.json"
@@ -102,6 +103,13 @@ var espresso_time_left: float = 0.0
 var espresso_cooldown_left: float = 0.0
 var mother_timer: float = 0.0
 var mother_time_left: float = 0.0
+var cookie_time_left: float = 0.0   # Goldener Keks: doppeltes Geld
+var income_per_min: float = 0.0     # geglättetes Einkommen (für Keks- und Robbie-Belohnungen, Statistik)
+var player_sucking: bool = false    # Spielfigur saugt gerade (für Effekte)
+var tool_tier: int = 0              # Stufe des besten Werkzeugs (8 = Laubsauger, 10 = Triebwerk, 11 = Schwarzes Loch)
+var stuck_robbie_nearby: bool = false
+var _income_window: float = 0.0
+var _income_timer: float = 0.0
 
 # --- Welt ---
 var crumb_field: CrumbField = null  # großer Teppich, meldet sich selbst an
@@ -387,6 +395,7 @@ func _recompute() -> void:
 		if tool_id == "W10":
 			tool_radius *= 4.0
 	tool_radius *= (1.0 + radius_pct)
+	tool_tier = maxi(best_tier, 0)
 
 	# Beutel: Saugerbeutel ersetzt Hosentasche/Eimer, sobald ein Sauger da ist.
 	if tool_mode == "vacuum":
@@ -407,6 +416,8 @@ func _recompute() -> void:
 func current_crumb_value() -> float:
 	var v: float = crumb_value
 	if mother_time_left > 0.0:
+		v *= 2.0
+	if cookie_time_left > 0.0:
 		v *= 2.0
 	return v
 
@@ -498,6 +509,7 @@ func empty_bag() -> void:
 func _pay(units: float) -> float:
 	var earned: float = units * current_crumb_value() * payout_bonus
 	money += earned
+	_income_window += earned
 	_add_stat("total_earned", earned)
 	money_changed.emit(money)
 	paid_out.emit(earned)
@@ -625,6 +637,15 @@ func _process(delta: float) -> void:
 	turbo_cooldown_left = maxf(0.0, turbo_cooldown_left - delta)
 	espresso_time_left = maxf(0.0, espresso_time_left - delta)
 	espresso_cooldown_left = maxf(0.0, espresso_cooldown_left - delta)
+	cookie_time_left = maxf(0.0, cookie_time_left - delta)
+
+	# Einkommen pro Minute, alle 5 s geglättet
+	_income_timer += delta
+	if _income_timer >= 5.0:
+		var per_min: float = _income_window * 60.0 / _income_timer
+		income_per_min = per_min if income_per_min <= 0.0 else lerpf(income_per_min, per_min, 0.3)
+		_income_window = 0.0
+		_income_timer = 0.0
 
 	if has_mother_in_law:
 		if mother_time_left > 0.0:
@@ -951,6 +972,39 @@ func psychic_excluded_zones() -> Array[int]:
 	if ring_cell % 2 == 1:
 		others.reverse()
 	return others.slice(0, mini(psychic_level, others.size()))
+
+
+# ---------------------------------------------------------------------------
+# Kleine Ereignisse: Goldener Keks, Robbie steckt fest
+# ---------------------------------------------------------------------------
+
+## Belohnung in Münzen für kleine Ereignisse: ein Stück vom aktuellen Einkommen, mindestens etwas.
+func event_bonus(minutes: float) -> float:
+	return maxf(income_per_min * minutes, 25.0 + crumb_value * 40.0)
+
+
+## Goldener Keks eingesaugt: entweder 30 s doppeltes Geld oder sofort eine Geldspritze.
+## Gibt den Text-Schlüssel der Belohnung zurück.
+func collect_golden_cookie() -> Dictionary:
+	_add_stat("golden_cookies", 1)
+	if randf() < 0.5:
+		cookie_time_left = 30.0
+		boost_activated.emit("cookie")
+		return {"key": "COOKIE_DOUBLE", "value": 0.0}
+	var bonus: float = event_bonus(1.5)
+	money += bonus
+	_add_stat("total_earned", bonus)
+	money_changed.emit(money)
+	return {"key": "COOKIE_MONEY", "value": bonus}
+
+
+func free_stuck_robbie() -> float:
+	_add_stat("robbies_freed", 1)
+	var bonus: float = event_bonus(0.75)
+	money += bonus
+	_add_stat("total_earned", bonus)
+	money_changed.emit(money)
+	return bonus
 
 
 func collect_ring(change_scene: bool = true) -> void:

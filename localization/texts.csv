@@ -431,3 +431,35 @@ SHOP_TAB_SUCHE,Ringsuche,Ring search
 SHOP_TAB_EXTRAS,Funde & Boosts,Finds & boosts
 SHOP_EMPTY_READY,"Gerade reicht das Geld für nichts. Weitersammeln – oder schau in die Kategorien, worauf du sparst.",Nothing affordable right now. Keep collecting – or browse the categories to see what you're saving for.
 SHOP_NEEDS,Braucht zuerst: %s,Requires: %s
+COOKIE_TITLE,Goldener Keks!,Golden cookie!
+COOKIE_DOUBLE,30 Sekunden doppeltes Geld!,30 seconds of double money!
+COOKIE_MONEY,+%s Münzen auf die Hand!,"+%s coins, just like that!"
+HUD_COOKIE,Goldener Keks: doppeltes Geld (%d s),Golden cookie: double money (%d s)
+HUD_ROBBIE_PROMPT,E: Robbie befreien,E: Free Robbie
+ROBBIE_FREED_TITLE,Robbie ist frei!,Robbie is free!
+ROBBIE_FREED,Er piept dankbar. +%s Münzen,He beeps gratefully. +%s coins
+OPT_SECTION_AUDIO,Ton,Audio
+OPT_SECTION_CONTROLS,Steuerung,Controls
+OPT_SECTION_GRAPHICS,Grafik,Graphics
+OPT_SECTION_KEYS,Tastenbelegung,Key bindings
+OPT_INVERT_Y,Maus invertieren,Invert mouse
+OPT_FOV,Sichtfeld,Field of view
+OPT_KEYS_RESET,Standardbelegung,Reset keys
+OPT_PRESS_KEY,Taste drücken … (Esc = Abbruch),Press a key … (Esc = cancel)
+ACTION_MOVE_FORWARD,Vorwärts,Forward
+ACTION_MOVE_BACK,Rückwärts,Back
+ACTION_MOVE_LEFT,Links,Left
+ACTION_MOVE_RIGHT,Rechts,Right
+ACTION_COLLECT,Sammeln / Saugen,Collect / suck
+ACTION_INTERACT,Ausleeren / Benutzen,Empty / use
+ACTION_TOGGLE_SHOP,Shop,Shop
+ACTION_TURBO,Turbo,Turbo
+ACTION_ESPRESSO,Espresso,Espresso
+KEY_MOUSE_LEFT,Linke Maustaste,Left mouse
+KEY_MOUSE_RIGHT,Rechte Maustaste,Right mouse
+KEY_MOUSE_MIDDLE,Mittlere Maustaste,Middle mouse
+MENU_STATS,Statistik,Statistics
+STATS_INCOME,Einkommen: %s / Min.,Income: %s / min
+STATS_CLEAN,Raum sauber: %s %%,Room clean: %s%%
+STATS_COOKIES,Goldene Kekse: %s,Golden cookies: %s
+STATS_ROBBIES,Befreite Robbies: %s,Robbies freed: %s
