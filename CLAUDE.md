@@ -84,6 +84,7 @@ Neue Dateien kommen immer in den passenden Ordner. Keine Dateien im Projekt-Root
 - Der Ordner `.godot/` und Exporte werden nie eingecheckt (siehe `.gitignore`).
 - Zeilenenden LF (siehe `.gitattributes`).
 - Arbeit immer auf einem eigenen Branch (`feature/...`, `fix/...`), Übernahme per Pull Request in `main`.
+- Claude merged Pull Requests selbst, sobald der Check grün ist (Freigabe von Lars, 03.12.2026). Danach bekommt Lars den Link zum `main`-Build.
 - Kleine, thematisch saubere Commits mit klarer Nachricht.
 
 ## 6a. Automatische Prüfung (GitHub Actions)
