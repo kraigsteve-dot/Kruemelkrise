@@ -26,6 +26,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	add_to_group("room_life")
 	_rng.randomize()
 	_build_door()
 	_build_cat()
@@ -208,7 +209,7 @@ func _build_mother() -> void:
 
 
 func _update_mother() -> void:
-	var show: bool = Game.has_mother_in_law and Game.mother_time_left > 0.0
+	var show: bool = (Game.has_mother_in_law or Game.dev_mode) and Game.mother_time_left > 0.0
 	if show == _mother_shown:
 		return
 	_mother_shown = show
@@ -234,3 +235,9 @@ func _add_box(parent: Node3D, size: Vector3, pos: Vector3, mat: Material) -> Mes
 	mi.material_override = mat
 	parent.add_child(mi)
 	return mi
+
+
+## Dev-Modus: Katze sofort hereinlassen.
+func dev_cat_visit() -> void:
+	if _cat_state == "away":
+		_start_visit()

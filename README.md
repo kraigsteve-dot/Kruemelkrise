@@ -81,6 +81,17 @@ GitHub → Reiter **Actions** → letzten grünen Lauf öffnen → unten unter *
 | Esc | Pausenmenü (Weiter, Optionen, Hauptmenü) |
 | F8 | **Nur zum Testen:** Geld ×10 (nur im Editor/Debug-Build) |
 
+
+## Dev-Modus (zum Testen)
+
+Im Hauptmenü unten links **„Dev-Modus (Testen)“** startet ein frisches Wohnzimmer mit unendlich Geld. Der echte Spielstand wird dabei nie angefasst. Im Spiel öffnet **F1** das Dev-Panel:
+
+- Unendlich Geld an/aus, alle Upgrades kaufen, alle Zonen öffnen, Upgrades zurücksetzen
+- Werkzeug direkt durchschalten (◀ ▶), schnell laufen (×3)
+- Ereignisse sofort auslösen: Goldener Keks, Robbie unters Sofa, Katze, Schwiegermutter, nächster Fund
+- Ring aufdecken, zum Ring teleportieren, Antrags-Szene starten
+- Asset-Galerie: alle Modelle auf dem Drehteller, alle Sounds und Musikstücke
+
 ## Testen (Checkliste)
 
 1. Start: Kommt das Hauptmenü mit Musik? „Neues Spiel“ → Wohnzimmer mit pulsierendem „Klick!“?

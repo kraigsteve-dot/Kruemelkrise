@@ -8,6 +8,8 @@ func _ready() -> void:
 	Game.ui_open = false
 	get_tree().paused = false
 	Sfx.play_music("game")
+	if Game.dev_mode:
+		add_child(DevPanel.new())
 
 
 func _exit_tree() -> void:

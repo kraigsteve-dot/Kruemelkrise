@@ -9,6 +9,7 @@ const CRUMB_COLORS: Array[Color] = [
 
 var _main_box: Control
 var _options: OptionsPanel
+var _dev_button: Button
 var _outer: Control
 var _collection: CollectionPanel
 var _continue: Button
@@ -83,6 +84,14 @@ func _ready() -> void:
 	_collection.hide()
 	_collection.closed.connect(func() -> void: _outer.show())
 	coll_center.add_child(_collection)
+
+	# Dev-Modus: frisches Wohnzimmer mit unendlich Geld, speichert nichts (F1 im Spiel).
+	var dev: Button = UiStyle.button("MENU_DEV", func() -> void: Game.start_dev_mode())
+	dev.add_theme_font_size_override("font_size", 16)
+	dev.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	dev.position += Vector2(16, -52)
+	add_child(dev)
+	_dev_button = dev
 
 	var version: Label = UiStyle.label(_version_text(), 16, UiStyle.BROWN)
 	version.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
