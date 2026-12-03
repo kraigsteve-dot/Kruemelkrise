@@ -27,3 +27,4 @@ desktop.ini
 
 # Von Godot erzeugte Übersetzungsdateien (werden aus texts.csv importiert)
 localization/*.translation
+data/build_info.json

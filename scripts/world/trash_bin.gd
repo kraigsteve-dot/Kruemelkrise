@@ -13,6 +13,7 @@ var _player_inside: bool = false
 
 
 func _ready() -> void:
+	Game.bag_emptied.connect(_on_bag_emptied)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	Game.stats_changed.connect(_refresh)
@@ -50,3 +51,43 @@ func _set_inside(inside: bool) -> void:
 func _exit_tree() -> void:
 	if _player_inside:
 		_set_inside(false)
+
+
+## Beim Ausleeren an diesem Mülleimer: Deckel klappt auf, Münzen sprudeln heraus.
+func _on_bag_emptied(earned: float) -> void:
+	if not _player_inside or earned <= 0.0:
+		return
+	var lid: Node3D = get_node_or_null("Body/LidMesh")
+	if lid != null:
+		var t: Tween = lid.create_tween()
+		t.tween_property(lid, "rotation:x", deg_to_rad(-70), 0.12).set_ease(Tween.EASE_OUT)
+		t.tween_property(lid, "rotation:x", 0.0, 0.35).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	var coins: CPUParticles3D = CPUParticles3D.new()
+	var mesh: CylinderMesh = CylinderMesh.new()
+	mesh.top_radius = 0.035
+	mesh.bottom_radius = 0.035
+	mesh.height = 0.008
+	mesh.radial_segments = 10
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_color = Color(1.0, 0.8, 0.25)
+	mat.metallic = 0.8
+	mat.roughness = 0.3
+	mat.emission_enabled = true
+	mat.emission = Color(0.4, 0.3, 0.05)
+	mesh.material = mat
+	coins.mesh = mesh
+	coins.amount = clampi(6 + int(log(earned + 1.0) * 2.0), 8, 30)
+	coins.lifetime = 1.0
+	coins.one_shot = true
+	coins.explosiveness = 0.85
+	coins.direction = Vector3(0, 1, 0)
+	coins.spread = 30.0
+	coins.initial_velocity_min = 2.2
+	coins.initial_velocity_max = 3.5
+	coins.gravity = Vector3(0, -7.0, 0)
+	coins.angular_velocity_min = -540.0
+	coins.angular_velocity_max = 540.0
+	coins.position = Vector3(0, 0.75, 0)
+	add_child(coins)
+	coins.emitting = true
+	get_tree().create_timer(1.6).timeout.connect(coins.queue_free)

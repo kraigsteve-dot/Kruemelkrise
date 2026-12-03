@@ -131,14 +131,14 @@ func _box(parent: Node3D, size: Vector3, pos: Vector3, color: Color) -> MeshInst
 
 func _build_cushions() -> void:
 	for i in 3:
-		var c: MeshInstance3D = _box(self, Vector3(0.74, 0.16, 0.7), Vector3(-0.76 + i * 0.76, 0.53, -5.35), Color(0.36, 0.45, 0.62))
+		var c: MeshInstance3D = _box(self, Vector3(0.74, 0.16, 0.7), Vector3(-0.76 + i * 0.76, 0.53, -10.35), Color(0.36, 0.45, 0.62))
 		c.name = "Cushion%d" % i
 		_cushions.append(c)
 
 
 func _build_jacks() -> void:
 	for x in [-1.2, 1.2]:
-		for z in [-5.0, -5.8]:
+		for z in [-10.0, -10.8]:
 			var jack: Node3D = Node3D.new()
 			jack.position = Vector3(x, 0, z)
 			add_child(jack)
@@ -164,14 +164,14 @@ func _build_dust() -> void:
 		var mi: MeshInstance3D = MeshInstance3D.new()
 		mi.mesh = mesh
 		mi.material_override = mat
-		mi.position = Vector3(rng.randf_range(6.58, 6.95), r * 0.5, rng.randf_range(0.75, 2.25))
+		mi.position = Vector3(rng.randf_range(13.58, 13.95), r * 0.5, rng.randf_range(0.75, 2.25))
 		add_child(mi)
 		_dust.append(mi)
 
 
 func _build_brush() -> void:
 	_brush = Node3D.new()
-	_brush.position = Vector3(6.85, 0.0, 2.55)
+	_brush.position = Vector3(13.85, 0.0, 2.55)
 	_brush.rotation = Vector3(0, 0, deg_to_rad(12))
 	add_child(_brush)
 	_box(_brush, Vector3(0.03, 0.9, 0.03), Vector3(0, 0.55, 0), Color(0.75, 0.55, 0.3))
@@ -183,7 +183,7 @@ func _build_brush() -> void:
 func _build_ladder() -> void:
 	_ladder = Node3D.new()
 	# Lehnt an der breiten Seite des Regals (Front zeigt Richtung Teppich, +z).
-	_ladder.position = Vector3(-6.7, 0, -1.78)
+	_ladder.position = Vector3(-13.7, 0, -1.78)
 	add_child(_ladder)
 	var frame: Node3D = Node3D.new()
 	frame.rotation = Vector3(deg_to_rad(-14), 0, 0)
@@ -200,10 +200,10 @@ func _build_ladder() -> void:
 func _build_flap() -> void:
 	_flap_pivot = Node3D.new()
 	_flap_pivot.name = "CarpetFlap"
-	_flap_pivot.position = Vector3(0, 0.03, 4.0)
+	_flap_pivot.position = Vector3(0, 0.03, 7.0)
 	add_child(_flap_pivot)
 	var mesh: BoxMesh = BoxMesh.new()
-	mesh.size = Vector3(10.0, 0.03, 0.72)
+	mesh.size = Vector3(18.0, 0.03, 0.72)
 	var mi: MeshInstance3D = MeshInstance3D.new()
 	mi.mesh = mesh
 	mi.position = Vector3(0, 0, 0.36)

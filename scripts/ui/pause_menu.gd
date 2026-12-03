@@ -19,6 +19,7 @@ func _ready() -> void:
 	_root.add_child(dim)
 	var center: CenterContainer = CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(center)
 
 	var panel: PanelContainer = UiStyle.panel()

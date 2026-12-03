@@ -28,7 +28,7 @@ SHOP_SOON,Kommt bald,Coming soon
 SHOP_LEVEL,Stufe %d / %d,Level %d / %d
 SHOP_GOAL,Das große Ziel,The ultimate goal
 SHOP_CLOSE,Schließen (Tab),Close (Tab)
-SHOP_EMPTY,Gerade nichts im Angebot. Weitersammeln!,Nothing on offer right now. Keep collecting!
+SHOP_EMPTY,Hier gibt es gerade nichts (mehr) zu kaufen.,Nothing (left) to buy here right now.
 SHOP_LANGUAGE,Sprache: Deutsch,Language: English
 SHOP_RESET,Spielstand zurücksetzen,Reset save game
 SHOP_RESET_CONFIRM,Wirklich? Nochmal klicken,Really? Click again
@@ -51,34 +51,34 @@ UPG_W0_NAME,Bloße Hände,Bare Hands
 UPG_W0_DESC,Start: 1 Krümel pro Klick,Start: 1 crumb per click
 UPG_W0_GAG,Jeder fängt mal klein an. Sehr klein.,Everyone starts small. Very small.
 UPG_W1_NAME,Handfeger,Hand Brush
-UPG_W1_DESC,Fegt Häufchen zusammen: 3 Krümel pro Zug,Sweeps little piles together: 3 crumbs per stroke
+UPG_W1_DESC,Fegt Häufchen zusammen: 2 Krümel pro Zug,Sweeps little piles: 2 crumbs per sweep
 UPG_W1_GAG,Endlich ein Werkzeug. Die Zivilisation beginnt.,"Finally, a tool. Civilization begins."
 UPG_W2_NAME,Kehrschaufel,Dustpan
-UPG_W2_DESC,5 Krümel pro Zug,5 crumbs per sweep
+UPG_W2_DESC,3 Krümel pro Zug,3 crumbs per sweep
 UPG_W2_GAG,Die Schaufel zum Feger. Ein Dreamteam.,The pan to the brush. A dream team.
 UPG_W3_NAME,Akku-Handsauger,Cordless Handheld Vac
-UPG_W3_DESC,Automatisches Saugen: 10 Krümel/s,Automatic suction: 10 crumbs/s
+UPG_W3_DESC,Automatisches Saugen: 25 Krümel/s,Automatic suction: 25 crumbs/s
 UPG_W3_GAG,Brummt. Saugt. Akku hält 4 Minuten.,Hums. Sucks. Battery lasts 4 minutes.
 UPG_W4_NAME,Omas Bodenstaubsauger,Grandma's Upright Vac
-UPG_W4_DESC,"Saugrate ×1,35",Suction rate ×1.35
+UPG_W4_DESC,"Saugrate ×1,25",Suction rate ×1.25
 UPG_W4_GAG,"Baujahr 1987. Laut wie ein Düsenjet, unkaputtbar.","Built in 1987. Loud as a jet, indestructible."
 UPG_W4b_NAME,Nass-Trocken-Sauger,Wet & Dry Vac
-UPG_W4b_DESC,"Saugrate ×1,35, saugt auch verschütteten Saft","Suction rate ×1.35, also slurps spilled juice"
+UPG_W4b_DESC,"Saugrate ×1,25, saugt auch verschütteten Saft","Suction rate ×1.25, also slurps spilled juice"
 UPG_W4b_GAG,Aus dem Keller vom Nachbarn. Er weiß es noch nicht.,From the neighbour's basement. He doesn't know yet.
 UPG_W5_NAME,Wirbelsturm 3000,Whirlwind 3000
-UPG_W5_DESC,"Saugrate ×1,35",Suction rate ×1.35
+UPG_W5_DESC,"Saugrate ×1,25",Suction rate ×1.25
 UPG_W5_GAG,Wirbelt die Krümel im Kreis. Hypnotisch. Man vergisst kurz den Ring.,Spins the crumbs in circles. Hypnotic. You briefly forget the ring.
 UPG_W6_NAME,Baustellen-Bernd,Construction Site Bernd
-UPG_W6_DESC,"Saugrate ×1,35",Suction rate ×1.35
+UPG_W6_DESC,"Saugrate ×1,25",Suction rate ×1.25
 UPG_W6_GAG,Vom Bau ausgeliehen. Riecht nach Zement und Leberkäse.,Borrowed from the building site. Smells of cement and sausage.
 UPG_W7_NAME,Laubsauger,Leaf Vacuum
-UPG_W7_DESC,"Saugrate ×1,35",Suction rate ×1.35
+UPG_W7_DESC,"Saugrate ×1,25",Suction rate ×1.25
 UPG_W7_GAG,Nicht für den Innenbereich zugelassen. Egal.,Not approved for indoor use. Whatever.
 UPG_W8_NAME,Straßenkehrmaschine,Street Sweeper
-UPG_W8_DESC,"Saugrate ×1,35",Suction rate ×1.35
+UPG_W8_DESC,"Saugrate ×1,25",Suction rate ×1.25
 UPG_W8_GAG,Passt kaum durch die Tür. Die Tür passt jetzt nicht mehr.,Barely fits through the door. The door no longer fits.
 UPG_W9_NAME,"Flugzeugtriebwerk, rückwärts montiert","Jet Engine, Installed Backwards"
-UPG_W9_DESC,"Saugrate ×1,35",Suction rate ×1.35
+UPG_W9_DESC,"Saugrate ×1,25",Suction rate ×1.25
 UPG_W9_GAG,Die Nachbarn haben angerufen. Und die Flugsicherung.,The neighbours called. So did air traffic control.
 UPG_W10_NAME,Schwarzes Loch in einer Thermoskanne,Black Hole in a Thermos
 UPG_W10_DESC,Saugrate ×2 und saugt alles im Sichtfeld,Suction rate ×2 and sucks up everything in sight
@@ -412,3 +412,22 @@ COLL_FINDS,Fundvitrine (%d/%d),Display case (%d/%d)
 COLL_ACHIEVEMENTS,Erfolge (%d/%d),Achievements (%d/%d)
 COLL_PICK,Wähle einen Fund,Pick a find
 COLL_COUNT,Schon %d× gefunden,Found %d× so far
+GOAL_TITLE,Nächstes Werkzeug,Next tool
+GOAL_COST,%s / %s,%s / %s
+GOAL_READY,Bereit! Tab öffnet den Shop,Ready! Press Tab for the shop
+GOAL_DONE_TITLE,Alle Werkzeuge,All tools
+GOAL_DONE,Das Schwarze Loch gehört dir.,The black hole is yours.
+GOAL_ZONE,Nächste Zone: %s – ab %s gesaugten Krümeln (%d %%),Next zone: %s – from %s crumbs collected (%d%%)
+GOAL_RING,Der Ring liegt irgendwo in den Zonen 3–5.,The ring is somewhere in zones 3–5.
+GOAL_CLEAN,Raum sauber: %s %%,Room clean: %s%%
+SHOP_TAB_READY,Jetzt kaufbar,Buy now
+SHOP_TAB_WERKZEUG,Werkzeuge,Tools
+SHOP_TAB_SAUGKRAFT,Saugkraft & Tempo,Suction & speed
+SHOP_TAB_BEUTEL,Beutel & Mülleimer,Bag & bin
+SHOP_TAB_HELFER,Helfer,Helpers
+SHOP_TAB_KRUEMELWERT,Krümel-Karriere,Crumb career
+SHOP_TAB_ZONE,Zonen,Zones
+SHOP_TAB_SUCHE,Ringsuche,Ring search
+SHOP_TAB_EXTRAS,Funde & Boosts,Finds & boosts
+SHOP_EMPTY_READY,"Gerade reicht das Geld für nichts. Weitersammeln – oder schau in die Kategorien, worauf du sparst.",Nothing affordable right now. Keep collecting – or browse the categories to see what you're saving for.
+SHOP_NEEDS,Braucht zuerst: %s,Requires: %s

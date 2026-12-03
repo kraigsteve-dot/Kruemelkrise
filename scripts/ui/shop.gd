@@ -1,41 +1,72 @@
 extends CanvasLayer
 ## Krümel-Shop (Tab). Baut sich komplett aus den Upgrade-Daten auf.
-## Zeigt alle Upgrades, deren Voraussetzung erfüllt ist, sortiert nach Preis.
-## Ganz oben steht ausgegraut das große Ziel: das Schwarze Loch.
+## Aufbau: links Kategorien (mit Zähler, wie viel gerade kaufbar ist),
+## rechts Karten der gewählten Kategorie, günstigste zuerst.
+## Ganz oben: Geld und das große Ziel (Schwarzes Loch).
+## Ausgeblendet: fertig gekaufte und noch nicht umgesetzte Upgrades.
 
 const GOAL_ID: String = "W10"
 const HIDDEN_IDS: Array[String] = ["W0", "B0"]
+const CARD_COLUMNS: int = 3
+## Kategorien: Schlüssel -> Upgrade-Pfade. "ready" = alles, was man gerade kaufen kann.
+const CATEGORIES: Array[Dictionary] = [
+	{"key": "ready", "paths": []},
+	{"key": "Werkzeug", "paths": ["Werkzeug"]},
+	{"key": "Saugkraft", "paths": ["Saugkraft"]},
+	{"key": "Beutel", "paths": ["Beutel"]},
+	{"key": "Helfer", "paths": ["Helfer"]},
+	{"key": "Krümelwert", "paths": ["Krümelwert"]},
+	{"key": "Zone", "paths": ["Zone"]},
+	{"key": "Suche", "paths": ["Suche"]},
+	{"key": "Extras", "paths": ["Bonus", "Boost"]},
+]
 
-@onready var _root: Control = %Root
-@onready var _money: Label = %ShopMoneyLabel
-@onready var _goal: Label = %GoalLabel
-@onready var _list: VBoxContainer = %UpgradeList
-@onready var _lang_button: Button = %LanguageButton
-@onready var _close_button: Button = %CloseButton
-@onready var _reset_button: Button = %ResetButton
+const COL_CARD: Color = Color(0.3, 0.21, 0.15)
+const COL_CARD_READY: Color = Color(0.36, 0.27, 0.15)
+const COL_BUY: Color = Color(0.3, 0.62, 0.32)
+const COL_BUY_HOVER: Color = Color(0.38, 0.74, 0.4)
+const COL_LOCKED: Color = Color(0.32, 0.27, 0.24)
 
-var _buttons: Dictionary = {}   # id -> Button
+var _root: Control
+var _money: Label
+var _goal: Label
+var _tabs_box: VBoxContainer
+var _grid: GridContainer
+var _scroll: ScrollContainer
+var _empty: Label
+var _tab_buttons: Dictionary = {}    # key -> Button
+var _buy_buttons: Dictionary = {}    # id -> Button
+var _cards: Dictionary = {}          # id -> PanelContainer
+var _category: String = "ready"
 var _refresh_timer: float = 0.0
-var _reset_armed: bool = false
 
 
 func _ready() -> void:
+	layer = 10
+	_build()
 	_root.visible = false
-	_lang_button.pressed.connect(_on_language_pressed)
-	_close_button.pressed.connect(close)
-	_reset_button.pressed.connect(_on_reset_pressed)
-	Game.upgrade_bought.connect(func(_id: String, _lvl: int) -> void: _rebuild())
-	Game.locale_changed.connect(_rebuild)
+	Game.upgrade_bought.connect(func(_id: String, _lvl: int) -> void:
+		if _root.visible:
+			_rebuild_cards())
+	Game.locale_changed.connect(func() -> void:
+		if _root.visible:
+			_rebuild_all())
 
 
 func _input(event: InputEvent) -> void:
 	# _input statt _unhandled_input: Tab würde sonst vom Fokus-Wechsel der UI geschluckt.
 	if event.is_action_pressed("toggle_shop"):
+		if get_tree().paused:
+			return
 		toggle()
 		get_viewport().set_input_as_handled()
 	elif _root.visible and event.is_action_pressed("ui_cancel"):
 		close()
 		get_viewport().set_input_as_handled()
+
+
+func is_open() -> bool:
+	return _root.visible
 
 
 func toggle() -> void:
@@ -50,8 +81,9 @@ func open() -> void:
 	_root.visible = true
 	Sfx.click()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_reset_armed = false
-	_rebuild()
+	# Gibt es gerade etwas zu kaufen, startet der Shop auf "Jetzt kaufbar".
+	_category = "ready" if _count_ready([]) > 0 else _first_category_with_items()
+	_rebuild_all()
 
 
 func close() -> void:
@@ -69,122 +101,313 @@ func _process(delta: float) -> void:
 		return
 	_refresh_timer = 0.2
 	_money.text = tr("HUD_MONEY") % NumberFormat.format(Game.money)
-	for id in _buttons:
-		var button: Button = _buttons[id]
-		button.disabled = not Game.can_buy(id)
+	_update_tab_labels()
+	for id in _buy_buttons:
+		_style_buy_button(id)
 
 
-func _rebuild() -> void:
-	if not is_node_ready():
-		return
-	for child in _list.get_children():
-		child.queue_free()
-	_buttons.clear()
+# ---------------------------------------------------------------------------
+# Daten
+# ---------------------------------------------------------------------------
 
-	_lang_button.text = tr("SHOP_LANGUAGE")
-	_close_button.text = tr("SHOP_CLOSE")
-	_reset_button.text = tr("SHOP_RESET_CONFIRM") if _reset_armed else tr("SHOP_RESET")
+## Upgrades, die im Shop auftauchen: verfügbar, umgesetzt, nicht fertig.
+func _visible_ids(paths: Array) -> Array[String]:
+	var ids: Array[String] = []
+	for u in Game.upgrades:
+		var id: String = String(u["id"])
+		if HIDDEN_IDS.has(id) or not Game.is_available(id) or not Game.is_implemented(id) or Game.is_maxed(id):
+			continue
+		if paths.is_empty() or paths.has(String(u["path"])):
+			ids.append(id)
+	ids.sort_custom(func(a: String, b: String) -> bool: return Game.get_cost(a) < Game.get_cost(b))
+	return ids
+
+
+func _ids_for(category: String) -> Array[String]:
+	if category == "ready":
+		var ready: Array[String] = []
+		for id in _visible_ids([]):
+			if Game.can_buy(id):
+				ready.append(id)
+		return ready
+	for c in CATEGORIES:
+		if c["key"] == category:
+			var ids: Array[String] = _visible_ids(c["paths"])
+			ids.append_array(_locked_preview(c["paths"], 99 if category == "Werkzeug" else 2))
+			return ids
+	return []
+
+
+## Vorschau auf noch gesperrte Upgrades (Voraussetzung fehlt), ausgegraut.
+## Bei den Werkzeugen die ganze Kette – das Schwarze Loch ist von Anfang an zu sehen.
+func _locked_preview(paths: Array, limit: int) -> Array[String]:
+	var ids: Array[String] = []
+	for u in Game.upgrades:
+		var id: String = String(u["id"])
+		if ids.size() >= limit:
+			break
+		if HIDDEN_IDS.has(id) or Game.is_available(id) or not Game.is_implemented(id) or Game.is_maxed(id):
+			continue
+		if paths.has(String(u["path"])):
+			ids.append(id)
+	return ids
+
+
+func _count_ready(paths: Array) -> int:
+	var n: int = 0
+	for id in _visible_ids(paths):
+		if Game.can_buy(id):
+			n += 1
+	return n
+
+
+func _first_category_with_items() -> String:
+	for c in CATEGORIES:
+		if c["key"] != "ready" and not _visible_ids(c["paths"]).is_empty():
+			return c["key"]
+	return "Werkzeug"
+
+
+# ---------------------------------------------------------------------------
+# Aufbau
+# ---------------------------------------------------------------------------
+
+func _build() -> void:
+	_root = Control.new()
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_root)
+	var dim: ColorRect = ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.6)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.add_child(dim)
+
+	var panel: PanelContainer = UiStyle.panel()
+	panel.anchor_left = 0.06
+	panel.anchor_right = 0.94
+	panel.anchor_top = 0.06
+	panel.anchor_bottom = 0.94
+	_root.add_child(panel)
+	var outer: VBoxContainer = VBoxContainer.new()
+	outer.add_theme_constant_override("separation", 12)
+	panel.add_child(outer)
+
+	# Kopfzeile: Titel, Geld, Schließen
+	var header: HBoxContainer = HBoxContainer.new()
+	header.add_theme_constant_override("separation", 16)
+	outer.add_child(header)
+	var title: Label = UiStyle.label("SHOP_TITLE", 32, UiStyle.ACCENT)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	header.add_child(title)
+	_money = UiStyle.label("", 28, Color(1.0, 0.88, 0.45))
+	_money.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_money.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	header.add_child(_money)
+	var close_b: Button = UiStyle.button("SHOP_CLOSE", close)
+	close_b.custom_minimum_size = Vector2(200, 44)
+	header.add_child(close_b)
+
+	_goal = UiStyle.label("", 16, Color(0.7, 0.65, 0.6))
+	_goal.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	outer.add_child(_goal)
+
+	# Hauptteil: Kategorien links, Karten rechts
+	var body: HBoxContainer = HBoxContainer.new()
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 18)
+	outer.add_child(body)
+	_tabs_box = VBoxContainer.new()
+	_tabs_box.custom_minimum_size = Vector2(230, 0)
+	_tabs_box.add_theme_constant_override("separation", 6)
+	body.add_child(_tabs_box)
+	for c in CATEGORIES:
+		var key: String = c["key"]
+		var b: Button = Button.new()
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(230, 46)
+		b.add_theme_font_size_override("font_size", 19)
+		b.pressed.connect(func() -> void:
+			Sfx.click()
+			_category = key
+			_rebuild_all())
+		_tabs_box.add_child(b)
+		_tab_buttons[key] = b
+
+	_scroll = ScrollContainer.new()
+	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	body.add_child(_scroll)
+	var scroll_box: VBoxContainer = VBoxContainer.new()
+	scroll_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(scroll_box)
+	_grid = GridContainer.new()
+	_grid.columns = CARD_COLUMNS
+	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_grid.add_theme_constant_override("h_separation", 12)
+	_grid.add_theme_constant_override("v_separation", 12)
+	scroll_box.add_child(_grid)
+	_empty = UiStyle.label("", 20, Color(0.8, 0.74, 0.66))
+	_empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	scroll_box.add_child(_empty)
+
+
+func _rebuild_all() -> void:
 	_money.text = tr("HUD_MONEY") % NumberFormat.format(Game.money)
-
 	if Game.get_level(GOAL_ID) > 0:
 		_goal.text = ""
 	else:
 		_goal.text = "%s: %s – %s" % [tr("SHOP_GOAL"), Game.upgrade_name(GOAL_ID), NumberFormat.format(Game.get_cost(GOAL_ID))]
+	_update_tab_labels()
+	_rebuild_cards()
 
-	var ids: Array[String] = []
-	for u in Game.upgrades:
-		var id: String = String(u["id"])
-		if HIDDEN_IDS.has(id) or not Game.is_available(id):
-			continue
-		ids.append(id)
-	ids.sort_custom(func(a: String, b: String) -> bool: return Game.get_cost(a) < Game.get_cost(b))
 
-	if ids.is_empty():
-		var empty: Label = Label.new()
-		empty.text = tr("SHOP_EMPTY")
-		_list.add_child(empty)
-		return
+func _update_tab_labels() -> void:
+	for c in CATEGORIES:
+		var key: String = c["key"]
+		var b: Button = _tab_buttons[key]
+		var ready: int = _count_ready(c["paths"]) if key != "ready" else _count_ready([])
+		var name_text: String = tr("SHOP_TAB_READY") if key == "ready" else tr("SHOP_TAB_" + key.to_upper().replace("Ü", "UE"))
+		b.text = "  %s%s" % [name_text, ("   (%d)" % ready) if ready > 0 else ""]
+		var active: bool = key == _category
+		var sb: StyleBoxFlat = StyleBoxFlat.new()
+		sb.set_corner_radius_all(10)
+		sb.set_content_margin_all(8)
+		sb.bg_color = UiStyle.ACCENT if active else (Color(0.4, 0.3, 0.2) if ready > 0 else Color(0.27, 0.2, 0.15))
+		var hover: StyleBoxFlat = sb.duplicate()
+		hover.bg_color = UiStyle.ACCENT if active else Color(0.5, 0.36, 0.22)
+		for state in ["normal", "focus"]:
+			b.add_theme_stylebox_override(state, sb)
+		b.add_theme_stylebox_override("hover", hover)
+		b.add_theme_stylebox_override("pressed", hover)
+		b.add_theme_color_override("font_color", Color.WHITE if active else (UiStyle.CREAM if ready > 0 else Color(0.7, 0.64, 0.58)))
+		b.add_theme_color_override("font_hover_color", Color.WHITE)
 
+
+func _rebuild_cards() -> void:
+	for child in _grid.get_children():
+		child.queue_free()
+	_buy_buttons.clear()
+	_cards.clear()
+	var ids: Array[String] = _ids_for(_category)
+	_empty.visible = ids.is_empty()
+	_empty.text = tr("SHOP_EMPTY_READY") if _category == "ready" else tr("SHOP_EMPTY")
 	for id in ids:
-		_list.add_child(_make_row(id))
+		var card: PanelContainer = _make_card(id)
+		_grid.add_child(card)
+		_cards[id] = card
+	_update_tab_labels()
 
 
-func _make_row(id: String) -> Control:
-	var panel: PanelContainer = PanelContainer.new()
-	var row: HBoxContainer = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 16)
-	panel.add_child(row)
+func _make_card(id: String) -> PanelContainer:
+	var card: PanelContainer = PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.custom_minimum_size = Vector2(0, 210)
+	var sb: StyleBoxFlat = StyleBoxFlat.new()
+	sb.bg_color = COL_CARD_READY if Game.can_buy(id) else COL_CARD
+	sb.set_corner_radius_all(14)
+	sb.set_content_margin_all(14)
+	sb.border_color = Color(1.0, 0.8, 0.35, 0.8) if Game.can_buy(id) else Color(0, 0, 0, 0)
+	sb.set_border_width_all(2)
+	card.add_theme_stylebox_override("panel", sb)
 
-	var info: VBoxContainer = VBoxContainer.new()
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(info)
+	var box: VBoxContainer = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	card.add_child(box)
 
-	var title: Label = Label.new()
-	var level_text: String = ""
-	if Game.get_max_level(id) > 1:
-		level_text = "  ·  " + tr("SHOP_LEVEL") % [Game.get_level(id), Game.get_max_level(id)]
-	title.text = "%s   [%s]%s" % [Game.upgrade_name(id), tr("PATH_" + String(Game.upgrade_by_id[id]["path"])), level_text]
-	title.add_theme_font_size_override("font_size", 18)
-	info.add_child(title)
+	var path_label: Label = UiStyle.label("PATH_" + String(Game.upgrade_by_id[id]["path"]), 13, Color(1.0, 0.7, 0.4))
+	path_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	box.add_child(path_label)
 
-	var desc: Label = Label.new()
-	desc.text = Game.upgrade_desc(id)
+	var name_label: Label = UiStyle.label(Game.upgrade_name(id), 21, Color.WHITE)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(name_label)
+
+	var max_level: int = Game.get_max_level(id)
+	if max_level > 1:
+		box.add_child(_level_pips(Game.get_level(id), max_level))
+
+	var desc: Label = UiStyle.label(Game.upgrade_desc(id), 16, UiStyle.CREAM)
+	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info.add_child(desc)
+	box.add_child(desc)
 
-	var gag: Label = Label.new()
-	gag.text = Game.upgrade_gag(id)
+	var gag: Label = UiStyle.label(Game.upgrade_gag(id), 13, Color(0.72, 0.66, 0.6))
+	gag.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	gag.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	gag.add_theme_color_override("font_color", Color(0.7, 0.7, 0.7))
-	gag.add_theme_font_size_override("font_size", 13)
-	info.add_child(gag)
+	gag.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(gag)
 
-	var buy_box: VBoxContainer = VBoxContainer.new()
-	buy_box.custom_minimum_size = Vector2(150, 0)
-	buy_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_child(buy_box)
-
-	var cost: Label = Label.new()
-	cost.text = NumberFormat.format(Game.get_cost(id))
-	cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cost.add_theme_font_size_override("font_size", 18)
-	buy_box.add_child(cost)
-
-	if Game.is_implemented(id) and not Game.gate_reached(id):
-		var gate: Label = Label.new()
-		gate.text = tr("SHOP_GATE") % NumberFormat.format(Game.gate_of(id))
-		gate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if not Game.gate_reached(id):
+		var gate: Label = UiStyle.label(tr("SHOP_GATE") % NumberFormat.format(Game.gate_of(id)), 13, Color(1.0, 0.65, 0.4))
+		gate.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		gate.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		gate.add_theme_font_size_override("font_size", 12)
-		gate.add_theme_color_override("font_color", Color(1.0, 0.7, 0.4))
-		buy_box.add_child(gate)
+		box.add_child(gate)
 
-	var button: Button = Button.new()
-	if Game.is_implemented(id):
-		button.text = tr("SHOP_BUY")
-		button.disabled = not Game.can_buy(id)
-		button.pressed.connect(_on_buy_pressed.bind(id))
-		_buttons[id] = button
-	else:
-		button.text = tr("SHOP_SOON")
-		button.disabled = true
-	buy_box.add_child(button)
-	return panel
+	if not Game.is_available(id):
+		card.modulate = Color(1, 1, 1, 0.5)
+		var req: String = String(Game.upgrade_by_id[id].get("requires", ""))
+		var need: Label = UiStyle.label(tr("SHOP_NEEDS") % Game.upgrade_name(req) if req != "" else "", 14, Color(0.85, 0.8, 0.75))
+		need.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		need.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(need)
+		var price: Label = UiStyle.label(NumberFormat.format(Game.get_cost(id)), 19, Color(0.9, 0.85, 0.75))
+		price.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		box.add_child(price)
+		return card
+
+	var buy: Button = Button.new()
+	buy.custom_minimum_size = Vector2(0, 42)
+	buy.add_theme_font_size_override("font_size", 19)
+	buy.pressed.connect(_on_buy_pressed.bind(id))
+	box.add_child(buy)
+	_buy_buttons[id] = buy
+	_style_buy_button(id)
+	return card
+
+
+func _level_pips(level: int, max_level: int) -> Control:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 3)
+	var shown: int = mini(max_level, 15)
+	for i in shown:
+		var pip: ColorRect = ColorRect.new()
+		pip.custom_minimum_size = Vector2(12, 8)
+		var filled: bool = float(i) < float(level) * float(shown) / float(max_level)
+		pip.color = Color(1.0, 0.75, 0.3) if filled else Color(1, 1, 1, 0.15)
+		row.add_child(pip)
+	var text: Label = UiStyle.label(tr("SHOP_LEVEL") % [level, max_level], 13, Color(0.85, 0.8, 0.72))
+	row.add_child(text)
+	return row
+
+
+func _style_buy_button(id: String) -> void:
+	var b: Button = _buy_buttons.get(id)
+	if b == null or not is_instance_valid(b):
+		return
+	var can: bool = Game.can_buy(id)
+	b.disabled = not can
+	b.text = "%s  ·  %s" % [tr("SHOP_BUY"), NumberFormat.format(Game.get_cost(id))]
+	var sb: StyleBoxFlat = StyleBoxFlat.new()
+	sb.set_corner_radius_all(10)
+	sb.set_content_margin_all(6)
+	sb.bg_color = COL_BUY if can else COL_LOCKED
+	var hover: StyleBoxFlat = sb.duplicate()
+	hover.bg_color = COL_BUY_HOVER if can else COL_LOCKED
+	b.add_theme_stylebox_override("normal", sb)
+	b.add_theme_stylebox_override("focus", sb)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("pressed", hover)
+	b.add_theme_stylebox_override("disabled", sb)
+	b.add_theme_color_override("font_color", Color.WHITE)
+	b.add_theme_color_override("font_disabled_color", Color(0.65, 0.6, 0.55))
+	# Karte hervorheben, sobald man sie sich leisten kann
+	var card: PanelContainer = _cards.get(id)
+	if card != null and is_instance_valid(card):
+		var csb: StyleBoxFlat = card.get_theme_stylebox("panel") as StyleBoxFlat
+		if csb != null:
+			csb.bg_color = COL_CARD_READY if can else COL_CARD
+			csb.border_color = Color(1.0, 0.8, 0.35, 0.8) if can else Color(0, 0, 0, 0)
 
 
 func _on_buy_pressed(id: String) -> void:
 	Game.buy(id)
-
-
-func _on_language_pressed() -> void:
-	Sfx.click()
-	Game.toggle_locale()
-
-
-func _on_reset_pressed() -> void:
-	if _reset_armed:
-		close()
-		Game.reset_game()
-	else:
-		_reset_armed = true
-		_reset_button.text = tr("SHOP_RESET_CONFIRM")

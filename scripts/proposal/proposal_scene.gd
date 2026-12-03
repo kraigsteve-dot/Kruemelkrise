@@ -396,6 +396,7 @@ func _build_ui() -> void:
 
 	var center: CenterContainer = CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center.hide()
 	root.add_child(center)
 	_stats_panel = center

@@ -9,6 +9,11 @@ Schauplatz ist ein riesiger Teppich, auf dem überall bunte Krümel liegen – u
 
 ## Was ist bisher drin?
 
+- **Saug-Gefühl:** Krümel fliegen sichtbar zur Düse, der Sauger klingt angestrengter, je voller der Beutel ist; beim Ausleeren klappt der Deckel auf, es macht „Plopp“ und Münzen sprudeln heraus
+- **Leben im Raum:** eine Katze kommt alle paar Minuten durch die Tür, setzt sich hin, putzt sich und miaut leise; die Schwiegermutter steht beim Besuch (Upgrade) wirklich in der Tür
+- **Shop mit Kategorien:** links Kategorien mit Zähler („Jetzt kaufbar (8)“), rechts Karten mit Stufe, Wirkung und grünem Kaufen-Knopf; gesperrte Werkzeuge bis zum Schwarzen Loch als Vorschau
+- **Zielanzeige oben rechts:** nächstes Werkzeug mit Fortschrittsbalken, nächste Zone mit Schwelle, wie sauber der Raum ist
+- **Riesiges Wohnzimmer (28 × 22 m, Teppich 18 × 14 m),** Mülleimer weit weg in der Ecke
 - **Gemütliches Wohnzimmer:** Decke mit Hängelampe, Fenster mit Vorhängen, Fernseher auf Lowboard, Beistelltisch mit Lampe, Pflanzen, Bilder, Wanduhr, Bücher im Regal
 - **Erfolge & Funde** im Hauptmenü: Fundvitrine (Modell ansehen, Anzahl) und Liste aller 40 Erfolge
 - **Hauptmenü** mit Weiterspielen, Neues Spiel, Optionen (Musik, Effekte, Maus, Vollbild, Sprache) und **Pausenmenü (Esc)**

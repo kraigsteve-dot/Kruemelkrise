@@ -28,6 +28,13 @@ var _find_card: FindCard
 func _ready() -> void:
 	_find_card = FindCard.new()
 	add_child(_find_card)
+	var goal: GoalPanel = GoalPanel.new()
+	goal.anchor_left = 1.0
+	goal.anchor_right = 1.0
+	goal.offset_left = -344.0
+	goal.offset_right = -20.0
+	goal.offset_top = 70.0
+	add_child(goal)
 	Game.ring_revealed.connect(func(_pos: Vector3) -> void:
 		_queue_toast(tr("HUD_RING_SPARKLE"), tr("HUD_RING_SPARKLE_GAG"), Color(1.0, 0.9, 0.45)))
 	Game.money_changed.connect(_on_money_changed)

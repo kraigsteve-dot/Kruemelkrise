@@ -51,16 +51,16 @@ func _run() -> void:
 	main.get_node("HUD").hide()
 	await _frames(10)
 	await _shot("01b_carpet_detail")
-	cam.position = Vector3(-3.5, 1.6, 3.5)
-	cam.look_at(Vector3(2.0, 1.0, -4.0))
+	cam.position = Vector3(-6.0, 1.6, 6.0)
+	cam.look_at(Vector3(4.0, 1.0, -8.0))
 	await _frames(10)
 	await _shot("01d_room_a")
-	cam.position = Vector3(2.0, 1.6, -3.0)
-	cam.look_at(Vector3(-1.0, 1.0, 5.5))
+	cam.position = Vector3(4.0, 1.6, -6.0)
+	cam.look_at(Vector3(-2.0, 1.0, 10.0))
 	await _frames(10)
 	await _shot("01e_room_b")
-	cam.position = Vector3(0, 2.5, 1.0)
-	cam.look_at(Vector3(0, 0.3, -5.2))
+	cam.position = Vector3(0, 2.5, -4.0)
+	cam.look_at(Vector3(0, 0.3, -10.2))
 	cam.current = true
 	main.get_node("HUD").hide()
 	await _frames(10)
@@ -70,6 +70,16 @@ func _run() -> void:
 	Game.item_found.emit("remote", 1234.0)
 	await _frames(8)
 	await _shot("02b_find_card")
+	Game.money = 2500.0
+	main.get_node("Shop").open()
+	await _frames(15)
+	await _shot("02c_shop")
+	main.get_node("Shop").set("_category", "Werkzeug")
+	main.get_node("Shop").call("_rebuild_all")
+	await _frames(10)
+	await _shot("02d_shop_helpers")
+	main.get_node("Shop").close()
+	Game.money = 0.0
 	main.get_node("HUD").hide()
 	Game.crumbs_collected = 4.0e6
 	Game.money = 1.0e15
@@ -77,18 +87,31 @@ func _run() -> void:
 		Game.buy("Z%d" % z)
 	await _frames(90)
 	await _shot("03_sofa_open")
-	cam.position = Vector3(4.6, 1.8, 1.5)
-	cam.look_at(Vector3(6.8, 0.2, 1.5))
+	cam.position = Vector3(11.6, 1.8, 1.5)
+	cam.look_at(Vector3(13.8, 0.2, 1.5))
 	await _frames(5)
 	await _shot("04_radiator")
-	cam.position = Vector3(-5.2, 1.7, 0.2)
-	cam.look_at(Vector3(-6.6, 1.4, -2.5))
+	cam.position = Vector3(-12.2, 1.7, 0.2)
+	cam.look_at(Vector3(-13.6, 1.4, -2.5))
 	await _frames(5)
 	await _shot("05_shelf")
-	cam.position = Vector3(0, 2.0, 1.8)
-	cam.look_at(Vector3(0, 0.0, 4.4))
+	cam.position = Vector3(0, 2.0, 4.8)
+	cam.look_at(Vector3(0, 0.0, 7.4))
 	await _frames(5)
 	await _shot("06_carpet_edge")
+	# Tür, Katze, Schwiegermutter
+	var life: Node = main.get_node("RoomLife")
+	Game.has_mother_in_law = true
+	Game.mother_time_left = 30.0
+	life.call("_start_visit")
+	life.set("_cat_target", Vector3(-7.0, 0, 8.6))
+	await _frames(90)
+	cam.position = Vector3(-5.5, 1.5, 6.5)
+	cam.look_at(Vector3(-7.6, 0.8, 10.0))
+	await _frames(10)
+	await _shot("06c_life")
+	Game.mother_time_left = 0.0
+
 	# Suchwerkzeuge aus Spielersicht
 	for id in ["F1", "F1", "F1", "F3", "F5", "F3", "F6"]:
 		Game.buy(id)

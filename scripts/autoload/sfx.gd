@@ -18,6 +18,8 @@ const DOORBELL: AudioStream = preload("res://assets/audio/doorbell.ogg")
 const UI_CLICK: AudioStream = preload("res://assets/audio/ui_click.ogg")
 const SPARKLE: AudioStream = preload("res://assets/audio/sparkle.ogg")
 const BEEP: AudioStream = preload("res://assets/audio/beep.ogg")
+const PLOPP: AudioStream = preload("res://assets/audio/plopp.ogg")
+const MEOW: AudioStream = preload("res://assets/audio/meow.ogg")
 
 const MUSIC_FADE: float = 1.2
 const MUSIC_DB: float = -6.0
@@ -33,6 +35,7 @@ var _next: int = 0
 var _vacuum: AudioStreamPlayer
 var _vacuum_level: float = 0.0   # 0 = aus, 1 = voll an (für weiches Ein-/Ausblenden)
 var _pickup_cooldown: float = 0.0
+var _vacuum_base_pitch: float = 1.0
 var _music: AudioStreamPlayer
 var _music_name: String = ""
 var _music_tween: Tween
@@ -68,7 +71,9 @@ func _ready() -> void:
 	Game.ring_revealed.connect(func(_pos: Vector3) -> void: play(SPARKLE, -2.0))
 
 	Game.player_collected.connect(_on_player_collected)
-	Game.bag_emptied.connect(func(_earned: float) -> void: play(COINS))
+	Game.bag_emptied.connect(func(_earned: float) -> void:
+		play(PLOPP, -7.0, randf_range(0.95, 1.05))
+		play(COINS, -6.0))
 	Game.bag_filled.connect(func() -> void: play(BAG_FULL, -4.0))
 	Game.upgrade_bought.connect(func(_id: String, _lvl: int) -> void: play(BUY, -3.0))
 	Game.boost_activated.connect(_on_boost_activated)
@@ -156,7 +161,8 @@ func _update_vacuum_stream() -> void:
 		if _vacuum.playing:
 			_vacuum.play()
 	# Mit jeder Stufe etwas tiefer: wirkt größer und kräftiger.
-	_vacuum.pitch_scale = clampf(1.0 - 0.04 * maxf(0.0, float(tier - 4)), 0.6, 1.0)
+	_vacuum_base_pitch = clampf(1.0 - 0.04 * maxf(0.0, float(tier - 4)), 0.6, 1.0)
+	_vacuum.pitch_scale = _vacuum_base_pitch
 
 
 func _process(delta: float) -> void:
@@ -178,6 +184,9 @@ func _process(delta: float) -> void:
 		if not _vacuum.playing:
 			_vacuum.play()
 		var boost_db: float = 3.0 if Game.turbo_time_left > 0.0 else 0.0
-		_vacuum.volume_db = lerpf(SILENT_DB, VACUUM_VOLUME_DB + boost_db, _vacuum_level)
+		# Je voller der Beutel, desto angestrengter klingt der Sauger (leicht höher, etwas lauter).
+		var fill: float = 0.0 if Game.portal_bag or Game.bag_capacity <= 0 else float(Game.bag) / float(Game.bag_capacity)
+		_vacuum.pitch_scale = _vacuum_base_pitch * (1.0 + 0.08 * fill)
+		_vacuum.volume_db = lerpf(SILENT_DB, VACUUM_VOLUME_DB + boost_db + 2.0 * fill, _vacuum_level)
 	elif _vacuum.playing:
 		_vacuum.stop()

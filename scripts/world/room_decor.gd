@@ -15,8 +15,12 @@ func _ready() -> void:
 	_build_window()
 	_build_tv()
 	_build_side_table()
-	_build_plant(Vector3(6.35, 0, -5.35))
-	_build_plant(Vector3(-6.35, 0, 5.35), 0.8)
+	_build_plant(Vector3(13.35, 0, -10.35))
+	_build_plant(Vector3(-13.35, 0, 10.35), 0.8)
+	_build_plant(Vector3(13.35, 0, 8.6), 1.2)
+	_build_plant(Vector3(-13.35, 0, -10.35), 1.0)
+	for lamp_pos in [Vector3(-8, 0, -5), Vector3(8, 0, -5), Vector3(-8, 0, 5), Vector3(8, 0, 5)]:
+		_build_ceiling_lamp(lamp_pos)
 	_build_pictures()
 	_build_clock()
 	_build_books()
@@ -87,20 +91,37 @@ func _solid(size: Vector3, pos: Vector3) -> void:
 
 func _build_ceiling() -> void:
 	# Decke wirft keinen Schatten, sonst wäre das Fensterlicht weg.
-	_box(self, Vector3(14.4, 0.2, 12.4), Vector3(0, 2.9, 0), Color(0.96, 0.94, 0.9), false)
+	_box(self, Vector3(28.4, 0.2, 22.4), Vector3(0, 3.1, 0), Color(0.96, 0.94, 0.9), false)
 	# Hängelampe über dem Teppich (das Licht selbst ist CeilingLight in main.tscn)
-	_box(self, Vector3(0.02, 0.35, 0.02), Vector3(0, 2.62, 0), Color(0.2, 0.2, 0.2), false)
-	var shade: MeshInstance3D = _mesh(self, _cyl(0.12, 0.32, 0.25, 12), Vector3(0, 2.35, 0), _mat(Color(0.95, 0.75, 0.35)), false)
+	_box(self, Vector3(0.02, 0.35, 0.02), Vector3(0, 2.82, 0), Color(0.2, 0.2, 0.2), false)
+	var shade: MeshInstance3D = _mesh(self, _cyl(0.12, 0.32, 0.25, 12), Vector3(0, 2.55, 0), _mat(Color(0.95, 0.75, 0.35)), false)
 	shade.material_override.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var bulb: SphereMesh = SphereMesh.new()
 	bulb.radius = 0.07
 	bulb.height = 0.14
-	_mesh(self, bulb, Vector3(0, 2.25, 0), _mat(Color(1.0, 0.95, 0.8), 0.5, 3.0), false)
+	_mesh(self, bulb, Vector3(0, 2.45, 0), _mat(Color(1.0, 0.95, 0.8), 0.5, 3.0), false)
+
+
+## Weitere Hängelampen, damit der große Raum überall Licht hat.
+func _build_ceiling_lamp(pos: Vector3) -> void:
+	_box(self, Vector3(0.02, 0.35, 0.02), Vector3(pos.x, 2.82, pos.z), Color(0.2, 0.2, 0.2), false)
+	var shade: MeshInstance3D = _mesh(self, _cyl(0.1, 0.26, 0.22, 12), Vector3(pos.x, 2.56, pos.z), _mat(Color(0.95, 0.75, 0.35)), false)
+	shade.material_override.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var bulb: SphereMesh = SphereMesh.new()
+	bulb.radius = 0.06
+	bulb.height = 0.12
+	_mesh(self, bulb, Vector3(pos.x, 2.47, pos.z), _mat(Color(1.0, 0.95, 0.8), 0.5, 3.0), false)
+	var light: OmniLight3D = OmniLight3D.new()
+	light.light_color = Color(1.0, 0.9, 0.75)
+	light.light_energy = 0.45
+	light.omni_range = 9.0
+	light.position = Vector3(pos.x, 2.4, pos.z)
+	add_child(light)
 
 
 func _build_window() -> void:
 	# Fenster in der Ostwand über der Heizung: helle "Himmel"-Scheibe mit Rahmen und Sprossen.
-	var x: float = 6.985
+	var x: float = 13.985
 	var sky: StandardMaterial3D = _mat(Color(0.7, 0.86, 1.0), 0.3, 1.2)
 	var pane: BoxMesh = BoxMesh.new()
 	pane.size = Vector3(0.02, 1.2, 1.6)
@@ -121,7 +142,7 @@ func _build_window() -> void:
 func _build_tv() -> void:
 	# Lowboard an der Südwand, Fernseher darauf (gegenüber dem Sofa)
 	var root: Node3D = Node3D.new()
-	root.position = Vector3(0, 0, 5.62)
+	root.position = Vector3(0, 0, 10.62)
 	add_child(root)
 	_box(root, Vector3(2.2, 0.45, 0.5), Vector3(0, 0.225, 0), WOOD_DARK)
 	for x in [-0.55, 0.55]:
@@ -135,13 +156,13 @@ func _build_tv() -> void:
 	sm.size = Vector3(1.5, 0.82, 0.01)
 	_mesh(root, sm, Vector3(0, 1.1, -0.035), screen, false)
 	_box(root, Vector3(0.2, 0.25, 0.2), Vector3(0.85, 0.575, 0), Color(0.2, 0.55, 0.45))   # Box/Konsole
-	_solid(Vector3(2.2, 1.6, 0.5), Vector3(0, 0.8, 5.62))
+	_solid(Vector3(2.2, 1.6, 0.5), Vector3(0, 0.8, 10.62))
 
 
 func _build_side_table() -> void:
 	# Beistelltisch rechts vom Sofa mit Tischlampe
 	var root: Node3D = Node3D.new()
-	root.position = Vector3(1.95, 0, -5.4)
+	root.position = Vector3(1.95, 0, -10.4)
 	add_child(root)
 	_box(root, Vector3(0.5, 0.04, 0.5), Vector3(0, 0.55, 0), WOOD_LIGHT)
 	for x in [-0.21, 0.21]:
@@ -158,7 +179,7 @@ func _build_side_table() -> void:
 	lamp.position = Vector3(0, 0.95, 0)
 	root.add_child(lamp)
 	_box(root, Vector3(0.15, 0.08, 0.1), Vector3(0.12, 0.61, 0.12), Color(0.85, 0.3, 0.3))   # Buch
-	_solid(Vector3(0.5, 0.6, 0.5), Vector3(1.95, 0.3, -5.4))
+	_solid(Vector3(0.5, 0.6, 0.5), Vector3(1.95, 0.3, -10.4))
 
 
 func _build_plant(pos: Vector3, scale_f: float = 1.0) -> void:
@@ -188,7 +209,7 @@ func _build_plant(pos: Vector3, scale_f: float = 1.0) -> void:
 
 func _build_pictures() -> void:
 	# Drei abstrakte Bilder über dem Sofa (Nordwand)
-	var z: float = -5.985
+	var z: float = -10.985
 	var specs: Array = [
 		[Vector3(-0.9, 1.75, z), Vector2(0.6, 0.8), [Color(0.95, 0.75, 0.3), Color(0.9, 0.35, 0.3)]],
 		[Vector3(0.0, 1.85, z), Vector2(0.8, 0.6), [Color(0.3, 0.55, 0.8), Color(0.95, 0.9, 0.8)]],
@@ -207,13 +228,13 @@ func _build_pictures() -> void:
 		var mi: MeshInstance3D = _mesh(self, shape, pos + Vector3(0, 0, 0.02), _mat(colors[0]), false)
 		mi.scale = Vector3(1, 1, 0.05)
 	# Familienfoto an der Westwand
-	_box(self, Vector3(0.03, 0.4, 0.5), Vector3(-6.985, 1.5, 1.0), Color(0.15, 0.12, 0.1))
-	_box(self, Vector3(0.035, 0.32, 0.42), Vector3(-6.98, 1.5, 1.0), Color(0.6, 0.75, 0.85))
+	_box(self, Vector3(0.03, 0.4, 0.5), Vector3(-13.985, 1.5, 1.0), Color(0.15, 0.12, 0.1))
+	_box(self, Vector3(0.035, 0.32, 0.42), Vector3(-13.98, 1.5, 1.0), Color(0.6, 0.75, 0.85))
 
 
 func _build_clock() -> void:
 	var root: Node3D = Node3D.new()
-	root.position = Vector3(3.2, 2.0, -5.98)
+	root.position = Vector3(3.2, 2.0, -10.98)
 	add_child(root)
 	var face: MeshInstance3D = _mesh(root, _cyl(0.22, 0.22, 0.04, 20), Vector3.ZERO, _mat(Color(0.98, 0.97, 0.94)))
 	face.rotation.x = deg_to_rad(90)
@@ -234,12 +255,12 @@ func _build_books() -> void:
 		Color(0.3, 0.6, 0.4), Color(0.6, 0.35, 0.65), Color(0.9, 0.55, 0.25), Color(0.85, 0.85, 0.8)]
 	for row in 4:
 		var y: float = 0.25 + row * 0.48
-		_box(self, Vector3(0.84, 0.03, 0.03), Vector3(-6.58, y - 0.02, -2.285), WOOD_DARK)
-		var x: float = -6.98
-		while x < -6.25:
+		_box(self, Vector3(0.84, 0.03, 0.03), Vector3(-13.58, y - 0.02, -2.285), WOOD_DARK)
+		var x: float = -13.98
+		while x < -13.25:
 			var w: float = rng.randf_range(0.04, 0.08)
 			var h: float = rng.randf_range(0.26, 0.38)
-			if x + w > -6.2:
+			if x + w > -13.2:
 				break
 			_box(self, Vector3(w, h, 0.03), Vector3(x + w * 0.5, y + h * 0.5, -2.29), colors[rng.randi() % colors.size()])
 			x += w + 0.005

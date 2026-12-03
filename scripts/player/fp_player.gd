@@ -6,7 +6,7 @@ extends CharacterBody3D
 @export var base_speed: float = 3.0
 @export var acceleration: float = 14.0
 @export var mouse_sensitivity: float = 0.0025
-@export var click_cooldown: float = 0.1
+@export var click_cooldown: float = 0.18
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _click_timer: float = 0.0
 var _vacuum_accum: float = 0.0
@@ -132,7 +132,7 @@ func _build_crumb_fx() -> void:
 	mesh.material = mat
 	_crumb_fx.mesh = mesh
 	_crumb_fx.amount = 24
-	_crumb_fx.lifetime = 0.35
+	_crumb_fx.lifetime = 0.3
 	_crumb_fx.local_coords = false
 	_crumb_fx.emitting = false
 	_crumb_fx.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
@@ -150,9 +150,18 @@ func _build_crumb_fx() -> void:
 
 func _show_crumb_fx(point: Vector3) -> void:
 	_crumb_fx.global_position = point + Vector3(0, 0.03, 0)
-	var to_cam: Vector3 = (_head.global_position - Vector3(0, 0.35, 0)) - point
-	_crumb_fx.direction = to_cam.normalized()
-	_crumb_fx.initial_velocity_min = to_cam.length() * 2.2
-	_crumb_fx.initial_velocity_max = to_cam.length() * 3.0
+	# Ziel: die Düse/Spitze des Werkzeugs vor der Kamera
+	var cam: Node3D = _head.get_node_or_null("Camera3D")
+	var nozzle: Vector3 = cam.global_transform * Vector3(0.22, -0.32, -0.7) if cam != null else _head.global_position
+	var to_nozzle: Vector3 = nozzle - point
+	var vacuum: bool = Game.tool_mode == "vacuum"
+	_crumb_fx.direction = to_nozzle.normalized()
+	_crumb_fx.spread = 12.0 if vacuum else 25.0
+	_crumb_fx.initial_velocity_min = to_nozzle.length() / 0.3 * 0.85
+	_crumb_fx.initial_velocity_max = to_nozzle.length() / 0.3 * 1.0
+	_crumb_fx.emission_sphere_radius = clampf(Game.tool_radius * 0.6, 0.08, 0.6) if vacuum else 0.1
+	var wanted: int = 40 if vacuum else 16
+	if _crumb_fx.amount != wanted:   # Ändern startet den Emitter neu, also nur bei Werkzeugwechsel
+		_crumb_fx.amount = wanted
 	_fx_time = 0.15
 	_crumb_fx.emitting = true

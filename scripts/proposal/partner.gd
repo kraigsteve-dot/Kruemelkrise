@@ -98,6 +98,13 @@ func surprised() -> void:
 	t.tween_property(_arm_r, "rotation", Vector3(deg_to_rad(-75), 0, deg_to_rad(-28)), 0.4)
 
 
+## Arme in die Hüften – strenger Blick (Schwiegermutter).
+func hands_on_hips() -> void:
+	var t: Tween = create_tween().set_parallel(true)
+	t.tween_property(_arm_l, "rotation", Vector3(deg_to_rad(10), 0, deg_to_rad(-35)), 0.3)
+	t.tween_property(_arm_r, "rotation", Vector3(deg_to_rad(10), 0, deg_to_rad(35)), 0.3)
+
+
 func look_side() -> void:
 	var t: Tween = create_tween()
 	t.tween_property(_head, "rotation:y", deg_to_rad(40), 0.4)
