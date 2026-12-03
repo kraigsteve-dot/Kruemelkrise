@@ -99,6 +99,19 @@ func _run() -> void:
 	cam.look_at(Vector3(0, 0.0, 7.4))
 	await _frames(5)
 	await _shot("06_carpet_edge")
+	# Tür, Katze, Schwiegermutter
+	var life: Node = main.get_node("RoomLife")
+	Game.has_mother_in_law = true
+	Game.mother_time_left = 30.0
+	life.call("_start_visit")
+	life.set("_cat_target", Vector3(-7.0, 0, 8.6))
+	await _frames(90)
+	cam.position = Vector3(-5.5, 1.5, 6.5)
+	cam.look_at(Vector3(-7.6, 0.8, 10.0))
+	await _frames(10)
+	await _shot("06c_life")
+	Game.mother_time_left = 0.0
+
 	# Suchwerkzeuge aus Spielersicht
 	for id in ["F1", "F1", "F1", "F3", "F5", "F3", "F6"]:
 		Game.buy(id)

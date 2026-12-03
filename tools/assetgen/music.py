@@ -5,6 +5,8 @@
   music_proposal.ogg  romantisch-kitschig (Antrags-Szene)
   sparkle.ogg         Glitzern, wenn der Ring freiliegt
   beep.ogg            Metalldetektor
+  plopp.ogg           Ausleeren am Mülleimer
+  meow.ogg            Katze
 
 Aufruf: python3 tools/assetgen/music.py
 Alle Loops sind nahtlos: Ausklänge am Ende werden an den Anfang zurückgefaltet.
@@ -243,6 +245,33 @@ def make_beep():
     write("beep", x / np.max(np.abs(x)) * 0.7)
 
 
+def make_plopp():
+    # Weiches "Plopp" beim Ausleeren: Sinus mit schneller Tonhöhen-Abwärtskurve + etwas Rascheln
+    t = tt(0.35)
+    f = 420 * np.exp(-t * 18) + 90
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 14)
+    rustle = lp(hp(rng.normal(0, 1, len(t)), 1500), 6000) * np.exp(-t * 9) * 0.25
+    x = body + rustle
+    write("plopp", x / np.max(np.abs(x)) * 0.6)
+
+
+def make_meow():
+    # Synthetisches, leises Miau: Sägezahn mit Tonhöhenbogen durch zwei Formantfilter
+    d = 0.75
+    t = tt(d)
+    pitch = 520 + 260 * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.5 - 120 * (t / d)
+    phase = np.cumsum(pitch) / SR
+    saw = 2 * (phase % 1.0) - 1
+    from scipy.signal import butter as bt
+    def bp(x, lo, hi):
+        return sosfilt(bt(2, [lo, hi], "band", fs=SR, output="sos"), x)
+    open_amt = np.sin(np.pi * np.clip(t / d, 0, 1))
+    x = bp(saw, 600, 1400) * (0.4 + 0.6 * open_amt) + bp(saw, 2200, 3600) * open_amt * 0.5
+    env = np.clip(t / 0.04, 0, 1) * np.clip((d - t) / 0.18, 0, 1)
+    x = x * env
+    write("meow", x / np.max(np.abs(x)) * 0.5)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     make_menu()
@@ -250,4 +279,6 @@ if __name__ == "__main__":
     make_proposal()
     make_sparkle()
     make_beep()
+    make_plopp()
+    make_meow()
     print("Musik erzeugt.")

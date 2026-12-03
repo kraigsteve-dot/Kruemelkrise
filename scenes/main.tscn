@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3]
+[gd_scene load_steps=37 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/world/trash_bin.tscn" id="2_bin"]
@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="15_pause"]
 [ext_resource type="Script" path="res://scripts/world/ring_search.gd" id="16_search"]
 [ext_resource type="Script" path="res://scripts/world/room_decor.gd" id="17_decor"]
+[ext_resource type="Script" path="res://scripts/world/room_life.gd" id="18_life"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0"]
 size = Vector3(28, 0.2, 22)
@@ -209,6 +210,9 @@ shape = SubResource("BoxShape3D_7")
 
 [node name="Decor" type="Node3D" parent="."]
 script = ExtResource("17_decor")
+
+[node name="RoomLife" type="Node3D" parent="."]
+script = ExtResource("18_life")
 
 [node name="Carpet" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)

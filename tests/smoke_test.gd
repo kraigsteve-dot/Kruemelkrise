@@ -184,6 +184,26 @@ func _run() -> void:
 	mainfield.take_at(mainfield.cell_world_position(full_cell), 0.01, 1)
 	_check(mainfield.get("_visible_per_cell")[full_cell] == vis_before - 1, "Sichtbare Krümel reagieren nicht")
 
+	# Leben im Raum: Katze kommt, Schwiegermutter erscheint beim Besuch
+	var life: Node = main.get_node("RoomLife")
+	life.set("_cat_timer", 0.0)
+	await _frames(5)
+	_check(life.get("_cat_state") == "walk_in", "Katze kommt nicht herein")
+	Game.has_mother_in_law = true
+	Game.mother_time_left = 5.0
+	await _frames(5)
+	_check(life.get("_mother").visible, "Schwiegermutter erscheint nicht")
+	Game.mother_time_left = 0.0
+	await _frames(5)
+	_check(not life.get("_mother").visible, "Schwiegermutter geht nicht wieder")
+	Game.near_bins = 1
+	main.get_node("TrashBin").set("_player_inside", true)
+	Game.bag = 10
+	Game.empty_bag()
+	await _frames(5)
+	main.get_node("TrashBin").set("_player_inside", false)
+	Game.near_bins = 0
+
 	# Pausenmenü
 	var pause: Node = main.get_node("PauseMenu")
 	pause.open()
