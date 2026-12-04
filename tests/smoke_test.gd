@@ -337,6 +337,23 @@ func _run() -> void:
 	_check(skins.size() >= 5, "Partner: zu wenig Hauttöne")
 	_check(hairs.size() >= 5, "Partner: zu wenig Haarfarben")
 
+	# HUD-Extras: Zonen-Hinweis nennt die Zone, Shop-Hinweis, Einnahmen, Pause-Menü mit Funden/Erfolgen
+	var zone_hint: String = tr("HUD_ZONE_LOCKED_GATE") % [Game.zone_display_name(5), "2,8"]
+	_check(zone_hint.contains(tr("ZONE_NAME_5")), "Zonen-Hinweis ohne Zonennamen")
+	_check(Game.buyable_count() >= 0, "Kaufbar-Zähler fehlt")
+	var pmenu: Node = main.get_node_or_null("PauseMenu")
+	if pmenu != null:
+		pmenu.call("open")
+		await _frames(2)
+		pmenu.call("_show_collection", 1)
+		await _frames(3)
+		var coll: CollectionPanel = pmenu.get("_collection")
+		_check(coll.visible and (coll.get("_tabs") as TabContainer).current_tab == 1, "Erfolge im Pause-Menü öffnen nicht")
+		pmenu.call("close")
+		await _frames(2)
+	else:
+		_check(false, "Pause-Menü nicht gefunden")
+
 	# Saugspuren: Optik dünnt aus, Krümelzahl bleibt
 	var main_field: CrumbField = Game.crumb_field
 	var remaining_before: int = main_field.remaining

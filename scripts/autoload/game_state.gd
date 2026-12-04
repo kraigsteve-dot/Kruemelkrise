@@ -442,6 +442,23 @@ func _recompute() -> void:
 	bag_changed.emit(bag, bag_capacity)
 
 
+## Wie viele Upgrades man gerade kaufen kann (für den Shop-Hinweis im HUD).
+func buyable_count() -> int:
+	var n: int = 0
+	for u in upgrades:
+		var id: String = String(u["id"])
+		if id == "B9" or not is_implemented(id):
+			continue
+		if can_buy(id):
+			n += 1
+	return n
+
+
+## Anzeigename einer Zone (1–5).
+func zone_display_name(zone: int) -> String:
+	return tr("ZONE_NAME_%d" % zone)
+
+
 ## Kennzahlen für die Kaufvorschau im Shop.
 func key_stats() -> Dictionary:
 	return {

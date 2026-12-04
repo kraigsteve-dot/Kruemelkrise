@@ -175,7 +175,12 @@ func _update_aim_hint() -> void:
 		return
 	var upgrade: String = Game.locked_zone_at(_ray.get_collision_point())
 	if upgrade != "":
-		Game.aim_hint = tr("HUD_ZONE_LOCKED") % Game.upgrade_name(upgrade)
+		# Zone benennen, nicht nur das Upgrade: "Unter dem Teppichrand – öffnet ab 2,8 Mio. Krümeln"
+		var zone_name: String = Game.zone_display_name(int(upgrade.substr(1)))
+		if Game.gate_reached(upgrade):
+			Game.aim_hint = tr("HUD_ZONE_LOCKED_SHOP") % [zone_name, Game.upgrade_name(upgrade)]
+		else:
+			Game.aim_hint = tr("HUD_ZONE_LOCKED_GATE") % [zone_name, NumberFormat.format(Game.gate_of(upgrade))]
 
 
 # ---------------------------------------------------------------------------

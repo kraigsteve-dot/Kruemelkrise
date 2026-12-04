@@ -15,6 +15,7 @@ var _player_inside: bool = false
 
 
 func _ready() -> void:
+	add_to_group("trash_bin")
 	Game.bag_emptied.connect(_on_bag_emptied)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)

@@ -392,6 +392,15 @@ STATS_UPGRADES,Gekaufte Upgrades: %s,Upgrades bought: %s
 STATS_ACHIEVEMENTS,Erfolge: %s / %s,Achievements: %s / %s
 STATS_CONTINUE,Weiterspielen,Keep playing
 HUD_ZONE_LOCKED,Gesperrt – du brauchst: %s,Locked – you need: %s
+HUD_ZONE_LOCKED_GATE,%s – öffnet ab %s gesaugten Krümeln,%s – opens at %s crumbs collected
+HUD_ZONE_LOCKED_SHOP,%s – jetzt im Shop: %s,%s – now in the shop: %s
+HUD_INCOME,+%s pro Minute,+%s per minute
+HUD_SHOP_READY,[%s] Shop: %d kaufbar,[%s] Shop: %d available
+ZONE_NAME_1,Unter dem Sofa,Under the sofa
+ZONE_NAME_2,Zwischen den Sofakissen,Between the sofa cushions
+ZONE_NAME_3,Hinter der Heizung,Behind the radiator
+ZONE_NAME_4,Oben auf dem Regal,On top of the bookshelf
+ZONE_NAME_5,Unter dem Teppichrand,Under the carpet edge
 HUD_RING_PROMPT,E: Ring aufheben,E: Pick up the ring
 HUD_RING_SPARKLE,Da glitzert etwas!,Something is sparkling!
 HUD_RING_SPARKLE_GAG,Folge dem Lichtstrahl …,Follow the beam of light …
@@ -473,6 +482,8 @@ KEY_MOUSE_LEFT,Linke Maustaste,Left mouse
 KEY_MOUSE_RIGHT,Rechte Maustaste,Right mouse
 KEY_MOUSE_MIDDLE,Mittlere Maustaste,Middle mouse
 MENU_STATS,Statistik,Statistics
+MENU_FINDS,Funde,Finds
+MENU_ACHIEVEMENTS,Erfolge,Achievements
 STATS_INCOME,Einkommen: %s / Min.,Income: %s / min
 STATS_CLEAN,Raum sauber: %s %%,Room clean: %s%%
 STATS_COOKIES,Goldene Kekse: %s,Golden cookies: %s
