@@ -12,6 +12,9 @@ var _root: Control
 var _money_btn: Button
 var _tool_label: Label
 var _speed_btn: Button
+var _cam_btn: Button
+var _hud_btn: Button
+var _badge: Label
 var _find_index: int = 0
 var _status: Label
 
@@ -21,6 +24,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	var badge: Label = UiStyle.label("DEV-MODUS · F1", 18, Color(1.0, 0.45, 0.35))
+	_badge = badge
 	badge.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	badge.position.y += 6
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -87,6 +91,11 @@ func _ready() -> void:
 	_btn(box, "Zum Ring teleportieren", _teleport_ring)
 	_btn(box, "Antrags-Szene starten", _proposal)
 
+	_section(box, "Trailer")
+	_cam_btn = _btn(box, "", _toggle_free_cam)
+	_hud_btn = _btn(box, "", _toggle_hud)
+	box.add_child(UiStyle.label("Freie Kamera: WASD, Leertaste hoch, Strg runter, Turbo-Taste schnell", 14, Color(0.8, 0.8, 0.8)))
+
 	_section(box, "Assets")
 	_btn(box, "Asset-Galerie (Modelle & Sounds)", _gallery)
 	_btn(box, "Dev-Modus beenden", func() -> void: Game.go_to_menu())
@@ -112,6 +121,12 @@ func _btn(parent: Control, text: String, cb: Callable) -> Button:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("dev_panel"):
 		toggle()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("dev_free_cam"):
+		_toggle_free_cam()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("dev_hide_hud"):
+		_toggle_hud()
 		get_viewport().set_input_as_handled()
 	elif _root.visible and event.is_action_pressed("ui_cancel"):
 		toggle()
@@ -139,6 +154,8 @@ func _refresh() -> void:
 		return
 	_money_btn.text = "Unendlich Geld: %s" % ("AN" if Game.dev_infinite_money else "aus")
 	_speed_btn.text = "Schnell laufen: %s" % ("AN (×3)" if Game.dev_speed > 1.0 else "aus")
+	_cam_btn.text = "Freie Kamera (F3): %s" % ("AN" if Game.dev_free_cam else "aus")
+	_hud_btn.text = "Anzeigen ausblenden (F4): %s" % ("AN" if Game.dev_hide_hud else "aus")
 	var id: String = Game.tool_id
 	var name: String = "Bloße Hände" if id == "W0" else Game.upgrade_name(id)
 	_tool_label.text = "%s – %s%s" % [id, name, "" if Game.dev_tool_override == "" else " (gewählt)"]
@@ -197,6 +214,24 @@ func _clear_tool() -> void:
 
 func _toggle_speed() -> void:
 	Game.dev_speed = 1.0 if Game.dev_speed > 1.0 else 3.0
+	_refresh()
+
+
+func _toggle_free_cam() -> void:
+	Game.dev_free_cam = not Game.dev_free_cam
+	_refresh()
+
+
+## Blendet alle Anzeigen aus (HUD, Zielpanel, Hinweise, Saugkreis, Werkzeug) – für saubere Aufnahmen.
+func _toggle_hud() -> void:
+	Game.dev_hide_hud = not Game.dev_hide_hud
+	var scene: Node = get_tree().current_scene
+	if scene != null:
+		for layer_node in scene.find_children("*", "CanvasLayer", true, false):
+			if layer_node == self or String(layer_node.name) in ["PauseMenu", "Shop"]:
+				continue
+			(layer_node as CanvasLayer).visible = not Game.dev_hide_hud
+	_badge.visible = not Game.dev_hide_hud
 	_refresh()
 
 

@@ -20,6 +20,11 @@ var _aim_ring: MeshInstance3D
 var _aim_mat: StandardMaterial3D
 
 @onready var _head: Node3D = $Head
+@onready var _collision: CollisionShape3D = $CollisionShape3D
+@onready var _tool_holder: Node3D = $Head/Camera3D/ToolHolder
+var _fly_velocity: Vector3 = Vector3.ZERO
+const FLY_SPEED: float = 1.5        # langsam für ruhige Kamerafahrten
+const FLY_SPEED_FAST: float = 6.0
 @onready var _ray: RayCast3D = $Head/Camera3D/RayCast3D
 
 
@@ -57,13 +62,19 @@ func _unhandled_input(event: InputEvent) -> void:
 				swarm.free_robbie()
 		elif Game.can_empty_here():
 			Game.empty_bag()
-	elif event.is_action_pressed("turbo"):
+	elif event.is_action_pressed("turbo") and not Game.dev_free_cam:
 		Game.activate_turbo()
 	elif event.is_action_pressed("espresso"):
 		Game.activate_espresso()
 
 
 func _physics_process(delta: float) -> void:
+	_collision.disabled = Game.dev_free_cam
+	_tool_holder.visible = not Game.dev_free_cam and not Game.dev_hide_hud
+	if Game.dev_free_cam:
+		_fly(delta)
+		_aim_ring.visible = false
+		return
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
 
@@ -123,7 +134,27 @@ func _collect(amount: int) -> void:
 	if taken > 0:
 		Game.comb_at(point, Game.tool_radius)
 		Game.player_collected.emit(taken)
+		Game.note_player_collect()
 		_show_crumb_fx(point)
+
+
+## Dev-Modus: freie Kamera. Fliegt in Blickrichtung, weich beschleunigt (für Trailer-Aufnahmen).
+## Laufen-Tasten bewegen, Leertaste hoch, Strg runter, Turbo-Taste schnell.
+func _fly(delta: float) -> void:
+	var input_dir: Vector2 = Vector2.ZERO
+	var vertical: float = 0.0
+	if not Game.ui_open:
+		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+		vertical = Input.get_action_strength("dev_up") - Input.get_action_strength("dev_down")
+	var basis: Basis = _camera.global_transform.basis
+	var dir: Vector3 = basis * Vector3(input_dir.x, 0.0, input_dir.y) + Vector3.UP * vertical
+	if dir.length() > 1.0:
+		dir = dir.normalized()
+	var speed: float = FLY_SPEED_FAST if Input.is_action_pressed("turbo") else FLY_SPEED
+	_fly_velocity = _fly_velocity.lerp(dir * speed, minf(1.0, delta * 2.5))
+	global_position += _fly_velocity * delta
+	global_position.y = clampf(global_position.y, -1.4, 1.2)
+	velocity = Vector3.ZERO
 
 
 ## Kreis auf dem Boden: genau dort und so groß wird gesaugt bzw. gefegt.
@@ -147,7 +178,7 @@ func _build_aim_ring() -> void:
 
 
 func _update_aim_ring() -> void:
-	if Game.ui_open or not _ray.is_colliding() or Game.fields.is_empty():
+	if Game.ui_open or Game.dev_hide_hud or not _ray.is_colliding() or Game.fields.is_empty():
 		_aim_ring.visible = false
 		return
 	var point: Vector3 = _ray.get_collision_point()

@@ -278,7 +278,7 @@ func _process(delta: float) -> void:
 		_crumbs.text = tr("HUD_CRUMBS_LEFT") % NumberFormat.format(Game.total_remaining())
 
 	# Kein Text-Tutorial: Nur ein pulsierendes "Klick!", bis der erste Krümel gesammelt ist.
-	_click_hint.visible = Game.crumbs_collected <= 0.0
+	_click_hint.visible = false   # ersetzt durch das Tutorial (scripts/ui/tutorial.gd)
 	if _click_hint.visible:
 		_hint_pulse += delta * 4.0
 		_click_hint.modulate.a = 0.55 + 0.45 * sin(_hint_pulse)
@@ -323,4 +323,8 @@ func _process(delta: float) -> void:
 			parts.append(tr("HUD_ESPRESSO_COOLDOWN") % int(ceil(Game.espresso_cooldown_left)))
 		else:
 			parts.append(tr("HUD_ESPRESSO_READY"))
+	if Game.rush_level > 0:
+		parts.append(tr("HUD_RUSH") % ("%.1f" % (1.0 + 0.1 * Game.rush_level)).replace(".", "," if NumberFormat.is_german() else "."))
+	elif Game.tool_mode == "vacuum" and Game.rush_time > 3.0:
+		parts.append(tr("HUD_RUSH_BUILDING") % int(ceil(Game.RUSH_STEP - Game.rush_time)))
 	_boost.text = "   ·   ".join(PackedStringArray(parts))

@@ -79,6 +79,7 @@ func toggle() -> void:
 func open() -> void:
 	Game.ui_open = true
 	_root.visible = true
+	add_to_group("shop_open")
 	Sfx.play(Sfx.SHOP_OPEN, -6.0)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	# Der Shop merkt sich die zuletzt gewählte Kategorie.
@@ -88,6 +89,7 @@ func open() -> void:
 func close() -> void:
 	Game.ui_open = false
 	_root.visible = false
+	remove_from_group("shop_open")
 	Sfx.play(Sfx.SHOP_CLOSE, -6.0)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 

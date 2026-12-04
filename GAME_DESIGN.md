@@ -42,6 +42,12 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
 - **Kaufvorschau:** Unten im Shop steht für die Karte unter der Maus, was sich ändert (z. B. „Saugrate 49,9/s → 69,8/s“).
 - **HUD:** Geld mit Einnahmen pro Minute, Shop-Hinweis „[Tab] Shop: n kaufbar“, voller Beutel blinkt orange und ein Pfeil zeigt zum nächsten Mülleimer. Erfolge erscheinen klein unten rechts. Steuerungszeile nur in den ersten 5 Minuten (danach im Pausenmenü). Gesperrte Zonen nennen Zone und Schwelle.
 - **Pausenmenü:** Weiter, Optionen, Funde, Erfolge, Statistik, Hauptmenü.
+- **Sauger-Sounds:** jedes Gerät klingt anders (Handsauger sirrt, Omas Sauger röchelt, Zyklon wirbelt, Laubsauger knattert, Triebwerk dröhnt, Schwarzes Loch brummt). Erzeugt mit `tools/assetgen/vacuum_sounds.py`.
+- **Saugrausch:** ohne Pause (max. 2,5 s Lücke) saugen gibt alle 10 s +10 % Krümelwert, höchstens 3 Stufen.
+- **Handy-Nachrichten:** der Partner schreibt bei Meilensteinen (14 Nachrichten, jede einmal). Verrät nie etwas über den Ring.
+- **Fund-Vitrine:** drei Wandbretter rechts neben dem Fernseher, gefundene Stücke stehen dort als Modell.
+- **Tutorial:** drei Hinweise (sammeln, ausleeren, Shop), nur beim ersten Spiel.
+- **Feedback (F2):** Notiz mit Spielzeit, Geld, Werkzeug und Position landet in `user://feedback.txt`.
 - **Grafikstil:** schlichter Low-Poly-Look aus Grundformen, kräftige Farben, keine Texturen auf Objekten.
 - **Tastenbelegung:** E = Ausleeren/Interagieren, T = Turbo, Q = Espresso, Tab = Shop.
 - **Spieltempo-Regel:** Geld darf absurd eskalieren, der Krümel-Durchsatz (Krümel pro Sekunde) bleibt begrenzt.

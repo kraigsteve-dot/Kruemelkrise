@@ -37,6 +37,8 @@ func _ready() -> void:
 	box.add_child(UiStyle.button("MENU_FINDS", func() -> void: _show_collection(0)))
 	box.add_child(UiStyle.button("MENU_ACHIEVEMENTS", func() -> void: _show_collection(1)))
 	box.add_child(UiStyle.button("MENU_STATS", _show_stats))
+	box.add_child(UiStyle.button("MENU_FEEDBACK_FOLDER", func() -> void:
+		OS.shell_open(ProjectSettings.globalize_path("user://"))))
 	box.add_child(UiStyle.button("MENU_TO_MAIN", func() -> void: Game.go_to_menu()))
 	var controls: Label = UiStyle.label("HUD_CONTROLS", 14, Color(0.8, 0.75, 0.7))
 	controls.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

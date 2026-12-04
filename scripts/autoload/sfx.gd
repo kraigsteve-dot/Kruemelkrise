@@ -23,6 +23,7 @@ const SPARKLE: AudioStream = preload("res://assets/audio/sparkle.ogg")
 const BEEP: AudioStream = preload("res://assets/audio/beep.ogg")
 const PLOPP: AudioStream = preload("res://assets/audio/plopp.ogg")
 const MEOW: AudioStream = preload("res://assets/audio/meow.ogg")
+const PHONE: AudioStream = preload("res://assets/audio/phone.ogg")
 
 const MUSIC_FADE: float = 1.2
 const MUSIC_DB: float = -6.0
@@ -31,8 +32,21 @@ const POOL_SIZE: int = 8
 const VACUUM_VOLUME_DB: float = -8.0
 const SILENT_DB: float = -60.0
 
-var _vacuum_small: AudioStreamOggVorbis = preload("res://assets/audio/vacuum_small.ogg")
-var _vacuum_big: AudioStreamOggVorbis = preload("res://assets/audio/vacuum_big.ogg")
+## Eigener Klang je Werkzeug (Stufe -> [Datei, Lautstärke-Ausgleich in dB, Grundtonhöhe]).
+## Erzeugt mit tools/assetgen/vacuum_sounds.py.
+const VACUUM_SOUNDS: Dictionary = {
+	3: ["vac_handheld", 0.0, 1.0],
+	4: ["vac_upright", 1.0, 1.0],
+	5: ["vac_upright", 1.0, 0.9],
+	6: ["vac_cyclone", 0.5, 1.0],
+	7: ["vac_cyclone", 0.5, 0.88],
+	8: ["vac_leafblower", 1.5, 1.0],
+	9: ["vac_leafblower", 1.5, 0.85],
+	10: ["vac_jet", -1.0, 1.0],
+	11: ["vac_blackhole", -2.0, 1.0],
+}
+var _vacuum_streams: Dictionary = {}
+var _vacuum_gain_db: float = 0.0
 var _pool: Array[AudioStreamPlayer] = []
 var _next: int = 0
 var _vacuum: AudioStreamPlayer
@@ -57,8 +71,12 @@ func _ready() -> void:
 		add_child(player)
 		_pool.append(player)
 
-	_vacuum_small.loop = true
-	_vacuum_big.loop = true
+	for entry in VACUUM_SOUNDS.values():
+		var file: String = String(entry[0])
+		if not _vacuum_streams.has(file):
+			var st: AudioStreamOggVorbis = load("res://assets/audio/%s.ogg" % file)
+			st.loop = true
+			_vacuum_streams[file] = st
 	_vacuum = AudioStreamPlayer.new()
 	_vacuum.volume_db = SILENT_DB
 	_vacuum.bus = &"SFX"
@@ -153,18 +171,19 @@ func _tool_tier() -> int:
 	return int(u["effect"].get("tier", 0))
 
 
-## Kleine Sauger klingen hell, große tief und laut.
+## Jeder Sauger hat seinen eigenen Klang (Röcheln, Zyklon, Zweitakter, Triebwerk, Schwarzes Loch).
 func _update_vacuum_stream() -> void:
 	if _vacuum == null:
 		return
-	var tier: int = _tool_tier()
-	var stream: AudioStream = _vacuum_small if tier <= 3 else _vacuum_big
+	var tier: int = clampi(_tool_tier(), 3, 11)
+	var entry: Array = VACUUM_SOUNDS.get(tier, VACUUM_SOUNDS[3])
+	var stream: AudioStream = _vacuum_streams[String(entry[0])]
 	if _vacuum.stream != stream:
 		_vacuum.stream = stream
 		if _vacuum.playing:
 			_vacuum.play()
-	# Mit jeder Stufe etwas tiefer: wirkt größer und kräftiger.
-	_vacuum_base_pitch = clampf(1.0 - 0.04 * maxf(0.0, float(tier - 4)), 0.6, 1.0)
+	_vacuum_gain_db = float(entry[1])
+	_vacuum_base_pitch = float(entry[2])
 	_vacuum.pitch_scale = _vacuum_base_pitch
 
 
@@ -190,6 +209,6 @@ func _process(delta: float) -> void:
 		# Je voller der Beutel, desto angestrengter klingt der Sauger (leicht höher, etwas lauter).
 		var fill: float = 0.0 if Game.portal_bag or Game.bag_capacity <= 0 else float(Game.bag) / float(Game.bag_capacity)
 		_vacuum.pitch_scale = _vacuum_base_pitch * (1.0 + 0.08 * fill)
-		_vacuum.volume_db = lerpf(SILENT_DB, VACUUM_VOLUME_DB + boost_db + 2.0 * fill, _vacuum_level)
+		_vacuum.volume_db = lerpf(SILENT_DB, VACUUM_VOLUME_DB + _vacuum_gain_db + boost_db + 2.0 * fill, _vacuum_level)
 	elif _vacuum.playing:
 		_vacuum.stop()
