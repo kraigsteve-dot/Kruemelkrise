@@ -55,6 +55,11 @@ func _process(delta: float) -> void:
 		_preview_root.rotation.y += delta * 1.5
 
 
+func show_tab(index: int) -> void:
+	if _tabs != null:
+		_tabs.current_tab = clampi(index, 0, _tabs.get_tab_count() - 1)
+
+
 func refresh() -> void:
 	_tabs.set_tab_title(0, tr("COLL_FINDS") % [_found_kinds(), Game.finds.size()])
 	_tabs.set_tab_title(1, tr("COLL_ACHIEVEMENTS") % [Achievements.unlocked_count(), Achievements.total_count()])

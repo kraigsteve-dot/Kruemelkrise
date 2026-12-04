@@ -40,6 +40,8 @@ Pfade: Werkzeug, Saugkraft, Beutel, Helfer, Krümelwert (Krümel-Karriere), Such
 - **Saugkreis:** weißer Kreis auf dem Boden zeigt Stelle und Größe des Saugkopfs (rot = gesperrte Zone, orange = Beutel voll).
 - **Saugspuren:** Wo der Saugkreis war, bleibt nur jeder 10. Krümel sichtbar (reine Optik, die Krümelzahl ändert sich nicht; wird nicht gespeichert).
 - **Kaufvorschau:** Unten im Shop steht für die Karte unter der Maus, was sich ändert (z. B. „Saugrate 49,9/s → 69,8/s“).
+- **HUD:** Geld mit Einnahmen pro Minute, Shop-Hinweis „[Tab] Shop: n kaufbar“, voller Beutel blinkt orange und ein Pfeil zeigt zum nächsten Mülleimer. Erfolge erscheinen klein unten rechts. Steuerungszeile nur in den ersten 5 Minuten (danach im Pausenmenü). Gesperrte Zonen nennen Zone und Schwelle.
+- **Pausenmenü:** Weiter, Optionen, Funde, Erfolge, Statistik, Hauptmenü.
 - **Grafikstil:** schlichter Low-Poly-Look aus Grundformen, kräftige Farben, keine Texturen auf Objekten.
 - **Tastenbelegung:** E = Ausleeren/Interagieren, T = Turbo, Q = Espresso, Tab = Shop.
 - **Spieltempo-Regel:** Geld darf absurd eskalieren, der Krümel-Durchsatz (Krümel pro Sekunde) bleibt begrenzt.

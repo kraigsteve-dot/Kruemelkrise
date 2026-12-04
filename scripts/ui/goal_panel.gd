@@ -78,10 +78,7 @@ func _refresh() -> void:
 		_bar.visible = true
 		_bar.max_value = 1.0
 		_bar.value = clampf(Game.money / maxf(cost, 1.0), 0.0, 1.0)
-		if Game.money >= cost and Game.is_available(next_tool):
-			_title.text = tr("GOAL_READY")
-		else:
-			_title.text = tr("GOAL_TITLE") + "  ·  " + tr("GOAL_COST") % [NumberFormat.format(Game.money), NumberFormat.format(cost)]
+		_title.text = tr("GOAL_TITLE") + "  ·  " + tr("GOAL_COST") % [NumberFormat.format(Game.money), NumberFormat.format(cost)]
 
 	# Nächste Zone
 	var next_zone: String = ""
@@ -94,7 +91,7 @@ func _refresh() -> void:
 	else:
 		var gate: float = Game.gate_of(next_zone)
 		var pct: int = int(clampf(Game.crumbs_collected / maxf(gate, 1.0), 0.0, 1.0) * 100.0)
-		_zone.text = tr("GOAL_ZONE") % [Game.upgrade_name(next_zone), NumberFormat.format(gate), pct]
+		_zone.text = tr("GOAL_ZONE") % [Game.zone_display_name(int(next_zone.substr(1))), NumberFormat.format(gate), pct]
 
 	# Sauberkeit
 	# Jedes Mal neu zählen: Die Zonenfelder melden sich erst nach dem HUD an.
@@ -104,7 +101,10 @@ func _refresh() -> void:
 		_total_crumbs += float(f.initial_per_cell * f.counts.size())
 	if _total_crumbs > 0.0:
 		var clean: float = (1.0 - float(Game.total_remaining()) / _total_crumbs) * 100.0
-		_clean.text = tr("GOAL_CLEAN") % ("%.1f" % clean if clean < 10.0 else "%d" % int(clean))
+		var clean_text: String = "%.1f" % clean if clean < 10.0 else "%d" % int(clean)
+		if NumberFormat.is_german():
+			clean_text = clean_text.replace(".", ",")
+		_clean.text = tr("GOAL_CLEAN") % clean_text
 
 
 func _label(size: int, color: Color) -> Label:
