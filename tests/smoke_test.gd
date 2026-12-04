@@ -354,6 +354,44 @@ func _run() -> void:
 	else:
 		_check(false, "Pause-Menü nicht gefunden")
 
+	# Neue Systeme: Sauger-Sounds, Saugrausch, Vitrine, Tutorial, Handy, Feedback, freie Kamera
+	for tier_key in Sfx.VACUUM_SOUNDS:
+		_check(ResourceLoader.exists("res://assets/audio/%s.ogg" % String(Sfx.VACUUM_SOUNDS[tier_key][0])), "Sauger-Sound fehlt")
+	var value_before_rush: float = Game.current_crumb_value()
+	Game.rush_level = 2
+	_check(Game.current_crumb_value() > value_before_rush, "Saugrausch erhöht den Krümelwert nicht")
+	Game.rush_level = 0
+	Game.rush_time = 0.0
+	var vitrine: Node = get_tree().get_first_node_in_group("find_shelf")
+	_check(vitrine != null, "Fund-Vitrine fehlt")
+	if vitrine != null:
+		var first_find: String = String(Game.finds[0]["id"])
+		var had_find: int = int(Game.found_items.get(first_find, 0))
+		Game.found_items[first_find] = maxi(1, had_find)
+		Game.item_found.emit(first_find, 1.0)
+		await _frames(2)
+		_check(vitrine.call("shown_count") >= 1, "Fund steht nicht in der Vitrine")
+	var tut: Tutorial = main.find_children("*", "Tutorial", true, false)[0] if not main.find_children("*", "Tutorial", true, false).is_empty() else null
+	_check(tut != null, "Tutorial fehlt")
+	var phone: PhoneMessages = main.find_children("*", "PhoneMessages", true, false)[0] if not main.find_children("*", "PhoneMessages", true, false).is_empty() else null
+	_check(phone != null, "Handy-Nachrichten fehlen")
+	if phone != null:
+		Game.set_flag("msg_broom", 0)
+		Game.levels["W1"] = maxi(1, Game.get_level("W1"))
+		phone.call("_check")
+		_check(Game.get_flag("msg_broom") == 1, "Handy-Nachricht wird nicht ausgelöst")
+	var fb_text: String = FeedbackBox.write_entry("Rauchtest")
+	_check(fb_text.contains("Rauchtest") and FileAccess.file_exists(FeedbackBox.FILE_PATH), "Feedback wird nicht gespeichert")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(FeedbackBox.FILE_PATH))
+	var player_node: Node3D = get_tree().get_first_node_in_group("player") as Node3D
+	var pos_before: Vector3 = player_node.global_position
+	Game.dev_free_cam = true
+	await _frames(3)
+	_check((player_node.get_node("CollisionShape3D") as CollisionShape3D).disabled, "Freie Kamera schaltet Kollision nicht ab")
+	Game.dev_free_cam = false
+	await _frames(2)
+	player_node.global_position = pos_before
+
 	# Saugspuren: Optik dünnt aus, Krümelzahl bleibt
 	var main_field: CrumbField = Game.crumb_field
 	var remaining_before: int = main_field.remaining

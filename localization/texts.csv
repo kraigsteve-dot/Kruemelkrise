@@ -12,7 +12,7 @@ HUD_CLICK_HINT,Klick!,Click!
 HUD_BIN_PROMPT,E: Ausleeren,E: Empty
 HUD_CHUTE_PROMPT,E: Müllrutsche,E: Trash chute
 HUD_PAYOUT,+%s Münzen,+%s coins
-HUD_CONTROLS,WASD: laufen · Maus: umsehen · Linksklick: sammeln · E: ausleeren · Tab: Shop · Esc: Pause,WASD: move · Mouse: look · Left click: collect · E: empty · Tab: shop · Esc: pause
+HUD_CONTROLS,WASD: laufen · Maus: umsehen · Linksklick: sammeln · E: ausleeren · Tab: Shop · F2: Feedback · Esc: Pause,WASD: move · Mouse: look · Left click: collect · E: empty · Tab: shop · F2: feedback · Esc: pause
 HUD_TURBO_READY,Turbo bereit (T),Turbo ready (T)
 HUD_TURBO_ACTIVE,TURBO!,TURBO!
 HUD_TURBO_COOLDOWN,Turbo: %d s,Turbo: %d s
@@ -488,3 +488,33 @@ STATS_INCOME,Einkommen: %s / Min.,Income: %s / min
 STATS_CLEAN,Raum sauber: %s %%,Room clean: %s%%
 STATS_COOKIES,Goldene Kekse: %s,Golden cookies: %s
 STATS_ROBBIES,Befreite Robbies: %s,Robbies freed: %s
+PHONE_SENDER,💬 Schatz,💬 Darling
+PHONE_START,"Bin bis heute Abend weg. Machst du das Wohnzimmer? Die Krümel von der Party … 🙈","Out until tonight. Can you do the living room? The crumbs from the party … 🙈"
+PHONE_BROOM,Hast du dir echt einen Handfeger gekauft? Wir haben doch einen Staubsauger. Irgendwo.,Did you seriously buy a hand brush? We have a vacuum. Somewhere.
+PHONE_HANDHELD,"Okay, ich hör ein Summen. Ist das der Akku-Sauger oder bist das du?","Okay, I hear humming. Is that the handheld vac or you?"
+PHONE_GRANDMA,"Meine Oma fragt, wo ihr Staubsauger ist. Ich hab nichts gesagt.","My grandma is asking where her vacuum is. I said nothing."
+PHONE_SOFA,Warum hat mir die Nachbarin ein Foto geschickt? Warum steht das Sofa auf Wagenhebern??,Why did the neighbour send me a photo? Why is the sofa on car jacks??
+PHONE_MOTHER,"Meine Mutter sagt, du machst das gut. Das hat sie noch nie gesagt. Was ist da los?","My mum says you're doing great. She has never said that. What is going on?"
+PHONE_DOG,Seit wann haben wir einen Hund?!,Since when do we have a dog?!
+PHONE_CLEAN25,"Ein Viertel schon? Ich bin beeindruckt. Ein bisschen.","A quarter already? I'm impressed. A little."
+PHONE_LEAFBLOWER,"Die Nachbarn fragen, ob wir einen Laubsauger haben. Haben wir??","The neighbours are asking if we own a leaf blower. Do we??"
+PHONE_RADIATOR,"Hinter der Heizung? Da war seit dem Einzug keiner.","Behind the radiator? Nobody's been back there since we moved in."
+PHONE_CLEAN50,"Halbzeit! Ich hoffe, du hast nicht wieder nur gezockt 😄","Halfway! I hope you didn't just play games again 😄"
+PHONE_JET,Warum höre ich ein Triebwerk? Ich bin drei Straßen weiter.,Why do I hear a jet engine? I'm three streets away.
+PHONE_BLACKHOLE,Ich hab grad so ein Ziehen gespürt. Bis hier ins Büro. Alles okay bei dir?,I just felt a weird pull. All the way at the office. Everything okay?
+PHONE_CLEAN80,"Bin bald zuhause! Warum klingst du am Telefon so komisch?","Almost home! Why do you sound so weird on the phone?"
+TUT_COLLECT,[%s] Krümel aufsammeln,[%s] Pick up crumbs
+TUT_EMPTY,"Wenn die Tasche voll ist: zum Mülleimer und [%s] drücken","When your pocket is full: go to the bin and press [%s]"
+TUT_EMPTY_FULL,Voll! Folge dem Pfeil zum Mülleimer und drück [%s],Full! Follow the arrow to the bin and press [%s]
+TUT_SHOP,"Geld verdient! [%s] öffnet den Shop – kauf dir was Besseres als deine Hände","Money earned! [%s] opens the shop – buy something better than your hands"
+HUD_RUSH,Saugrausch ×%s,Suction rush ×%s
+HUD_RUSH_BUILDING,Saugrausch in %d s,Suction rush in %d s
+SHELF_TITLE,Fundstücke,Finds
+END_HEADLINE,Ring gefunden nach %s,Ring found after %s
+END_FINDS,Fundvitrine: %d von %d Fundstücken,Display case: %d of %d finds
+FEEDBACK_TITLE,Feedback,Feedback
+FEEDBACK_HINT,"Was ist dir aufgefallen? Die Notiz wird mit Spielzeit, Geld und Werkzeug in feedback.txt gespeichert – schick die Datei einfach an den Entwickler.","What did you notice? The note is saved with play time, money and tool to feedback.txt – just send the file to the developer."
+FEEDBACK_SAVE,Speichern,Save
+FEEDBACK_CANCEL,Abbrechen,Cancel
+FEEDBACK_SAVED,Feedback gespeichert,Feedback saved
+MENU_FEEDBACK_FOLDER,Feedback-Ordner öffnen,Open feedback folder

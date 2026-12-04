@@ -90,7 +90,10 @@ Im Hauptmenü unten links **„Dev-Modus (Testen)“** startet ein frisches Wohn
 - Werkzeug direkt durchschalten (◀ ▶), schnell laufen (×3)
 - Ereignisse sofort auslösen: Goldener Keks, Robbie unters Sofa, Katze, Schwiegermutter, nächster Fund
 - Ring aufdecken, zum Ring teleportieren, Antrags-Szene starten
+- Trailer: freie Kamera (F3, WASD + Leertaste/Strg, Turbo-Taste schnell) und Anzeigen ausblenden (F4)
 - Asset-Galerie: alle Modelle auf dem Drehteller, alle Sounds und Musikstücke
+
+**Feedback für Tester:** F2 im Spiel öffnet ein Notizfeld. Die Notizen landen mit Spielzeit, Geld, Werkzeug und Position in `feedback.txt`; „Feedback-Ordner öffnen“ im Pausenmenü zeigt die Datei.
 
 ## Testen (Checkliste)
 

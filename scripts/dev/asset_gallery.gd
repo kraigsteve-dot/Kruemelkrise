@@ -14,7 +14,8 @@ const MODEL_DIRS: Array[String] = [
 ]
 const SOUNDS: Array[String] = [
 	"PICKUPS", "SWEEP", "COINS", "BUY", "ACHIEVEMENT", "SHOP_OPEN", "SHOP_CLOSE", "BAG_FULL",
-	"TURBO", "ESPRESSO", "DOORBELL", "UI_CLICK", "SPARKLE", "BEEP", "PLOPP", "MEOW",
+	"TURBO", "ESPRESSO", "DOORBELL", "UI_CLICK", "SPARKLE", "BEEP", "PLOPP", "MEOW", "PHONE",
+	"vac_handheld", "vac_upright", "vac_cyclone", "vac_leafblower", "vac_jet", "vac_blackhole",
 ]
 const MUSIC: Array[String] = ["menu", "game", "proposal"]
 
@@ -222,6 +223,10 @@ func _next_sound() -> void:
 	_sound_index += 1
 	var consts: Dictionary = Sfx.get_script().get_script_constant_map()
 	var stream: Variant = consts.get(key)
+	if stream == null and ResourceLoader.exists("res://assets/audio/%s.ogg" % key):
+		var st: AudioStreamOggVorbis = (load("res://assets/audio/%s.ogg" % key) as AudioStreamOggVorbis).duplicate()
+		st.loop = false   # Sauger-Loops in der Galerie nur einmal abspielen
+		stream = st
 	if stream is Array and not (stream as Array).is_empty():
 		stream = (stream as Array)[0]
 	if stream is AudioStream:

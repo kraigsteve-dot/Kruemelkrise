@@ -72,7 +72,9 @@ var dev_mode: bool = false         # Dev-Modus aus dem Hauptmenü: speichert nic
 var dev_infinite_money: bool = false
 var dev_tool_override: String = "" # Dev-Modus: gezeigtes Werkzeug ("" = nach Käufen)
 var dev_speed: float = 1.0
-var _silent_recompute: bool = false          # Dev-Modus: schneller laufen
+var _silent_recompute: bool = false
+var dev_free_cam: bool = false       # Dev-Modus: freie Kamera für Trailer-Aufnahmen
+var dev_hide_hud: bool = false       # Dev-Modus: alle Anzeigen aus          # Dev-Modus: schneller laufen
 var tool_mode: String = "click"   # "click" oder "vacuum"
 var per_action: int = 1
 var tool_radius: float = 0.25
@@ -116,6 +118,13 @@ var mother_time_left: float = 0.0
 var cookie_time_left: float = 0.0   # Goldener Keks: doppeltes Geld
 var income_per_min: float = 0.0     # geglättetes Einkommen (für Keks- und Robbie-Belohnungen, Statistik)
 var player_sucking: bool = false    # Spielfigur saugt gerade (für Effekte)
+## Saugrausch: wer ohne Pause saugt, bekommt alle 10 s +10 % Krümelwert (max. 3 Stufen).
+const RUSH_STEP: float = 10.0
+const RUSH_GAP: float = 2.5
+const RUSH_MAX: int = 3
+var rush_time: float = 0.0
+var rush_level: int = 0
+var _rush_idle: float = 99.0
 var tool_tier: int = 0              # Stufe des besten Werkzeugs (8 = Laubsauger, 10 = Triebwerk, 11 = Schwarzes Loch)
 var stuck_robbie_nearby: bool = false
 var _income_window: float = 0.0
@@ -442,6 +451,34 @@ func _recompute() -> void:
 	bag_changed.emit(bag, bag_capacity)
 
 
+## Spielfigur hat gerade mit dem Sauger etwas eingesaugt (für den Saugrausch).
+func note_player_collect() -> void:
+	_rush_idle = 0.0
+
+
+func _update_rush(delta: float) -> void:
+	_rush_idle += delta
+	if tool_mode != "vacuum" or _rush_idle > RUSH_GAP:
+		if rush_level > 0 or rush_time > 0.0:
+			rush_time = 0.0
+			rush_level = 0
+		return
+	rush_time += delta
+	var lvl: int = mini(RUSH_MAX, int(rush_time / RUSH_STEP))
+	if lvl > rush_level:
+		_add_stat("rush_reached", 1)
+	rush_level = lvl
+
+
+## Einfache Merker im Spielstand (Tutorial-Schritt, gelesene Nachrichten).
+func get_flag(key: String) -> int:
+	return int(stats.get("flag_" + key, 0))
+
+
+func set_flag(key: String, value: int = 1) -> void:
+	stats["flag_" + key] = value
+
+
 ## Wie viele Upgrades man gerade kaufen kann (für den Shop-Hinweis im HUD).
 func buyable_count() -> int:
 	var n: int = 0
@@ -497,7 +534,7 @@ func preview_stats(id: String) -> Array:
 
 ## Aktueller Geldwert pro Krümel inkl. Event-Boni.
 func current_crumb_value() -> float:
-	var v: float = crumb_value
+	var v: float = crumb_value * (1.0 + 0.1 * rush_level)
 	if mother_time_left > 0.0:
 		v *= 2.0
 	if cookie_time_left > 0.0:
@@ -724,6 +761,7 @@ func _process(delta: float) -> void:
 	espresso_time_left = maxf(0.0, espresso_time_left - delta)
 	espresso_cooldown_left = maxf(0.0, espresso_cooldown_left - delta)
 	cookie_time_left = maxf(0.0, cookie_time_left - delta)
+	_update_rush(delta)
 
 	# Einkommen pro Minute, alle 5 s geglättet
 	_income_timer += delta
@@ -806,6 +844,8 @@ func toggle_locale() -> void:
 # ---------------------------------------------------------------------------
 
 func _reset_state() -> void:
+	rush_time = 0.0
+	rush_level = 0
 	levels.clear()
 	levels["W0"] = 1
 	levels["B0"] = 1
@@ -964,6 +1004,17 @@ func unregister_field(field: CrumbField) -> void:
 		fields.erase(field.field_id)
 	if crumb_field == field:
 		crumb_field = null
+
+
+## Wie sauber der Raum ist (0–100 %, über alle Felder).
+func clean_percent() -> float:
+	var total: float = 0.0
+	for id in fields:
+		var f: CrumbField = fields[id]
+		total += float(f.initial_per_cell * f.counts.size())
+	if total <= 0.0:
+		return 0.0
+	return (1.0 - float(total_remaining()) / total) * 100.0
 
 
 func total_remaining() -> int:
@@ -1172,6 +1223,8 @@ func start_dev_mode() -> void:
 ## Zurück zum echten Spielstand.
 func _leave_dev_mode() -> void:
 	dev_mode = false
+	dev_free_cam = false
+	dev_hide_hud = false
 	dev_infinite_money = false
 	dev_tool_override = ""
 	dev_speed = 1.0

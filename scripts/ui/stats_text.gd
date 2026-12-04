@@ -16,6 +16,8 @@ static func lines() -> Array[String]:
 	if total > 0.0:
 		var pct: float = (1.0 - float(Game.total_remaining()) / total) * 100.0
 		clean = "%.1f" % pct if pct < 10.0 else "%d" % int(pct)
+		if NumberFormat.is_german():
+			clean = clean.replace(".", ",")
 	var out: Array[String] = [
 		TranslationServer.translate("STATS_TIME") % ("%d:%02d h" % [minutes / 60, minutes % 60]),
 		TranslationServer.translate("STATS_CRUMBS") % NumberFormat.format(Game.crumbs_collected),

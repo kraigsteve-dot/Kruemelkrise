@@ -186,6 +186,18 @@ func _show_stats() -> void:
 	var rows: VBoxContainer = _rows
 	for c in rows.get_children():
 		c.queue_free()
+	# Kopfzeile zum Teilen: "Ring gefunden nach 1:32 h"
+	var minutes: int = int(Game.play_time / 60.0)
+	var head: Label = UiStyle.label(tr("END_HEADLINE") % ("%d:%02d h" % [minutes / 60, minutes % 60]), 34, UiStyle.ACCENT)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	rows.add_child(head)
+	var kinds: int = 0
+	for id in Game.found_items:
+		if int(Game.found_items[id]) > 0:
+			kinds += 1
+	var finds_line: Label = UiStyle.label(tr("END_FINDS") % [kinds, Game.finds.size()], 24, Color(1.0, 0.85, 0.5))
+	finds_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	rows.add_child(finds_line)
 	var lines: Array[String] = StatsText.lines()
 	for line in lines:
 		var l: Label = UiStyle.label(line, 24)
